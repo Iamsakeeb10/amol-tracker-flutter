@@ -318,10 +318,13 @@ class AmalNotifier extends StateNotifier<AmalState> {
   /// Stored separately from the log map so we never risk corrupting the log.
   String _selectionsHiveKey(String hijri) => 'selections_${_uid}_$hijri';
 
-  Future<void> _trySyncSubmittedLog(AmalLogModel log) async {
+  Future<void> _trySyncSubmittedLog(
+    AmalLogModel log, {
+    required FirestoreService fs,
+    required List<AmalField> fields,
+  }) async {
     try {
-      final fs = _ref.read(firestoreServiceProvider);
-      await fs.saveAmalLog(log, state.fields);
+      await fs.saveAmalLog(log, fields);
       await fs.updateUserLastLogDate(log.uid, log.hijriDate);
     } catch (_) {
       // Keep local cache as source until sync succeeds.
@@ -337,6 +340,7 @@ class AmalNotifier extends StateNotifier<AmalState> {
     } catch (_) {
       fields = kDefaultAmalFields;
     }
+    if (!mounted) return;
     if (fields.isEmpty) {
       fields = kDefaultAmalFields;
     }
@@ -347,6 +351,7 @@ class AmalNotifier extends StateNotifier<AmalState> {
 
     try {
       final fromFs = await fs.getTodayLog(_uid, hijri);
+      if (!mounted) return;
       if (fromFs != null) {
         final normalizedToggles =
             normalizeTogglesForFields(fromFs.toggles, fields);
@@ -388,6 +393,8 @@ class AmalNotifier extends StateNotifier<AmalState> {
       // Offline or error — try Hive cache.
     }
 
+    if (!mounted) return;
+
     final cached = LocalStorageService.getLog(_submittedHiveKey(hijri));
     if (cached != null) {
       try {
@@ -420,7 +427,9 @@ class AmalNotifier extends StateNotifier<AmalState> {
           );
           // Update home widget when loading from Hive cache
           await _updateHomeWidget();
-          Future<void>.microtask(() => _trySyncSubmittedLog(model));
+          Future<void>.microtask(
+            () => _trySyncSubmittedLog(model, fs: fs, fields: fields),
+          );
           return;
         }
       } catch (_) {}
@@ -467,7 +476,7 @@ class AmalNotifier extends StateNotifier<AmalState> {
   }
 
   Future<void> _persistDraft() async {
-    if (state.isSubmitted) return;
+    if (!mounted || state.isSubmitted) return;
     final hijri = IslamicDateService.getCurrentIslamicDateStringSafe();
     await LocalStorageService.saveLog(_draftHiveKey(hijri), <String, dynamic>{
       'uid': _uid,
@@ -479,19 +488,27 @@ class AmalNotifier extends StateNotifier<AmalState> {
   }
 
   Future<void> _updateHomeWidget({int? streakOverride}) async {
+    if (!mounted) return;
     try {
       final hijriDisplay = IslamicDateService.getDisplayIslamicDate();
       final score = state.totalScore;
       final maxScore = state.maxScore;
       final completedCount = state.doneCount;
       final totalCount = state.activeFieldCount;
+      final isSubmitted = state.isSubmitted;
+      final toggles = state.toggles;
+      final fields = state.fields;
 
       // Use the same live streak source as the home screen, bottom sheet,
       // and profile screens. Fall back to Firestore only if the provider
-      // hasn't loaded yet.
-      final user = _ref.read(currentUserProvider).asData?.value;
-      final liveStreak = _ref.read(liveStreakProvider).value;
-      final streak = streakOverride ?? liveStreak ?? user?.currentStreak ?? 0;
+      // hasn't loaded yet. Skip Ref reads when the provider was disposed
+      // mid-await so a silent catch does not drop the widget update.
+      int streak = streakOverride ?? 0;
+      if (_ref.mounted) {
+        final user = _ref.read(currentUserProvider).asData?.value;
+        final liveStreak = _ref.read(liveStreakProvider).value;
+        streak = streakOverride ?? liveStreak ?? user?.currentStreak ?? 0;
+      }
 
       await HomeWidgetService.updateWidget(
         hijriDateDisplay: hijriDisplay,
@@ -499,9 +516,9 @@ class AmalNotifier extends StateNotifier<AmalState> {
         maxScore: maxScore,
         completedCount: completedCount,
         totalCount: totalCount,
-        isSubmitted: state.isSubmitted,
-        toggles: state.toggles,
-        fields: state.fields,
+        isSubmitted: isSubmitted,
+        toggles: toggles,
+        fields: fields,
         currentStreak: streak,
       );
     } catch (e) {
@@ -651,6 +668,15 @@ class AmalNotifier extends StateNotifier<AmalState> {
         ? true
         : !user.streakFreezeUsed;
 
+    // Capture everything the post-await tail needs while Ref is still live.
+    // Pull-to-refresh / edit-screen return can dispose this notifier mid-submit.
+    final fs = _ref.read(firestoreServiceProvider);
+    final localeCode = _ref.read(localeProvider).languageCode;
+    final amalLogRefresh = _ref.read(amalLogRefreshProvider.notifier);
+    final leaderboardRefresh = _ref.read(leaderboardRefreshProvider.notifier);
+    final submittedFields = state.fields;
+    final submittedSelections = state.prayerSelections;
+
     final log = AmalLogModel(
       uid: user.uid,
       displayName: user.name,
@@ -663,7 +689,7 @@ class AmalNotifier extends StateNotifier<AmalState> {
       maxScore: result.maxScore,
       activeFieldIds: result.activeFieldIds,
       specialTimeApplied: policy.isSpecialTimeActive,
-      prayers: _serializePrayerSelections(state.prayerSelections),
+      prayers: _serializePrayerSelections(submittedSelections),
       gender: user.gender,
     );
 
@@ -679,8 +705,7 @@ class AmalNotifier extends StateNotifier<AmalState> {
     String? submitWarning;
 
     try {
-      final fs = _ref.read(firestoreServiceProvider);
-      await fs.saveAmalLog(log, state.fields);
+      await fs.saveAmalLog(log, submittedFields);
       AnalyticsService.instance.logAmalCompleted(score: score);
       AnalyticsService.instance.logDailyScoreCompleted(totalScore: score);
 
@@ -725,12 +750,11 @@ class AmalNotifier extends StateNotifier<AmalState> {
       );
 
       // Update user properties
-      final locale = _ref.read(localeProvider).languageCode;
       final totalSubmissions = user.currentStreak + 1;
       AnalyticsService.instance.updateUserProperties(
         currentStreak: streakResult.newCurrentStreak,
         totalSubmissions: totalSubmissions,
-        locale: locale,
+        locale: localeCode,
       );
       // Ensure lastLogDate is always updated when the log is saved,
       // even if the full updateStreak call fails.
@@ -806,6 +830,8 @@ class AmalNotifier extends StateNotifier<AmalState> {
       AnalyticsService.instance.recordError(e, st, reason: 'Amal submit failed');
       submitWarning = 'Saved locally - will sync when back online.';
     } finally {
+      // Hive writes stay unconditional so the submitted log is never lost
+      // even if this notifier was disposed during the network awaits.
       await LocalStorageService.saveLog(
         _submittedHiveKey(hijri),
         log.toHiveMap(),
@@ -813,7 +839,6 @@ class AmalNotifier extends StateNotifier<AmalState> {
       await LocalStorageService.deleteLog(_draftHiveKey(hijri));
       // Persist the exact prayer-circle positions so they can be restored
       // when the app reloads (Firestore only stores the count, not positions).
-      final submittedSelections = state.prayerSelections;
       if (submittedSelections.isNotEmpty) {
         await LocalStorageService.saveLog(
           _selectionsHiveKey(hijri),
@@ -822,37 +847,45 @@ class AmalNotifier extends StateNotifier<AmalState> {
         );
       }
 
-      state = AmalState(
-        toggles: toggles,
-        fields: state.fields,
-        isSubmitted: true,
-        isLoading: false,
-        error: submitWarning,
-        submittedLog: log,
-        prayerSelections: submittedSelections,
-        activeFieldIds: result.activeFieldIds,
-      );
-      await _updateHomeWidget(
-        streakOverride: streakResult.action == StreakAction.showFreeze
-            ? _streakAfterFreeze(streakResult.newCurrentStreak)
-            : streakResult.newCurrentStreak,
-      );
+      if (mounted) {
+        state = AmalState(
+          toggles: toggles,
+          fields: submittedFields,
+          isSubmitted: true,
+          isLoading: false,
+          error: submitWarning,
+          submittedLog: log,
+          prayerSelections: submittedSelections,
+          activeFieldIds: result.activeFieldIds,
+        );
+        await _updateHomeWidget(
+          streakOverride: streakResult.action == StreakAction.showFreeze
+              ? _streakAfterFreeze(streakResult.newCurrentStreak)
+              : streakResult.newCurrentStreak,
+        );
+      }
     }
-    _ref.invalidate(historyMonthProvider);
-    _ref.read(amalLogRefreshProvider.notifier).bump();
+
+    // Root NotifierProviders stay alive; bump unconditionally so UI refreshes
+    // even when this family provider was disposed mid-submit.
+    amalLogRefresh.bump();
     // Bump the leaderboard refresh signal so all leaderboard FutureProviders
     // re-execute while the home widget is watching them → shimmer shows.
-    _ref.read(leaderboardRefreshProvider.notifier).bump();
-    Future<void>.microtask(() => _trySyncSubmittedLog(log));
+    leaderboardRefresh.bump();
+    if (_ref.mounted) {
+      _ref.invalidate(historyMonthProvider);
+    }
+    Future<void>.microtask(
+      () => _trySyncSubmittedLog(log, fs: fs, fields: submittedFields),
+    );
 
     // Cancel smart reminders since user just logged
-    final locale = _ref.read(localeProvider).languageCode;
     unawaited(
       NotificationService.instance.scheduleSmartReminders(
         uid: user.uid,
         currentStreak: streakResult.newCurrentStreak,
         lastLogDate: hijri,
-        locale: locale,
+        locale: localeCode,
       ),
     );
 

@@ -229,7 +229,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     ref.invalidate(currentHijriDateProvider);
     ref.invalidate(currentUserProvider);
     ref.invalidate(amalFieldsProvider);
-    ref.invalidate(amalProvider(uid));
+    // Skip recreating AmalNotifier while a submit is in flight — invalidating
+    // mid-submit disposes the Ref and drops the post-save refresh tail.
+    if (!ref.read(amalProvider(uid)).isLoading) {
+      ref.invalidate(amalProvider(uid));
+    }
     ref.invalidate(liveStreakProvider);
     ref.invalidate(announcementsProvider);
   }

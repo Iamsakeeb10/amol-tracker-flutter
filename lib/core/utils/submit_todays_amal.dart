@@ -47,20 +47,22 @@ Future<void> submitTodaysAmal(
       context,
       preservedStreak: result.streakResult.newCurrentStreak,
       onUseFreeze: () async {
-        await notifier.applyFreeze(
+        // Re-read the notifier: the freeze modal can outlive a disposed
+        // AmalNotifier (pull-to-refresh / edit invalidate mid-submit).
+        await ref.read(amalProvider(uid).notifier).applyFreeze(
           user,
           hijri: result.log.hijriDate,
           preservedStreak: result.streakResult.newCurrentStreak,
         );
+        if (!context.mounted) return;
         // Invalidate so the bottomsheet and other UI see the updated streakFreezeDate immediately.
         ref.invalidate(currentUserProvider);
-        if (!context.mounted) return;
         context.push(AppRoutes.dayComplete, extra: result.log);
       },
       onResetStreak: () async {
-        await notifier.resetStreak(user.uid);
-        ref.invalidate(currentUserProvider);
+        await ref.read(amalProvider(uid).notifier).resetStreak(user.uid);
         if (!context.mounted) return;
+        ref.invalidate(currentUserProvider);
         context.push(AppRoutes.dayComplete, extra: result.log);
       },
     );

@@ -307,7 +307,7 @@ class PersonalAmolPendingNotifier
         // never duplicating already-saved deltas.
       }
     }
-    if (applied.isNotEmpty) {
+    if (applied.isNotEmpty && _ref.mounted) {
       _ref.read(personalAmolRefreshProvider.notifier).bump();
     }
     // Fire a single 'saved' event for the whole batch.
@@ -316,6 +316,7 @@ class PersonalAmolPendingNotifier
         amolsChanged: amolsChanged,
       );
     }
+    if (!mounted) return;
     // Drop applied/stale entries, keep anything that failed for a retry.
     final remaining = Map<String, int>.from(state.staged)
       ..removeWhere((key, _) => applied.contains(key));
@@ -329,11 +330,13 @@ class PersonalAmolPendingNotifier
     } else {
       await LocalStorageService.deleteLog(_draftKey);
       // All staged edits applied — lock home personal tiles for today.
-      await markPersonalAmolHomeLocked(
-        _ref,
-        uid: _uid,
-        hijriDate: today,
-      );
+      if (_ref.mounted) {
+        await markPersonalAmolHomeLocked(
+          _ref,
+          uid: _uid,
+          hijriDate: today,
+        );
+      }
     }
   }
 

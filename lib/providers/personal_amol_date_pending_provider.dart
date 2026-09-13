@@ -158,9 +158,11 @@ class PersonalAmolDatePendingNotifier
         // Leave this amol staged so a retry applies only this one.
       }
     }
-    if (applied.isNotEmpty) {
+    if (applied.isNotEmpty && _ref.mounted) {
       _ref.read(personalAmolRefreshProvider.notifier).bump();
     }
+
+    if (!mounted) return wroteAny;
 
     // Keep applied counts in [staged] and sync [baseline] so the UI overlay
     // stays correct while completions re-fetch. Clearing staged immediately
@@ -185,7 +187,7 @@ class PersonalAmolDatePendingNotifier
     // After a clean save for today, lock home personal tiles (independent of
     // community submit). Past-day saves must not touch today's lock.
     final today = IslamicDateService.getCurrentIslamicDateStringSafe();
-    if (_hijriDate == today && !state.dirty) {
+    if (_hijriDate == today && !state.dirty && _ref.mounted) {
       await markPersonalAmolHomeLocked(
         _ref,
         uid: _uid,

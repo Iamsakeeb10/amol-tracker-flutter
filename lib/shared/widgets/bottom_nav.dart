@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/router/routes.dart';
@@ -11,7 +12,7 @@ import '../../core/utils/confirm_exit_app_on_back.dart';
 import '../../l10n/app_localizations.dart';
 import 'home_save_fab.dart';
 
-/// Scroll-content bottom inset for the floating pill tab bar.
+/// Scroll-content bottom inset for the fixed bottom tab bar.
 ///
 /// When the bar is hidden, clearance collapses so content can use the space.
 class FloatingNavScope extends InheritedWidget {
@@ -47,7 +48,7 @@ class FloatingNavScope extends InheritedWidget {
   }
 }
 
-/// Shell scaffold with floating pill tab bar + scroll-aware hide/show.
+/// Shell scaffold with fixed bottom tab bar + scroll-aware hide/show.
 ///
 /// Nav is overlaid in a [Stack] (not Scaffold.bottomNavigationBar) so hiding
 /// it does not keep reserved bottom inset height.
@@ -55,11 +56,12 @@ class ScaffoldWithBottomNav extends ConsumerStatefulWidget {
   final Widget child;
   const ScaffoldWithBottomNav({super.key, required this.child});
 
-  /// Floating pill height (must match [_FloatingBottomNav]).
+  /// Tab bar content height excluding system safe-area inset
+  /// (must match [_FloatingBottomNav] row height).
   static const double floatingBarHeight = 56;
 
-  /// Gap between pill top and Save FAB / content.
-  static const double floatingBarContentGap = 12;
+  /// Gap between bar top and Save FAB / content.
+  static const double floatingBarContentGap = 8;
 
   static const hideDuration = Duration(milliseconds: 260);
   static const hideCurve = Curves.easeOutCubic;
@@ -76,24 +78,20 @@ class _ScaffoldWithBottomNavState extends ConsumerState<ScaffoldWithBottomNav> {
 
   static const _scrollThreshold = 10.0;
 
+  /// Routes that own the bottom tab bar. Anything else under the shell hides it.
+  static bool isPrimaryTabLocation(String location) {
+    return location == AppRoutes.home ||
+        location == AppRoutes.history ||
+        location == AppRoutes.community ||
+        location == AppRoutes.more;
+  }
+
   int _selectedIndex(BuildContext context) {
     final location = GoRouterState.of(context).matchedLocation;
-    if (location.startsWith('/home')) return 0;
-    if (location.startsWith('/history')) return 1;
-    if (location.startsWith('/community')) return 2;
-    if (location.startsWith('/more') ||
-        location.startsWith('/profile') ||
-        location.startsWith('/notifications') ||
-        location.startsWith('/leaderboard') ||
-        location.startsWith('/settings') ||
-        location.startsWith('/hijri-calendar') ||
-        location.startsWith('/quran') ||
-        location.startsWith('/dua') ||
-        location.startsWith('/syllabus') ||
-        location.startsWith('/dhikr') ||
-        location.startsWith('/asma-ul-husna')) {
-      return 3;
-    }
+    if (location == AppRoutes.home) return 0;
+    if (location == AppRoutes.history) return 1;
+    if (location == AppRoutes.community) return 2;
+    if (location == AppRoutes.more) return 3;
     return 0;
   }
 
@@ -154,19 +152,23 @@ class _ScaffoldWithBottomNavState extends ConsumerState<ScaffoldWithBottomNav> {
       // Keep a small safe gap only — do not reserve bar height while hidden.
       return safeBottom > 0 ? safeBottom : 12.h;
     }
-    // Bar + float gap above safe area + breathing room for last list items.
+    // Fixed bar includes safe-area padding; reserve full painted height + gap.
     return ScaffoldWithBottomNav.floatingBarHeight.h +
-        (safeBottom > 0 ? safeBottom : 12.h) +
+        safeBottom +
         ScaffoldWithBottomNav.floatingBarContentGap.h;
   }
 
   @override
   Widget build(BuildContext context) {
-    final onHome = GoRouterState.of(context).matchedLocation.startsWith(
-      AppRoutes.home,
-    );
+    final location = GoRouterState.of(context).matchedLocation;
+    final onHome = location == AppRoutes.home;
+    final showFloatingNav = isPrimaryTabLocation(location);
     final bottomInset = MediaQuery.paddingOf(context).bottom;
-    final clearance = _bottomClearance(bottomInset);
+    // Only reserve bar clearance on primary tabs while the bar is visible.
+    final clearance = showFloatingNav
+        ? _bottomClearance(bottomInset)
+        : (bottomInset > 0 ? bottomInset : 12.h);
+    final navVisible = showFloatingNav && _navVisible;
 
     return ConfirmExitAppOnBack(
       child: TweenAnimationBuilder<double>(
@@ -175,7 +177,7 @@ class _ScaffoldWithBottomNavState extends ConsumerState<ScaffoldWithBottomNav> {
         tween: Tween<double>(end: clearance),
         builder: (context, animatedClearance, child) {
           return FloatingNavScope(
-            visible: _navVisible,
+            visible: navVisible,
             bottomClearance: animatedClearance,
             child: child!,
           );
@@ -193,28 +195,30 @@ class _ScaffoldWithBottomNavState extends ConsumerState<ScaffoldWithBottomNav> {
                 onNotification: _handleScroll,
                 child: widget.child,
               ),
-              Positioned(
-                left: 28.w,
-                right: 28.w,
-                bottom: bottomInset > 0 ? bottomInset : 12.h,
-                child: IgnorePointer(
-                  ignoring: !_navVisible,
-                  child: AnimatedSlide(
-                    duration: ScaffoldWithBottomNav.hideDuration,
-                    curve: ScaffoldWithBottomNav.hideCurve,
-                    offset: _navVisible ? Offset.zero : const Offset(0, 1.1),
-                    child: AnimatedOpacity(
+              if (showFloatingNav)
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  child: IgnorePointer(
+                    ignoring: !navVisible,
+                    child: AnimatedSlide(
                       duration: ScaffoldWithBottomNav.hideDuration,
                       curve: ScaffoldWithBottomNav.hideCurve,
-                      opacity: _navVisible ? 1 : 0,
-                      child: _FloatingBottomNav(
-                        currentIndex: _selectedIndex(context),
-                        onTap: (i) => _onTap(context, i),
+                      offset: navVisible ? Offset.zero : const Offset(0, 1.1),
+                      child: AnimatedOpacity(
+                        duration: ScaffoldWithBottomNav.hideDuration,
+                        curve: ScaffoldWithBottomNav.hideCurve,
+                        opacity: navVisible ? 1 : 0,
+                        child: _FloatingBottomNav(
+                          currentIndex: _selectedIndex(context),
+                          onTap: (i) => _onTap(context, i),
+                          bottomInset: bottomInset,
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
             ],
           ),
         ),
@@ -223,15 +227,17 @@ class _ScaffoldWithBottomNavState extends ConsumerState<ScaffoldWithBottomNav> {
   }
 }
 
-/// Lifts [HomeSaveFab] above the floating pill while it is visible.
+/// Lifts [HomeSaveFab] above the fixed tab bar while it is visible.
 class _HomeSaveFabSlot extends StatelessWidget {
   const _HomeSaveFabSlot();
 
   @override
   Widget build(BuildContext context) {
     final navVisible = FloatingNavScope.maybeOf(context)?.visible ?? true;
+    final safeBottom = MediaQuery.paddingOf(context).bottom;
     final lift = navVisible
         ? ScaffoldWithBottomNav.floatingBarHeight.h +
+            safeBottom +
             ScaffoldWithBottomNav.floatingBarContentGap.h
         : 8.h;
 
@@ -247,17 +253,23 @@ class _HomeSaveFabSlot extends StatelessWidget {
 class _FloatingBottomNav extends StatelessWidget {
   final int currentIndex;
   final ValueChanged<int> onTap;
+  final double bottomInset;
 
   const _FloatingBottomNav({
     required this.currentIndex,
     required this.onTap,
+    required this.bottomInset,
   });
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final items = <_NavItem>[
-      _NavItem(Icons.home_outlined, Icons.home_rounded, l10n.navHome),
+      _NavItem.fa(
+        FontAwesomeIcons.house,
+        FontAwesomeIcons.solidHouse,
+        l10n.navHome,
+      ),
       _NavItem(
         Icons.calendar_today_outlined,
         Icons.calendar_month_rounded,
@@ -282,37 +294,39 @@ class _FloatingBottomNav extends StatelessWidget {
       color: Colors.transparent,
       elevation: 0,
       child: Container(
-        height: ScaffoldWithBottomNav.floatingBarHeight.h,
-        padding: EdgeInsets.fromLTRB(4.w, 5.h, 4.w, 5.h),
+        // Fixed edge-to-edge bar: no side inset, no left/right radius.
+        padding: EdgeInsets.fromLTRB(4.w, 5.h, 4.w, 5.h + bottomInset),
         decoration: BoxDecoration(
           color: barColor,
-          borderRadius: BorderRadius.circular(100.r),
           boxShadow: [
             BoxShadow(
               color: const Color(0xFF121717).withValues(alpha: 0.10),
-              blurRadius: 20.r,
-              offset: Offset(0, 8.h),
+              blurRadius: 16.r,
+              offset: Offset(0, -4.h),
             ),
             BoxShadow(
               color: const Color(0xFF121717).withValues(alpha: 0.04),
-              blurRadius: 6.r,
-              offset: Offset(0, 2.h),
+              blurRadius: 4.r,
+              offset: Offset(0, -1.h),
             ),
           ],
         ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: List.generate(items.length, (i) {
-            final selected = currentIndex == i;
-            return Expanded(
-              child: _FloatingNavItem(
-                item: items[i],
-                selected: selected,
-                activePill: activePill,
-                onTap: () => onTap(i),
-              ),
-            );
-          }),
+        child: SizedBox(
+          height: ScaffoldWithBottomNav.floatingBarHeight.h - 10.h,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: List.generate(items.length, (i) {
+              final selected = currentIndex == i;
+              return Expanded(
+                child: _FloatingNavItem(
+                  item: items[i],
+                  selected: selected,
+                  activePill: activePill,
+                  onTap: () => onTap(i),
+                ),
+              );
+            }),
+          ),
         ),
       ),
     );
@@ -343,8 +357,8 @@ class _FloatingNavItem extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       child: LayoutBuilder(
         builder: (context, constraints) {
-          // Bound the pill so FittedBox can scaleDown (unbounded maxWidth
-          // previously caused Row overflow when switching tabs).
+          // Bound the pill to the flex slot; keep the icon at a fixed size and
+          // ellipsize the label instead of FittedBox-scaling the whole row.
           return Align(
             alignment: Alignment.center,
             child: ConstrainedBox(
@@ -365,28 +379,29 @@ class _FloatingNavItem extends StatelessWidget {
                   color: selected ? activePill : Colors.transparent,
                   borderRadius: BorderRadius.circular(100.r),
                 ),
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: Alignment.center,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      SizedBox(
-                        width: iconSize,
-                        height: iconSize,
-                        child: Icon(
-                          selected ? item.activeIcon : item.icon,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    SizedBox(
+                      width: iconSize,
+                      height: iconSize,
+                      child: Center(
+                        child: item.buildIcon(
+                          selected: selected,
                           color: iconColor,
                           size: iconSize,
                         ),
                       ),
-                      if (selected) ...[
-                        SizedBox(width: 4.w),
-                        Text(
+                    ),
+                    if (selected) ...[
+                      SizedBox(width: 4.w),
+                      Flexible(
+                        child: Text(
                           item.label,
                           maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                           softWrap: false,
                           textHeightBehavior: const TextHeightBehavior(
                             applyHeightToFirstAscent: false,
@@ -400,9 +415,9 @@ class _FloatingNavItem extends StatelessWidget {
                             leadingDistribution: TextLeadingDistribution.even,
                           ),
                         ),
-                      ],
+                      ),
                     ],
-                  ),
+                  ],
                 ),
               ),
             ),
@@ -414,8 +429,36 @@ class _FloatingNavItem extends StatelessWidget {
 }
 
 class _NavItem {
-  final IconData icon;
-  final IconData activeIcon;
+  final IconData? icon;
+  final IconData? activeIcon;
+  final FaIconData? faIcon;
+  final FaIconData? faActiveIcon;
   final String label;
-  const _NavItem(this.icon, this.activeIcon, this.label);
+
+  const _NavItem(this.icon, this.activeIcon, this.label)
+      : faIcon = null,
+        faActiveIcon = null;
+
+  const _NavItem.fa(this.faIcon, this.faActiveIcon, this.label)
+      : icon = null,
+        activeIcon = null;
+
+  Widget buildIcon({
+    required bool selected,
+    required Color color,
+    required double size,
+  }) {
+    if (faIcon != null) {
+      return FaIcon(
+        selected ? (faActiveIcon ?? faIcon!) : faIcon!,
+        color: color,
+        size: size,
+      );
+    }
+    return Icon(
+      selected ? (activeIcon ?? icon!) : icon!,
+      color: color,
+      size: size,
+    );
+  }
 }

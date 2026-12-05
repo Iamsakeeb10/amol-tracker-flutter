@@ -25,6 +25,12 @@ class AvatarChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final sz = size.r;
     final fs = fontSize.sp;
+    // Prefer an explicit fg; otherwise pick white/dark from fill luminance so
+    // cream wells on Primary stay readable (white-on-cream was illegible).
+    final resolvedFg = foregroundColor ??
+        (ThemeData.estimateBrightnessForColor(color) == Brightness.dark
+            ? Colors.white
+            : AppColors.textPrimary);
     final inner = Container(
       width: sz,
       height: sz,
@@ -33,7 +39,7 @@ class AvatarChip extends StatelessWidget {
       child: Text(
         initial,
         style: TextStyle(
-          color: foregroundColor ?? Colors.white,
+          color: resolvedFg,
           fontWeight: FontWeight.w600,
           fontSize: fs,
         ),

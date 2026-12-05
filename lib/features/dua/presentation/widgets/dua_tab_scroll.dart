@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../../shared/widgets/bottom_nav.dart';
-
-/// Shared scroll padding for Dua tab bodies (matches Home bottom clearance).
-EdgeInsets duaTabScrollPadding(BuildContext context) => EdgeInsets.fromLTRB(
-      20.w,
-      12.h,
-      20.w,
-      FloatingNavScope.clearanceOf(context),
-    );
+/// Shared scroll padding for Dua tab bodies (Dua is outside the tab shell).
+EdgeInsets duaTabScrollPadding(BuildContext context) {
+  final safeBottom = MediaQuery.paddingOf(context).bottom;
+  return EdgeInsets.fromLTRB(
+    20.w,
+    12.h,
+    20.w,
+    (safeBottom > 0 ? safeBottom : 12.h) + 16.h,
+  );
+}
 
 /// Single [CustomScrollView] wrapper used by all Dua tabs for smooth scrolling.
 class DuaTabScrollView extends StatelessWidget {

@@ -190,6 +190,8 @@ AppRouterSetup buildAppRouter() {
           return ScaffoldWithBottomNav(child: child);
         },
         routes: [
+          // Primary tabs only — non-tab feature screens must stay outside
+          // this shell so ScaffoldWithBottomNav is not mounted for them.
           GoRoute(
             path: AppRoutes.home,
             name: 'home',
@@ -206,18 +208,18 @@ AppRouterSetup buildAppRouter() {
             builder: (_, _) => const CommunityScreen(),
           ),
           GoRoute(
-            path: AppRoutes.dua,
-            name: 'dua',
-            builder: (_, state) => DuaScreen(
-              initialCategoryUrl: state.extra as String?,
-            ),
-          ),
-          GoRoute(
             path: AppRoutes.more,
             name: 'more',
             builder: (_, _) => const MoreScreen(),
           ),
         ],
+      ),
+      GoRoute(
+        path: AppRoutes.dua,
+        name: 'dua',
+        builder: (_, state) => DuaScreen(
+          initialCategoryUrl: state.extra as String?,
+        ),
       ),
       GoRoute(
         path: AppRoutes.dayComplete,

@@ -174,8 +174,11 @@ class _UserProfileScreenState extends ConsumerState<UserProfileScreen> {
                                               .toUpperCase()
                                         : 'A'),
                               color: displayAnonymous
-                                  ? AppColors.emeraldLight
-                                  : AppColors.emeraldMid,
+                                  ? AppColors.iconWell
+                                  : AppColors.gold,
+                              foregroundColor: displayAnonymous
+                                  ? AppColors.gold
+                                  : AppColors.onHero,
                               size: 76,
                               ring: true,
                               fontSize: 28,
@@ -398,6 +401,12 @@ class _UserProfileScreenState extends ConsumerState<UserProfileScreen> {
                                           : me.name.trim()),
                                 senderGender: me.gender,
                               ),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: AppColors.gold,
+                          foregroundColor: AppColors.active.isLight
+                              ? AppColors.onHero
+                              : AppColors.emeraldDeep,
+                        ),
                         icon: Icon(
                           Icons.volunteer_activism_outlined,
                           size: 18.r,
@@ -584,7 +593,7 @@ class _DuaPhraseSheetState extends State<DuaPhraseSheet> {
       child: Padding(
         padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 16.h + bottomInset),
         child: CardContainer(
-          color: AppColors.emeraldMid,
+          color: AppColors.cardDark,
           borderColor: AppColors.goldBorder,
           radius: 24,
           padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 16.h),
@@ -597,7 +606,7 @@ class _DuaPhraseSheetState extends State<DuaPhraseSheet> {
                   width: 44.w,
                   height: 4.h,
                   decoration: BoxDecoration(
-                    color: AppColors.cardBorder,
+                    color: AppColors.textMuted.withValues(alpha: 0.35),
                     borderRadius: BorderRadius.circular(999.r),
                   ),
                 ),
@@ -651,13 +660,17 @@ class _DuaPhraseSheetState extends State<DuaPhraseSheet> {
                         },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.gold,
-                    foregroundColor: AppColors.emeraldDeep,
+                    foregroundColor: AppColors.active.isLight
+                        ? AppColors.onHero
+                        : AppColors.emeraldDeep,
                     disabledBackgroundColor: AppColors.gold.withValues(
                       alpha: 0.45,
                     ),
-                    disabledForegroundColor: AppColors.emeraldDeep.withValues(
-                      alpha: 0.75,
-                    ),
+                    disabledForegroundColor:
+                        (AppColors.active.isLight
+                                ? AppColors.onHero
+                                : AppColors.emeraldDeep)
+                            .withValues(alpha: 0.75),
                   ),
                   child: _isSending
                       ? SizedBox(
@@ -666,15 +679,19 @@ class _DuaPhraseSheetState extends State<DuaPhraseSheet> {
                           child: CircularProgressIndicator(
                             strokeWidth: 2,
                             valueColor: AlwaysStoppedAnimation<Color>(
-                              AppColors.emeraldDeep,
+                              AppColors.active.isLight
+                                  ? AppColors.onHero
+                                  : AppColors.emeraldDeep,
                             ),
                           ),
                         )
                       : Text(
                           'পাঠান',
-                          style: AppTextStyles.button(
-                            context,
-                          ).copyWith(color: AppColors.emeraldDeep),
+                          style: AppTextStyles.button(context).copyWith(
+                            color: AppColors.active.isLight
+                                ? AppColors.onHero
+                                : AppColors.emeraldDeep,
+                          ),
                         ),
                 ),
               ),
@@ -760,7 +777,11 @@ class _AmalReadOnlyRow extends StatelessWidget {
           child: AmalFieldIcon(
             fieldId: field.id,
             size: 14.r,
-            color: done ? AppColors.emeraldDeep : AppColors.textSecondary,
+            color: done
+                ? (AppColors.active.isLight
+                    ? AppColors.onHero
+                    : AppColors.emeraldDeep)
+                : AppColors.gold,
           ),
         ),
         SizedBox(width: 10.w),

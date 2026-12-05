@@ -24,9 +24,16 @@ class StreakBadge extends StatelessWidget {
         vertical: compact ? 4.h : 6.h,
       ),
       decoration: BoxDecoration(
-        color: AppColors.warningLight,
+        // Primary: solid tan chip so dark streak text stays crisp.
+        color: AppColors.active.isLight
+            ? AppColors.accentSoft
+            : AppColors.warningLight,
         borderRadius: BorderRadius.circular(99.r),
-        border: Border.all(color: AppColors.warning.withValues(alpha: 0.4)),
+        border: Border.all(
+          color: AppColors.active.isLight
+              ? AppColors.gold.withValues(alpha: 0.12)
+              : AppColors.warning.withValues(alpha: 0.4),
+        ),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -43,7 +50,11 @@ class StreakBadge extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: AppTextStyles.pill(context).copyWith(
               fontSize: compact ? 10.sp : 11.sp,
-              color: AppColors.goldPale,
+              // Primary: goldPale is a cream fill token — use dark text.
+              // Greenish: keep pale gold on the warm streak chip.
+              color: AppColors.active.isLight
+                  ? AppColors.textPrimary
+                  : AppColors.goldPale,
               fontWeight: FontWeight.w600,
             ),
           ),

@@ -175,7 +175,12 @@ class StatCard extends StatelessWidget {
                   style: AppTextStyles.bodySmall(context).copyWith(
                     fontSize: subSize,
                     fontWeight: prominent ? FontWeight.w600 : FontWeight.w400,
-                    color: prominent ? AppColors.goldPale : AppColors.textMuted,
+                    // goldPale is a cream fill on Primary — mute text instead.
+                    color: prominent
+                        ? (AppColors.active.isLight
+                            ? AppColors.textMuted
+                            : AppColors.goldPale)
+                        : AppColors.textMuted,
                     height: 1.1,
                   ),
                   textAlign: TextAlign.center,

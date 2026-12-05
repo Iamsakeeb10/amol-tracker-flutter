@@ -175,14 +175,16 @@ class BadgeTile extends StatelessWidget {
                 width: iconSize,
                 height: iconSize,
                 decoration: BoxDecoration(
-                  color: unlocked
-                      ? AppColors.gold
-                      : AppColors.cardBorder.withValues(alpha: 0.6),
+                  color: unlocked ? AppColors.gold : AppColors.iconWell,
                   borderRadius: BorderRadius.circular(12.r),
                 ),
                 child: Icon(
                   badge.icon,
-                  color: unlocked ? AppColors.emeraldDeep : AppColors.textMuted,
+                  color: unlocked
+                      ? (AppColors.active.isLight
+                          ? AppColors.onHero
+                          : AppColors.emeraldDeep)
+                      : AppColors.textMuted,
                   size: iconInner,
                 ),
               ),

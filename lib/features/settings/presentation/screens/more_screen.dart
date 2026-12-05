@@ -101,6 +101,7 @@ class _MoreScreenState extends ConsumerState<MoreScreen> {
                 AvatarChip(
                   initial: user?.isAnonymousDisplay == true ? '🕌' : initial,
                   color: AppColors.gold,
+                  foregroundColor: AppColors.onHero,
                   size: 44,
                   ring: true,
                 ),

@@ -125,24 +125,22 @@ class DuaCategoryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(AppRadius.xl.r),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Expanded(
-            child: CardContainer(
-              padding: EdgeInsets.all(12.r),
-              radius: AppRadius.xl,
-              color: AppColors.cardDark,
-              onTap: onTap,
-              child: Center(child: DuaCategoryIcon(iconFile: category.icon)),
-            ),
+    // Card chrome matches SurahListTile: default CardContainer padding/radius.
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Expanded(
+          child: CardContainer(
+            onTap: onTap,
+            child: Center(child: DuaCategoryIcon(iconFile: category.icon)),
           ),
-          SizedBox(height: gridSpacing.r),
-          SizedBox(
-            height: labelHeight(context),
+        ),
+        SizedBox(height: gridSpacing.r),
+        SizedBox(
+          height: labelHeight(context),
+          child: GestureDetector(
+            onTap: onTap,
+            behavior: HitTestBehavior.opaque,
             child: Text(
               category.name,
               textAlign: TextAlign.center,
@@ -151,13 +149,13 @@ class DuaCategoryCard extends StatelessWidget {
               style: AppTextStyles.bodyMedium(context).copyWith(
                 fontSize: 13.sp,
                 fontWeight: FontWeight.w600,
-                color: AppColors.textPrimary.withOpacity(0.9),
+                color: AppColors.textPrimary.withValues(alpha: 0.9),
                 height: 1.35,
               ),
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

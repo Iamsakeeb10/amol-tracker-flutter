@@ -103,6 +103,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     child: AvatarChip(
                       initial: user.isAnonymousDisplay ? '🕌' : initial,
                       color: AppColors.gold,
+                      foregroundColor: AppColors.onHero,
                       size: 88,
                       ring: true,
                       fontSize: 34,
@@ -376,10 +377,10 @@ class _EditNameDialogState extends ConsumerState<_EditNameDialog> {
       child: CardContainer(
         padding: EdgeInsets.fromLTRB(18.w, 18.h, 18.w, 14.h),
         borderColor: AppColors.goldBorder.withValues(alpha: 0.8),
-        color: AppColors.emeraldMid.withValues(alpha: 0.98),
+        color: AppColors.cardDark,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.35),
+            color: Colors.black.withValues(alpha: 0.18),
             blurRadius: 24.r,
             offset: Offset(0, 10.h),
           ),
@@ -395,7 +396,7 @@ class _EditNameDialogState extends ConsumerState<_EditNameDialog> {
                   height: 42.r,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: AppColors.goldCard,
+                    color: AppColors.iconWell,
                     borderRadius: BorderRadius.circular(12.r),
                     border: Border.all(color: AppColors.goldBorder),
                   ),
@@ -432,7 +433,7 @@ class _EditNameDialogState extends ConsumerState<_EditNameDialog> {
               width: double.infinity,
               padding: EdgeInsets.symmetric(horizontal: 12.r),
               decoration: BoxDecoration(
-                color: AppColors.emeraldDeep.withValues(alpha: 0.88),
+                color: AppColors.iconWell,
                 borderRadius: BorderRadius.circular(12.r),
                 border: Border.all(
                   color: AppColors.goldBorder.withValues(alpha: 0.45),
@@ -445,7 +446,9 @@ class _EditNameDialogState extends ConsumerState<_EditNameDialog> {
                 enabled: !_isSaving,
                 textInputAction: TextInputAction.done,
                 onSubmitted: (_) => _submit(),
-                style: AppTextStyles.bodyLarge(context),
+                style: AppTextStyles.bodyLarge(context).copyWith(
+                  color: AppColors.textPrimary,
+                ),
                 decoration: InputDecoration(
                   counterText: '',
                   hintText: l10n.displayName,
@@ -474,7 +477,9 @@ class _EditNameDialogState extends ConsumerState<_EditNameDialog> {
                   onPressed: _isSaving ? null : _submit,
                   style: FilledButton.styleFrom(
                     backgroundColor: AppColors.gold,
-                    foregroundColor: AppColors.emeraldDeep,
+                    foregroundColor: AppColors.active.isLight
+                        ? AppColors.onHero
+                        : AppColors.emeraldDeep,
                   ),
                   icon: _isSaving
                       ? SizedBox(
@@ -482,7 +487,9 @@ class _EditNameDialogState extends ConsumerState<_EditNameDialog> {
                           height: 14.r,
                           child: CircularProgressIndicator(
                             strokeWidth: 2,
-                            color: AppColors.emeraldDeep,
+                            color: AppColors.active.isLight
+                                ? AppColors.onHero
+                                : AppColors.emeraldDeep,
                           ),
                         )
                       : Icon(Icons.check_rounded, size: 16.r),

@@ -97,7 +97,7 @@ class _CustomDhikrDialogState extends ConsumerState<CustomDhikrDialog> {
                     fillColor: AppColors.cardDark,
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12.r),
-                      borderSide: const BorderSide(color: AppColors.cardBorder),
+                      borderSide: BorderSide(color: AppColors.cardBorder),
                     ),
                   ),
                 ),
@@ -115,7 +115,7 @@ class _CustomDhikrDialogState extends ConsumerState<CustomDhikrDialog> {
                     fillColor: AppColors.cardDark,
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12.r),
-                      borderSide: const BorderSide(color: AppColors.cardBorder),
+                      borderSide: BorderSide(color: AppColors.cardBorder),
                     ),
                   ),
                 ),

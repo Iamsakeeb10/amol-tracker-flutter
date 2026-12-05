@@ -95,7 +95,7 @@ class HomeQuickNavSection extends StatelessWidget {
           ),
           SizedBox(height: 8.h),
           SizedBox(
-            height: 88.h,
+            height: 68.h,
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               padding: EdgeInsets.symmetric(horizontal: 2.w),
@@ -131,37 +131,47 @@ class _QuickNavCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Label in normal flow (top-left); icon is absolute so it never breaks text.
     return SizedBox(
-      width: 72.w,
-      height: 88.h,
+      width: 104.w,
+      height: 68.h,
       child: CardContainer(
         onTap: item.onTap,
-        padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 10.h),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.center,
+        padding: EdgeInsets.zero,
+        radius: 14,
+        child: Stack(
+          clipBehavior: Clip.hardEdge,
           children: [
-            Container(
-              width: 36.r,
-              height: 36.r,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: AppColors.goldCard,
-                borderRadius: BorderRadius.circular(10.r),
-                border: Border.all(color: AppColors.goldBorder),
+            Padding(
+              padding: EdgeInsets.fromLTRB(10.w, 8.h, 12.w, 8.h),
+              child: Align(
+                alignment: Alignment.topLeft,
+                child: Text(
+                  item.label,
+                  maxLines: 2,
+                  softWrap: true,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTextStyles.bodySmall(context).copyWith(
+                    fontSize: 11.5.sp,
+                    fontWeight: FontWeight.w600,
+                    height: 1.2,
+                    color: AppColors.textPrimary,
+                  ),
+                ),
               ),
-              child: Icon(item.icon, color: AppColors.gold, size: 18.r),
             ),
-            SizedBox(height: 6.h),
-            Text(
-              item.label,
-              textAlign: TextAlign.center,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: AppTextStyles.bodySmall(context).copyWith(
-                fontSize: 10.sp,
-                fontWeight: FontWeight.w600,
-                height: 1.2,
+            Positioned(
+              right: 4.w,
+              bottom: 4.h,
+              child: IgnorePointer(
+                child: Transform.rotate(
+                  angle: -0.28, // ~-16° — decorative tilt into the corner
+                  child: Icon(
+                    item.icon,
+                    size: 42.r,
+                    color: AppColors.gold.withValues(alpha: 0.88),
+                  ),
+                ),
               ),
             ),
           ],

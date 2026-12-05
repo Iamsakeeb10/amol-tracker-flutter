@@ -224,7 +224,7 @@ class AmolIconView extends StatelessWidget {
       return Icon(
         material,
         size: iconSize ?? emojiSize,
-        color: onFilled ? AppColors.emeraldDeep : AppColors.gold,
+        color: onFilled ? AppColors.emeraldDeep : AppColors.textSecondary,
       );
     }
     final text = icon.isNotEmpty

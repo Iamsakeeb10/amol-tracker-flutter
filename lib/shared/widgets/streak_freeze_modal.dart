@@ -107,10 +107,7 @@ class StreakFreezeModal extends StatelessWidget {
               ),
               SizedBox(height: 16.h),
               Container(
-                padding: EdgeInsets.symmetric(
-                  horizontal: 14.w,
-                  vertical: 12.h,
-                ),
+                padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
                 decoration: BoxDecoration(
                   color: AppColors.goldCard,
                   borderRadius: BorderRadius.circular(14.r),
@@ -127,14 +124,16 @@ class StreakFreezeModal extends StatelessWidget {
                     Expanded(
                       child: Text(
                         l10n.streakFreezesLeftThisWeek,
-                        style: AppTextStyles.bodyMedium(context).copyWith(
-                          color: AppColors.textPrimary,
-                        ),
+                        style: AppTextStyles.bodyMedium(
+                          context,
+                        ).copyWith(color: AppColors.textPrimary),
                       ),
                     ),
                     Text(
                       '$freezesLeft / $totalFreezes',
-                      style: AppTextStyles.goldNumeric(context).copyWith(fontSize: 18.sp),
+                      style: AppTextStyles.goldNumeric(
+                        context,
+                      ).copyWith(fontSize: 18.sp),
                     ),
                   ],
                 ),
@@ -174,9 +173,9 @@ class StreakFreezeModal extends StatelessWidget {
                   },
                   child: Text(
                     l10n.streakFreezeResetButton,
-                    style: AppTextStyles.button(context).copyWith(
-                      color: AppColors.textSecondary,
-                    ),
+                    style: AppTextStyles.button(
+                      context,
+                    ).copyWith(color: AppColors.textSecondary),
                   ),
                 ),
               ),

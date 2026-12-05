@@ -36,6 +36,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bangla => 'বাংলা';
 
   @override
+  String get theme => 'Theme';
+
+  @override
+  String get themePrimary => 'Primary';
+
+  @override
+  String get themeGreenish => 'Greenish';
+
+  @override
   String get morningNotification => 'Morning notification';
 
   @override

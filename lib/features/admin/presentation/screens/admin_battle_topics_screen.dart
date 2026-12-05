@@ -58,7 +58,7 @@ class AdminBattleTopicsScreen extends ConsumerWidget {
             },
           );
         },
-        loading: () => const Center(child: CircularProgressIndicator(color: AppColors.gold)),
+        loading: () => Center(child: CircularProgressIndicator(color: AppColors.gold)),
         error: (e, st) => Center(child: Text('Error loading topics', style: TextStyle(color: AppColors.danger))),
       ),
     );

@@ -106,7 +106,7 @@ class AmalRow extends StatelessWidget {
           height: 36.r,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: done ? AppColors.gold : AppColors.cardBorder,
+            color: done ? AppColors.gold : AppColors.iconWell,
             borderRadius: BorderRadius.circular(10.r),
           ),
           child: AmalFieldIcon(
@@ -146,7 +146,7 @@ class AmalRow extends StatelessWidget {
                   Container(
                     width: 3.r,
                     height: 3.r,
-                    decoration: const BoxDecoration(
+                    decoration: BoxDecoration(
                       color: AppColors.textMuted,
                       shape: BoxShape.circle,
                     ),
@@ -210,6 +210,8 @@ class AmalRow extends StatelessWidget {
                 onChanged: onChanged,
                 activeThumbColor: AppColors.emeraldDeep,
                 activeTrackColor: AppColors.gold,
+                inactiveTrackColor: AppColors.iconWell,
+                inactiveThumbColor: AppColors.textSecondary,
                 materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
               ),
             ),
@@ -219,8 +221,7 @@ class AmalRow extends StatelessWidget {
 
     return CardContainer(
       padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
-      color: done ? AppColors.goldCard : AppColors.cardDark,
-      borderColor: done ? AppColors.goldBorder : AppColors.cardBorder,
+      color: AppColors.cardDark,
       child: expandable
           ? Column(
               mainAxisSize: MainAxisSize.min,

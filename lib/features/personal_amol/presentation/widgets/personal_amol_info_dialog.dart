@@ -87,7 +87,7 @@ class _InfoBullet extends StatelessWidget {
           child: Container(
             width: 6.r,
             height: 6.r,
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               color: AppColors.gold,
               shape: BoxShape.circle,
             ),

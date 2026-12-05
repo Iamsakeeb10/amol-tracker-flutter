@@ -78,7 +78,7 @@ class _LessonAudioPlayerState extends State<LessonAudioPlayer> {
       return CardContainer(
         child: SizedBox(
           height: 80.h,
-          child: const Center(
+          child: Center(
             child: CircularProgressIndicator(color: AppColors.gold),
           ),
         ),

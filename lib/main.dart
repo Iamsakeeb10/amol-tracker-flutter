@@ -13,6 +13,7 @@ import 'package:timezone/data/latest.dart' as tz;
 
 import 'app.dart';
 import 'core/services/local_storage_service.dart';
+import 'core/theme/app_palette.dart';
 import 'core/theme/colors.dart';
 import 'core/utils/fcm_notification_display.dart';
 import 'features/widget/home_widget_service.dart';
@@ -37,6 +38,13 @@ Future<void> main() async {
     LocalStorageService.initialize(),
     ScreenUtil.ensureScreenSize(),
   ]);
+
+  // Apply persisted color theme before the first frame paints.
+  final savedTheme = LocalStorageService.getPref<String>(
+    'app_color_theme',
+    'primary',
+  );
+  AppColors.apply(AppColorThemeIdX.fromStorage(savedTheme).palette);
 
   // Capture Flutter framework errors and Dart isolate errors (release only)
   if (kReleaseMode) {
@@ -67,9 +75,9 @@ class _RootApp extends StatelessWidget {
       designSize: const Size(375, 812),
       minTextAdapt: true,
       splitScreenMode: true,
-      builder: (_, _) => const ColoredBox(
+      builder: (_, _) => ColoredBox(
         color: AppColors.emeraldDeep,
-        child: AmolTrackerApp(),
+        child: const AmolTrackerApp(),
       ),
     );
   }

@@ -29,8 +29,7 @@ class AmolExitDialog extends StatelessWidget {
               height: 56.w,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: AppColors.goldCard,
-                border: Border.all(color: AppColors.goldBorder, width: 1.r),
+                color: AppColors.iconWell,
               ),
               child: Icon(
                 Icons.exit_to_app_rounded,

@@ -150,7 +150,7 @@ class _DetailPage extends StatelessWidget {
                 width: 48.w,
                 height: 2.h,
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(
+                  gradient: LinearGradient(
                     colors: [AppColors.gold, AppColors.goldLight],
                   ),
                   borderRadius: BorderRadius.circular(2.r),
@@ -200,7 +200,7 @@ class _DetailPage extends StatelessWidget {
         ),
         SizedBox(height: 14.h),
         CardContainer(
-          border: const Border(
+          border: Border(
             left: BorderSide(color: AppColors.gold, width: 3),
           ),
           child: Column(

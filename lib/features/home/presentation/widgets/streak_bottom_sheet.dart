@@ -540,7 +540,7 @@ class _StatPill extends StatelessWidget {
             width: 28.r,
             height: 28.r,
             decoration: BoxDecoration(
-              color: AppColors.goldCard,
+              color: AppColors.iconWell,
               borderRadius: BorderRadius.circular(8.r),
             ),
             child: Icon(icon, color: AppColors.gold, size: 16.r),
@@ -590,7 +590,7 @@ class _DayCard extends StatelessWidget {
         StreakDayStatus.completed => AppColors.successLight,
         StreakDayStatus.missed => AppColors.dangerLight,
         StreakDayStatus.frozen => AppColors.iceLight,
-        StreakDayStatus.today => AppColors.goldCard,
+        StreakDayStatus.today => AppColors.iconWell,
         StreakDayStatus.preAccount => AppColors.cardDark,
       };
 

@@ -299,7 +299,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                           SizedBox(
                             width: 16.r,
                             height: 16.r,
-                            child: const CircularProgressIndicator(
+                            child: CircularProgressIndicator(
                               strokeWidth: 2,
                               valueColor: AlwaysStoppedAnimation<Color>(
                                 AppColors.emeraldDeep,
@@ -541,7 +541,7 @@ class _SetupSlide extends StatelessWidget {
             child: OutlinedButton(
               onPressed: onRequestNotification,
               style: OutlinedButton.styleFrom(
-                side: const BorderSide(color: AppColors.goldBorder),
+                side: BorderSide(color: AppColors.goldBorder),
               ),
               child: Text(
                 notificationRequested

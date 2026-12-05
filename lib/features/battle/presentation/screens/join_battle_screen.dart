@@ -294,7 +294,7 @@ class _JoinButton extends StatelessWidget {
                 ? SizedBox(
                     height: 20.r,
                     width: 20.r,
-                    child: const CircularProgressIndicator(
+                    child: CircularProgressIndicator(
                       strokeWidth: 2.2,
                       color: AppColors.emeraldDeep,
                     ),

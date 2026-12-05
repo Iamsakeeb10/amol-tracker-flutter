@@ -108,7 +108,7 @@ Future<DateTime?> pickDateTime(BuildContext context, DateTime? initial) async {
     lastDate: DateTime(now.year + 2),
     builder: (ctx, child) => Theme(
       data: Theme.of(ctx).copyWith(
-        colorScheme: const ColorScheme.dark(
+        colorScheme: ColorScheme.dark(
           primary: AppColors.gold,
           onPrimary: AppColors.emeraldDeep,
           surface: AppColors.emeraldMid,
@@ -125,7 +125,7 @@ Future<DateTime?> pickDateTime(BuildContext context, DateTime? initial) async {
     initialTime: TimeOfDay.fromDateTime(base),
     builder: (ctx, child) => Theme(
       data: Theme.of(ctx).copyWith(
-        colorScheme: const ColorScheme.dark(
+        colorScheme: ColorScheme.dark(
           primary: AppColors.gold,
           onPrimary: AppColors.emeraldDeep,
           surface: AppColors.emeraldMid,

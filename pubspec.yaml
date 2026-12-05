@@ -162,8 +162,8 @@ flutter_launcher_icons:
   adaptive_icon_foreground: assets/images/icon_fg.png
 
 flutter_native_splash:
-  color: "#0D3D2E"
+  color: "#FFF9F0"
   android_12:
-    icon_background_color: "#0D3D2E"
+    icon_background_color: "#FFF9F0"
   android: true
   ios: true

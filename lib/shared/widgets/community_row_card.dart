@@ -198,7 +198,7 @@ class _HeaderCell extends StatelessWidget {
       alignment: align == TextAlign.left
           ? Alignment.centerLeft
           : Alignment.center,
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         border: Border(right: BorderSide(color: AppColors.cardBorder)),
       ),
       child: Text(
@@ -242,16 +242,15 @@ class _NameCell extends StatelessWidget {
       width: width.w,
       height: rowH,
       padding: EdgeInsets.symmetric(horizontal: 8.w),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         border: Border(right: BorderSide(color: AppColors.cardBorder)),
       ),
       child: Row(
         children: [
           AvatarChip(
             initial: initial,
-            color: isAnonymousDisplay
-                ? AppColors.emeraldLight
-                : AppColors.emeraldMid,
+            color: AppColors.iconWell,
+            foregroundColor: AppColors.goldLight,
             size: avatarSize,
           ),
           SizedBox(width: 6.w),
@@ -305,7 +304,7 @@ class _StatusCell extends StatelessWidget {
     return Container(
       width: width.w,
       height: rowH,
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         border: Border(right: BorderSide(color: AppColors.cardBorder)),
       ),
       child: Center(
@@ -337,7 +336,7 @@ class _NumericCell extends StatelessWidget {
       return Container(
         width: width.w,
         height: rowH,
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           border: Border(right: BorderSide(color: AppColors.cardBorder)),
         ),
         child: Center(
@@ -361,7 +360,7 @@ class _NumericCell extends StatelessWidget {
     return Container(
       width: width.w,
       height: rowH,
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         border: Border(right: BorderSide(color: AppColors.cardBorder)),
       ),
       child: Center(
@@ -409,7 +408,7 @@ class _ScoreCell extends StatelessWidget {
     return Container(
       width: width.w,
       height: rowH,
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         border: Border(right: BorderSide(color: AppColors.cardBorder)),
       ),
       child: Center(

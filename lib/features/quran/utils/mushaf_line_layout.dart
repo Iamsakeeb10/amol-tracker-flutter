@@ -136,17 +136,19 @@ abstract final class MushafLineLayout {
   static TextSpan buildTextSpan({
     required MushafRenderedLine line,
     required double fontSize,
-    Color textColor = MushafTheme.ink,
-    Color ayahMarkerColor = MushafTheme.ayahMarker,
+    Color? textColor,
+    Color? ayahMarkerColor,
     Color? surahTitleColor,
   }) {
+    final resolvedText = textColor ?? MushafTheme.ink;
+    final resolvedMarker = ayahMarkerColor ?? MushafTheme.ayahMarker;
     if (line.isSurahName) {
       return TextSpan(
         text: line.text,
         style: QuranTextStyles.mushaf(
           fontSize: fontSize,
           fontWeight: FontWeight.w600,
-          color: surahTitleColor ?? ayahMarkerColor,
+          color: surahTitleColor ?? resolvedMarker,
         ),
       );
     }
@@ -157,7 +159,7 @@ abstract final class MushafLineLayout {
         text: line.text,
         style: QuranTextStyles.mushaf(
           fontSize: fontSize,
-          color: textColor,
+          color: resolvedText,
         ),
       );
     }
@@ -165,7 +167,7 @@ abstract final class MushafLineLayout {
     return TextSpan(
       style: QuranTextStyles.mushaf(
         fontSize: fontSize,
-        color: textColor,
+        color: resolvedText,
       ),
       children: [
         for (final segment in segments)
@@ -174,7 +176,7 @@ abstract final class MushafLineLayout {
             style: segment.isAyahEnd
                 ? QuranTextStyles.mushaf(
                     fontSize: fontSize,
-                    color: ayahMarkerColor,
+                    color: resolvedMarker,
                   )
                 : null,
           ),

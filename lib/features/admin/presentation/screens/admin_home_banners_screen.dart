@@ -143,7 +143,7 @@ class _AdminHomeBannersScreenState extends ConsumerState<AdminHomeBannersScreen>
                         ),
                         onPressed: _isLoading ? null : () => _saveContent(context),
                         child: _isLoading 
-                            ? const CircularProgressIndicator(color: AppColors.emeraldDeep)
+                            ? CircularProgressIndicator(color: AppColors.emeraldDeep)
                             : Text(
                                 'Save Custom Content',
                                 style: AppTextStyles.button(context).copyWith(color: AppColors.emeraldDeep),

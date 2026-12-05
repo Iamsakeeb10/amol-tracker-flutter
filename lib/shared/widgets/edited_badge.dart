@@ -19,10 +19,9 @@ class EditedBadge extends StatelessWidget {
       ),
       child: Text(
         'সম্পাদিত',
-        style: AppTextStyles.label(context).copyWith(
-          fontSize: 10.sp,
-          color: AppColors.gold,
-        ),
+        style: AppTextStyles.label(
+          context,
+        ).copyWith(fontSize: 10.sp, color: AppColors.gold),
       ),
     );
   }

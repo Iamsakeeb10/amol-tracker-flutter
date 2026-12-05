@@ -35,7 +35,7 @@ class EditAmalRouteGuard extends ConsumerWidget {
           existingLog: existingLog ?? editable.existingLog,
         );
       },
-      loading: () => const Scaffold(
+      loading: () => Scaffold(
         backgroundColor: AppColors.emeraldDeep,
         body: Center(
           child: CircularProgressIndicator(color: AppColors.gold),
@@ -67,7 +67,7 @@ class _RouteRedirectState extends State<_RouteRedirect> {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
+    return Scaffold(
       backgroundColor: AppColors.emeraldDeep,
       body: Center(child: CircularProgressIndicator(color: AppColors.gold)),
     );

@@ -233,7 +233,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                       child: OutlinedButton(
                         onPressed: _isSigningIn ? null : _handleGuestSignIn,
                         style: OutlinedButton.styleFrom(
-                          side: const BorderSide(color: AppColors.cardBorder),
+                          side: BorderSide(color: AppColors.cardBorder),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(14.r),
                           ),

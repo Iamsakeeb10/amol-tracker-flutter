@@ -49,8 +49,10 @@ class HomeSaveFab extends ConsumerWidget {
     if (!communityDirty && !personalDirty) return const SizedBox.shrink();
 
     final l10n = AppLocalizations.of(context)!;
+    final fabBg = AppColors.accentSoft;
+    final fabFg = AppColors.onAccentSoft;
     final labelStyle = AppTextStyles.button(context).copyWith(
-      color: AppColors.emeraldDeep,
+      color: fabFg,
       fontWeight: FontWeight.w600,
       fontSize: _labelSize.sp,
       height: 1,
@@ -64,18 +66,18 @@ class HomeSaveFab extends ConsumerWidget {
           borderRadius: BorderRadius.circular(_fabHeight.r),
           boxShadow: [
             BoxShadow(
-              color: AppColors.goldLight.withValues(alpha: 0.5),
+              color: AppColors.accentSoft.withValues(alpha: 0.55),
               blurRadius: 18.r,
               spreadRadius: 1.r,
             ),
             BoxShadow(
-              color: AppColors.gold.withValues(alpha: 0.45),
+              color: AppColors.gold.withValues(alpha: 0.22),
               blurRadius: 12.r,
               spreadRadius: 0.5.r,
               offset: Offset(0, 3.h),
             ),
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.18),
+              color: Colors.black.withValues(alpha: 0.12),
               blurRadius: 6.r,
               offset: Offset(0, 4.h),
             ),
@@ -99,12 +101,8 @@ class HomeSaveFab extends ConsumerWidget {
                 horizontal: _fabHorizontalPadding.w,
               ),
               decoration: BoxDecoration(
-                color: AppColors.goldLight,
+                color: fabBg,
                 borderRadius: BorderRadius.circular(_fabHeight.r),
-                border: Border.all(
-                  color: AppColors.goldPale.withValues(alpha: 0.85),
-                  width: 0.8.w,
-                ),
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
@@ -116,14 +114,14 @@ class HomeSaveFab extends ConsumerWidget {
                       height: _iconSize.r,
                       child: CircularProgressIndicator(
                         strokeWidth: 1.5,
-                        color: AppColors.emeraldDeep,
+                        color: fabFg,
                       ),
                     )
                   else
                     Icon(
                       Icons.check_rounded,
                       size: _iconSize.r,
-                      color: AppColors.emeraldDeep,
+                      color: fabFg,
                     ),
                   SizedBox(width: 7.w),
                   Text(l10n.saveFabLabel, style: labelStyle),

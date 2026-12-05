@@ -13,12 +13,13 @@ import '../../../../shared/widgets/card_container.dart';
 import 'home_widgets.dart';
 
 abstract final class HomeUiDialogColors {
-  static final barrier = Colors.black.withValues(alpha: 0.6);
-  static final dialogBorder = AppColors.goldBorder.withValues(alpha: 0.8);
-  static final dialogBg = AppColors.emeraldMid.withValues(alpha: 0.98);
-  static final shadow = Colors.black.withValues(alpha: 0.35);
-  static final sublabelBg = AppColors.goldCard;
-  static final sublabelBorder = AppColors.goldBorder.withValues(alpha: 0.45);
+  static Color get barrier => Colors.black.withValues(alpha: 0.6);
+  static Color get dialogBorder => AppColors.goldBorder.withValues(alpha: 0.8);
+  static Color get dialogBg => AppColors.emeraldMid.withValues(alpha: 0.98);
+  static Color get shadow => Colors.black.withValues(alpha: 0.35);
+  static Color get sublabelBg => AppColors.iconWell;
+  static Color get sublabelBorder =>
+      AppColors.goldBorder.withValues(alpha: 0.45);
 }
 
 Future<void> showHomeAmalDetailsDialog(
@@ -56,9 +57,8 @@ Future<void> showHomeAmalDetailsDialog(
                     height: 42.r,
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      color: AppColors.goldCard,
+                      color: AppColors.iconWell,
                       borderRadius: BorderRadius.circular(12.r),
-                      border: Border.all(color: AppColors.goldBorder),
                     ),
                     child: AmalFieldIcon(
                       fieldId: field.id,
@@ -143,7 +143,7 @@ Future<void> showHomeAmalDetailsDialog(
                       onPressed: () => Navigator.of(dialogContext).pop(),
                       style: OutlinedButton.styleFrom(
                         foregroundColor: AppColors.gold,
-                        side: const BorderSide(color: AppColors.goldBorder),
+                        side: BorderSide(color: AppColors.goldBorder),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12.r),
                         ),

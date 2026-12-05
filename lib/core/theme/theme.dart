@@ -1,31 +1,73 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import 'app_palette.dart';
 import 'colors.dart';
 import 'text_styles.dart';
 
 class AppTheme {
   AppTheme._();
 
-  static ThemeData build(BuildContext context, {Locale? locale}) {
-    final base = ThemeData.dark(useMaterial3: true);
+  static ThemeData build(
+    BuildContext context, {
+    Locale? locale,
+    AppPalette palette = AppPalette.primary,
+  }) {
+    // Ensure getters resolve this palette during ThemeData construction.
+    AppColors.apply(palette);
+
+    final isLight = palette.isLight;
+    final base = isLight
+        ? ThemeData.light(useMaterial3: true)
+        : ThemeData.dark(useMaterial3: true);
     final isBn = locale?.languageCode == 'bn';
     final baseTextTheme = isBn
         ? base.textTheme.apply(fontFamily: 'NotoSansBengali')
         : base.textTheme.apply(fontFamily: 'PlusJakartaSans');
 
+    final colorScheme = isLight
+        ? ColorScheme.light(
+            primary: palette.gold,
+            onPrimary: palette.emeraldDeep,
+            secondary: palette.goldLight,
+            onSecondary: palette.emeraldDeep,
+            surface: palette.emeraldMid,
+            onSurface: palette.textPrimary,
+            error: palette.danger,
+            onError: palette.textPrimary,
+          )
+        : ColorScheme.dark(
+            primary: palette.gold,
+            onPrimary: palette.emeraldDeep,
+            secondary: palette.goldLight,
+            onSecondary: palette.emeraldDeep,
+            surface: palette.emeraldMid,
+            onSurface: palette.textPrimary,
+            error: palette.danger,
+            onError: palette.textPrimary,
+          );
+
+    final overlayStyle = isLight
+        ? const SystemUiOverlayStyle(
+            statusBarColor: Colors.transparent,
+            statusBarIconBrightness: Brightness.dark,
+            statusBarBrightness: Brightness.light,
+            systemNavigationBarColor: Color(0xFFFFF9F0),
+            systemNavigationBarIconBrightness: Brightness.dark,
+          )
+        : const SystemUiOverlayStyle(
+            statusBarColor: Colors.transparent,
+            statusBarIconBrightness: Brightness.light,
+            statusBarBrightness: Brightness.dark,
+            systemNavigationBarColor: Color(0xFF0D3D2E),
+            systemNavigationBarIconBrightness: Brightness.light,
+          );
+
     return base.copyWith(
-      scaffoldBackgroundColor: AppColors.emeraldDeep,
-      colorScheme: const ColorScheme.dark(
-        primary: AppColors.gold,
-        onPrimary: AppColors.emeraldDeep,
-        secondary: AppColors.goldLight,
-        onSecondary: AppColors.emeraldDeep,
-        surface: AppColors.emeraldMid,
-        onSurface: AppColors.textPrimary,
-        error: AppColors.danger,
-        onError: AppColors.textPrimary,
-      ),
+      scaffoldBackgroundColor: palette.emeraldDeep,
+      colorScheme: colorScheme,
+      extensions: <ThemeExtension<dynamic>>[palette],
       textTheme: baseTextTheme.copyWith(
         displayLarge: AppTextStyles.displayLarge(context, locale: locale),
         displayMedium: AppTextStyles.displayMedium(context, locale: locale),
@@ -42,27 +84,27 @@ class AppTheme {
         backgroundColor: Colors.transparent,
         elevation: 0,
         centerTitle: false,
-        iconTheme: const IconThemeData(color: AppColors.textPrimary),
+        iconTheme: IconThemeData(color: palette.textPrimary),
         titleTextStyle: AppTextStyles.headlineMedium(context, locale: locale),
-        systemOverlayStyle: null,
+        systemOverlayStyle: overlayStyle,
       ),
-      bottomNavigationBarTheme: const BottomNavigationBarThemeData(
+      bottomNavigationBarTheme: BottomNavigationBarThemeData(
         backgroundColor: Colors.transparent,
-        selectedItemColor: AppColors.gold,
-        unselectedItemColor: AppColors.textMuted,
+        selectedItemColor: palette.gold,
+        unselectedItemColor: palette.textMuted,
         type: BottomNavigationBarType.fixed,
         elevation: 0,
         showSelectedLabels: true,
         showUnselectedLabels: true,
       ),
       navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: AppColors.emeraldMid.withValues(alpha: 0.65),
-        indicatorColor: AppColors.goldCard,
+        backgroundColor: palette.emeraldMid.withValues(alpha: 0.65),
+        indicatorColor: palette.goldCard,
         iconTheme: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) {
-            return const IconThemeData(color: AppColors.gold);
+            return IconThemeData(color: palette.gold);
           }
-          return const IconThemeData(color: AppColors.textMuted);
+          return IconThemeData(color: palette.textMuted);
         }),
         labelTextStyle: WidgetStateProperty.resolveWith((states) {
           final selected = states.contains(WidgetState.selected);
@@ -76,41 +118,48 @@ class AppTheme {
       switchTheme: SwitchThemeData(
         trackColor: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) {
-            return AppColors.gold;
+            return palette.gold;
           }
-          return AppColors.cardBorder;
+          // Deeper yellow well on Primary; soft wash on Greenish.
+          return isLight ? palette.iconWell : palette.cardDark;
         }),
         thumbColor: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) {
-            return AppColors.emeraldDeep;
+            // Cream thumb on Primary / deep emerald on Greenish — both contrast
+            // against the dark/gold selected track.
+            return palette.emeraldDeep;
           }
-          return AppColors.textSecondary;
+          return palette.textSecondary;
         }),
         trackOutlineColor: const WidgetStatePropertyAll(Colors.transparent),
       ),
       timePickerTheme: TimePickerThemeData(
-        backgroundColor: AppColors.emeraldMid,
-        hourMinuteColor: AppColors.cardBorder,
-        hourMinuteTextColor: AppColors.textPrimary,
-        dayPeriodColor: AppColors.cardBorder,
-        dayPeriodTextColor: AppColors.textPrimary,
-        dialBackgroundColor: AppColors.emeraldLight,
-        dialHandColor: AppColors.gold,
-        dialTextColor: AppColors.textPrimary,
-        entryModeIconColor: AppColors.gold,
+        backgroundColor: palette.emeraldMid,
+        hourMinuteColor: isLight ? palette.iconWell : palette.cardDark,
+        hourMinuteTextColor: palette.textPrimary,
+        dayPeriodColor: isLight ? palette.iconWell : palette.cardDark,
+        dayPeriodTextColor: palette.textPrimary,
+        dialBackgroundColor: palette.emeraldLight,
+        dialHandColor: palette.gold,
+        dialTextColor: palette.textPrimary,
+        entryModeIconColor: palette.gold,
         helpTextStyle: AppTextStyles.label(
           context,
           locale: locale,
-        ).copyWith(color: AppColors.gold),
-        cancelButtonStyle: TextButton.styleFrom(foregroundColor: AppColors.textMuted),
-        confirmButtonStyle: TextButton.styleFrom(foregroundColor: AppColors.gold),
+        ).copyWith(color: palette.gold),
+        cancelButtonStyle: TextButton.styleFrom(
+          foregroundColor: palette.textMuted,
+        ),
+        confirmButtonStyle: TextButton.styleFrom(
+          foregroundColor: palette.gold,
+        ),
       ),
-      dividerTheme: DividerThemeData(
-        color: AppColors.cardBorder,
-        thickness: 1.r,
+      dividerTheme: const DividerThemeData(
+        color: Colors.transparent,
+        thickness: 0,
         space: 0,
       ),
-      iconTheme: IconThemeData(color: AppColors.textPrimary, size: 20.r),
+      iconTheme: IconThemeData(color: palette.textPrimary, size: 20.r),
     );
   }
 }

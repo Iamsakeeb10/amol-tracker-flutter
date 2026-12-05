@@ -113,7 +113,7 @@ class PersonalAmolStepper extends StatelessWidget {
           decoration: BoxDecoration(
             color: onFilled
                 ? AppColors.emeraldDeep.withValues(alpha: 0.14)
-                : AppColors.cardBorder,
+                : AppColors.iconWell,
             shape: BoxShape.circle,
           ),
           child: Icon(

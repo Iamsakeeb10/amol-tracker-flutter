@@ -31,7 +31,7 @@ class ToggleRow extends StatelessWidget {
             height: 34.r,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: AppColors.cardBorder,
+              color: AppColors.iconWell,
               borderRadius: BorderRadius.circular(10.r),
             ),
             child: Icon(icon, size: 16.r, color: AppColors.gold),
@@ -64,6 +64,8 @@ class ToggleRow extends StatelessWidget {
             onChanged: onChanged,
             activeThumbColor: AppColors.emeraldDeep,
             activeTrackColor: AppColors.gold,
+            inactiveTrackColor: AppColors.iconWell,
+            inactiveThumbColor: AppColors.textSecondary,
           ),
         ],
       ),
@@ -104,7 +106,7 @@ class NavRow extends StatelessWidget {
               height: 34.r,
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: AppColors.cardBorder,
+                color: AppColors.iconWell,
                 borderRadius: BorderRadius.circular(10.r),
               ),
               child: Icon(icon, size: 16.r, color: color),

@@ -195,7 +195,7 @@ class AdminKnowledgeBattleScreen extends ConsumerWidget {
             ],
           );
         },
-        loading: () => const Center(
+        loading: () => Center(
           child: CircularProgressIndicator(color: AppColors.gold),
         ),
         error: (err, stack) => Center(

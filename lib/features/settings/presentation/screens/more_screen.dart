@@ -16,6 +16,7 @@ import '../../../../providers/notification_provider.dart';
 import '../../../../providers/syllabus_provider.dart';
 import '../../../../shared/widgets/app_scaffold.dart';
 import '../../../../shared/widgets/avatar_chip.dart';
+import '../../../../shared/widgets/bottom_nav.dart';
 import '../../../../shared/widgets/card_container.dart';
 import '../../../../shared/widgets/section_header.dart';
 import '../../../../shared/widgets/streak_badge.dart';
@@ -56,7 +57,12 @@ class _MoreScreenState extends ConsumerState<MoreScreen> {
     return AppScaffold(handleExitBack: false,
       padding: EdgeInsets.zero,
       body: ListView(
-        padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 100.h),
+        padding: EdgeInsets.fromLTRB(
+          20.w,
+          12.h,
+          20.w,
+          FloatingNavScope.clearanceOf(context),
+        ),
         children: [
           Row(
             children: [

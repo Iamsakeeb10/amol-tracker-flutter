@@ -23,16 +23,18 @@ class MushafPaperTheme {
 
 /// Visual and layout tokens for the line-based mushaf reader.
 abstract final class MushafTheme {
-  // Paper & ink (app emerald default)
-  static const paper = AppColors.emeraldMid;
-  static const paperBorder = AppColors.emeraldLight;
-  static const ink = AppColors.textPrimary;
-  static const surahTitle = AppColors.gold;
-  static const ayahMarker = AppColors.gold;
-  static const pageNumber = AppColors.textSecondary;
+  // Paper & ink (tracks active app palette for theme index 0)
+  static Color get paper => AppColors.emeraldMid;
+  static Color get paperBorder => AppColors.emeraldLight;
+  static Color get ink => AppColors.textPrimary;
+  static Color get surahTitle => AppColors.gold;
+  static Color get ayahMarker => AppColors.gold;
+  static Color get pageNumber => AppColors.textSecondary;
 
   /// User-selectable paper themes (background + ink pairs).
-  static const paperThemes = <MushafPaperTheme>[
+  /// Index 0 mirrors the active app palette via getters above when building UI;
+  /// this list supplies concrete swatches for the picker (rebuilt each access).
+  static List<MushafPaperTheme> get paperThemes => <MushafPaperTheme>[
     MushafPaperTheme(
       paper: AppColors.emeraldMid,
       ink: AppColors.textPrimary,

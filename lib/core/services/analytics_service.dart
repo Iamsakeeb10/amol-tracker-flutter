@@ -282,6 +282,14 @@ class AnalyticsService {
     );
   }
 
+  Future<void> logColorThemeChanged({required String theme}) async {
+    if (!_enabled) return;
+    await _analytics.logEvent(
+      name: 'color_theme_changed',
+      parameters: {'theme': theme},
+    );
+  }
+
   Future<void> logAnonymousModeChanged({required bool enabled}) async {
     if (!_enabled) return;
     await _analytics.logEvent(

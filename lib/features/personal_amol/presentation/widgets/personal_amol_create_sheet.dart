@@ -351,7 +351,7 @@ class _PersonalAmolCreateSheetState extends ConsumerState<PersonalAmolCreateShee
       expand: false,
       builder: (context, scrollController) {
         return Container(
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             color: AppColors.emeraldMid,
             borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
           ),
@@ -569,7 +569,7 @@ class _PersonalAmolCreateSheetState extends ConsumerState<PersonalAmolCreateShee
                   // device bottom safe area otherwise.
                   12.h + bottomInset + (bottomInset == 0 ? bottomSafeArea : 0),
                 ),
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   color: AppColors.emeraldMid,
                 ),
                 child: SizedBox(
@@ -588,7 +588,7 @@ class _PersonalAmolCreateSheetState extends ConsumerState<PersonalAmolCreateShee
                       ),
                     ),
                     icon: _isSaving
-                        ? const SizedBox(
+                        ? SizedBox(
                             width: 22,
                             height: 22,
                             child: CircularProgressIndicator(

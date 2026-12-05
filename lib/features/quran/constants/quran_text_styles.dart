@@ -14,7 +14,7 @@ class QuranTextStyles {
   /// Ayah list / surah scroll Arabic — raw Tanzil text, no code-point rewriting.
   static TextStyle arabic({
     required double fontSize,
-    Color color = AppColors.textPrimary,
+    Color? color,
     double height = QuranConstants.arabicLineHeight,
     FontWeight fontWeight = FontWeight.w400,
     Color? backgroundColor,
@@ -24,7 +24,7 @@ class QuranTextStyles {
       fontFamily: fontFamily ?? QuranConstants.arabicFontFamily,
       fontSize: fontSize,
       height: height,
-      color: color,
+      color: color ?? AppColors.textPrimary,
       fontWeight: fontWeight,
       backgroundColor: backgroundColor,
       decoration: TextDecoration.none,
@@ -38,7 +38,7 @@ class QuranTextStyles {
   /// metrics. Forcing a tight [TextStyle.height] clips Arabic diacritics.
   static TextStyle mushaf({
     required double fontSize,
-    Color color = AppColors.textPrimary,
+    Color? color,
     FontWeight fontWeight = FontWeight.w400,
     double? height,
   }) {
@@ -46,7 +46,7 @@ class QuranTextStyles {
       fontFamily: QuranConstants.mushafFontFamily,
       fontSize: fontSize,
       height: height,
-      color: color,
+      color: color ?? AppColors.textPrimary,
       fontWeight: fontWeight,
       decoration: TextDecoration.none,
       leadingDistribution: TextLeadingDistribution.proportional,

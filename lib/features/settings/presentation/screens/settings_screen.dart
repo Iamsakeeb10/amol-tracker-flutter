@@ -8,21 +8,23 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/router/routes.dart';
 import '../../../../core/services/analytics_service.dart';
+import '../../../../core/theme/app_palette.dart';
 import '../../../../core/theme/colors.dart';
 import '../../../../core/theme/text_styles.dart';
 import '../../../../core/utils/time_display_helper.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../../../../models/user_model.dart';
 import '../../../../providers/auth_provider.dart';
+import '../../../../providers/color_theme_provider.dart';
 import '../../../../providers/leaderboard_provider.dart';
 import '../../../../providers/locale_provider.dart';
 import '../../../../providers/notification_provider.dart';
-import '../../../widget/widget_pin_service.dart';
 import '../../../../shared/widgets/app_scaffold.dart';
 import '../../../../shared/widgets/card_container.dart';
+import '../../../../shared/widgets/gender_selection_modal.dart';
 import '../../../../shared/widgets/section_header.dart';
 import '../../../../shared/widgets/toggle_row.dart';
-import '../../../../shared/widgets/gender_selection_modal.dart';
-import '../../../../l10n/app_localizations.dart';
-import '../../../../models/user_model.dart';
+import '../../../widget/widget_pin_service.dart';
 
 class SettingsScreen extends ConsumerStatefulWidget {
   const SettingsScreen({super.key});
@@ -166,6 +168,85 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     }
   }
 
+  Future<void> _showThemeSheet() async {
+    final l10n = AppLocalizations.of(context)!;
+    await showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: AppColors.emeraldMid,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(18.r)),
+      ),
+      builder: (ctx) {
+        return Consumer(
+          builder: (ctx, ref, _) {
+            final themeId = ref.watch(colorThemeProvider);
+            return Padding(
+              padding: EdgeInsets.fromLTRB(18.w, 16.h, 18.w, 22.h),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(l10n.theme, style: AppTextStyles.headlineMedium(ctx)),
+                  SizedBox(height: 16.h),
+                  Container(
+                    decoration: BoxDecoration(
+                      color: AppColors.cardDark,
+                      borderRadius: BorderRadius.circular(12.r),
+                      border: Border.all(color: AppColors.cardBorder),
+                    ),
+                    child: Column(
+                      children: [
+                        _ThemeOptionTile(
+                          title: l10n.themePrimary,
+                          selected: themeId == AppColorThemeId.primary,
+                          swatchColors: const [
+                            Color(0xFFFFF9F0),
+                            Color(0xFFFFF3DE),
+                            Color(0xFF093033),
+                            Color(0xFFF8E5C0),
+                          ],
+                          onTap: () {
+                            ref
+                                .read(colorThemeProvider.notifier)
+                                .setTheme(AppColorThemeId.primary);
+                            AnalyticsService.instance.logColorThemeChanged(
+                              theme: 'primary',
+                            );
+                            Navigator.pop(ctx);
+                          },
+                        ),
+                        const Divider(height: 1),
+                        _ThemeOptionTile(
+                          title: l10n.themeGreenish,
+                          selected: themeId == AppColorThemeId.greenish,
+                          swatchColors: const [
+                            Color(0xFF0D3D2E),
+                            Color(0xFF1A5C42),
+                            Color(0xFFC9A84C),
+                            Color(0xFFF5DFA0),
+                          ],
+                          onTap: () {
+                            ref
+                                .read(colorThemeProvider.notifier)
+                                .setTheme(AppColorThemeId.greenish);
+                            AnalyticsService.instance.logColorThemeChanged(
+                              theme: 'greenish',
+                            );
+                            Navigator.pop(ctx);
+                          },
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
+
   Future<void> _showLanguageSheet() async {
     final l10n = AppLocalizations.of(context)!;
     await showModalBottomSheet<void>(
@@ -184,10 +265,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    l10n.language,
-                    style: AppTextStyles.headlineMedium(ctx),
-                  ),
+                  Text(l10n.language, style: AppTextStyles.headlineMedium(ctx)),
                   SizedBox(height: 16.h),
                   Container(
                     decoration: BoxDecoration(
@@ -198,8 +276,14 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     child: Column(
                       children: [
                         ListTile(
-                          contentPadding: EdgeInsets.symmetric(horizontal: 16.w),
-                          leading: Icon(Icons.language_outlined, size: 20.r, color: AppColors.gold),
+                          contentPadding: EdgeInsets.symmetric(
+                            horizontal: 16.w,
+                          ),
+                          leading: Icon(
+                            Icons.language_outlined,
+                            size: 20.r,
+                            color: AppColors.gold,
+                          ),
                           title: Text(
                             l10n.english,
                             style: AppTextStyles.bodyLarge(ctx),
@@ -213,15 +297,25 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                                 : AppColors.textMuted,
                           ),
                           onTap: () {
-                            ref.read(localeProvider.notifier).setLocale(const Locale('en'));
-                            AnalyticsService.instance.logLanguageChanged(language: 'en');
+                            ref
+                                .read(localeProvider.notifier)
+                                .setLocale(const Locale('en'));
+                            AnalyticsService.instance.logLanguageChanged(
+                              language: 'en',
+                            );
                             Navigator.pop(ctx);
                           },
                         ),
                         const Divider(height: 1),
                         ListTile(
-                          contentPadding: EdgeInsets.symmetric(horizontal: 16.w),
-                          leading: Icon(Icons.language_outlined, size: 20.r, color: AppColors.gold),
+                          contentPadding: EdgeInsets.symmetric(
+                            horizontal: 16.w,
+                          ),
+                          leading: Icon(
+                            Icons.language_outlined,
+                            size: 20.r,
+                            color: AppColors.gold,
+                          ),
                           title: Text(
                             l10n.bangla,
                             style: AppTextStyles.bodyLarge(ctx),
@@ -235,8 +329,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                                 : AppColors.textMuted,
                           ),
                           onTap: () {
-                            ref.read(localeProvider.notifier).setLocale(const Locale('bn'));
-                            AnalyticsService.instance.logLanguageChanged(language: 'bn');
+                            ref
+                                .read(localeProvider.notifier)
+                                .setLocale(const Locale('bn'));
+                            AnalyticsService.instance.logLanguageChanged(
+                              language: 'bn',
+                            );
                             Navigator.pop(ctx);
                           },
                         ),
@@ -388,14 +486,20 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       debugPrint('[Rating] Checking if InAppReview is available...');
       final isAvailable = await inAppReview.isAvailable();
       debugPrint('[Rating] InAppReview available: $isAvailable');
-      
+
       if (isAvailable) {
         debugPrint('[Rating] Attempting to request in-app review dialog...');
         await inAppReview.requestReview();
-        debugPrint('[Rating] requestReview completed (Note: dialog may not show if quota reached or on emulator).');
+        debugPrint(
+          '[Rating] requestReview completed (Note: dialog may not show if quota reached or on emulator).',
+        );
       } else {
-        debugPrint('[Rating] In-app review unavailable, falling back to url launcher...');
-        final url = Uri.parse('https://play.google.com/store/apps/details?id=com.shakib.amol.amol_tracker_app');
+        debugPrint(
+          '[Rating] In-app review unavailable, falling back to url launcher...',
+        );
+        final url = Uri.parse(
+          'https://play.google.com/store/apps/details?id=com.shakib.amol.amol_tracker_app',
+        );
         if (!await launchUrl(url, mode: LaunchMode.externalApplication)) {
           throw Exception('Could not launch $url');
         }
@@ -418,6 +522,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final prefsNotifier = ref.read(notificationPrefsProvider.notifier);
     final me = ref.watch(currentUserProvider).asData?.value;
     final locale = ref.watch(localeProvider);
+    final colorTheme = ref.watch(colorThemeProvider);
     final authUid = ref.watch(authStateProvider).asData?.value?.uid;
     if (me != null && _lastSyncedUid != authUid) {
       _showInLeaderboard = me.showOnLeaderboard;
@@ -608,21 +713,33 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             child: Column(
               children: [
                 NavRow(
+                  icon: Icons.palette_outlined,
+                  title: l10n.theme,
+                  trailing: colorTheme == AppColorThemeId.greenish
+                      ? l10n.themeGreenish
+                      : l10n.themePrimary,
+                  onTap: _showThemeSheet,
+                ),
+                const Divider(),
+                NavRow(
                   icon: Icons.person_outline_rounded,
                   title: l10n.settingsGender,
                   trailing: me?.gender != null
-                      ? (me!.gender == 'male' ? l10n.genderMale : l10n.genderFemale)
+                      ? (me!.gender == 'male'
+                            ? l10n.genderMale
+                            : l10n.genderFemale)
                       : null,
                   onTap: () {
                     AnalyticsService.instance.logGenderSettingsOpened();
-                    AnalyticsService.instance.logMessage('Gender settings opened');
+                    AnalyticsService.instance.logMessage(
+                      'Gender settings opened',
+                    );
                     showDialog<void>(
                       context: context,
                       barrierDismissible: true,
                       barrierColor: Colors.black.withValues(alpha: 0.54),
-                      builder: (_) => const GenderSelectionModal(
-                        customSubtitle: '',
-                      ),
+                      builder: (_) =>
+                          const GenderSelectionModal(customSubtitle: ''),
                     );
                   },
                 ),
@@ -634,7 +751,11 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     subtitle: l10n.specialTimeToggleSubtitle,
                     value: me?.specialTimeActive ?? false,
                     onChanged: (v) async {
-                      final authUid = ref.read(authStateProvider).asData?.value?.uid;
+                      final authUid = ref
+                          .read(authStateProvider)
+                          .asData
+                          ?.value
+                          ?.uid;
                       if (authUid == null) return;
                       await ref
                           .read(firestoreServiceProvider)
@@ -658,7 +779,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 NavRow(
                   icon: Icons.language_outlined,
                   title: l10n.language,
-                  trailing: locale.languageCode == 'bn' ? l10n.bangla : l10n.english,
+                  trailing: locale.languageCode == 'bn'
+                      ? l10n.bangla
+                      : l10n.english,
                   onTap: _showLanguageSheet,
                 ),
               ],
@@ -694,13 +817,21 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 NavRow(
                   icon: Icons.description_outlined,
                   title: l10n.termsAndConditions,
-                  onTap: () => launchUrl(Uri.parse('https://iamsakeeb10.github.io/amol-tracker-legal/terms_conditions.html')),
+                  onTap: () => launchUrl(
+                    Uri.parse(
+                      'https://iamsakeeb10.github.io/amol-tracker-legal/terms_conditions.html',
+                    ),
+                  ),
                 ),
                 const Divider(),
                 NavRow(
                   icon: Icons.privacy_tip_outlined,
                   title: l10n.privacyPolicy,
-                  onTap: () => launchUrl(Uri.parse('https://iamsakeeb10.github.io/amol-tracker-legal/privacy_policy.html')),
+                  onTap: () => launchUrl(
+                    Uri.parse(
+                      'https://iamsakeeb10.github.io/amol-tracker-legal/privacy_policy.html',
+                    ),
+                  ),
                 ),
                 const Divider(),
                 NavRow(
@@ -724,14 +855,59 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             Center(
               child: Text(
                 l10n.appVersion(_version),
-                style: AppTextStyles.bodyMedium(context).copyWith(
-                  color: AppColors.textMuted,
-                ),
+                style: AppTextStyles.bodyMedium(
+                  context,
+                ).copyWith(color: AppColors.textMuted),
               ),
             ),
           ],
         ],
       ),
+    );
+  }
+}
+
+class _ThemeOptionTile extends StatelessWidget {
+  const _ThemeOptionTile({
+    required this.title,
+    required this.selected,
+    required this.swatchColors,
+    required this.onTap,
+  });
+
+  final String title;
+  final bool selected;
+  final List<Color> swatchColors;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListTile(
+      contentPadding: EdgeInsets.symmetric(horizontal: 16.w),
+      leading: SizedBox(
+        width: 44.w,
+        child: Row(
+          children: [
+            for (final color in swatchColors.take(4))
+              Container(
+                width: 10.r,
+                height: 10.r,
+                margin: EdgeInsets.only(right: 2.w),
+                decoration: BoxDecoration(
+                  color: color,
+                  shape: BoxShape.circle,
+                  border: Border.all(color: AppColors.cardBorder, width: 0.5),
+                ),
+              ),
+          ],
+        ),
+      ),
+      title: Text(title, style: AppTextStyles.bodyLarge(context)),
+      trailing: Icon(
+        selected ? Icons.radio_button_checked : Icons.radio_button_off,
+        color: selected ? AppColors.gold : AppColors.textMuted,
+      ),
+      onTap: onTap,
     );
   }
 }

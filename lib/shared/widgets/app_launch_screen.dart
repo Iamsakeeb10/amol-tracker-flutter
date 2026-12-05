@@ -71,7 +71,6 @@ class _LaunchLogo extends StatelessWidget {
             AppColors.emeraldMid.withValues(alpha: 0.4),
           ],
         ),
-        border: Border.all(color: AppColors.goldBorder, width: 1.5.r),
         boxShadow: [
           BoxShadow(
             color: AppColors.gold.withValues(alpha: 0.18),
@@ -100,7 +99,7 @@ class _LaunchBackground extends StatelessWidget {
     return Stack(
       fit: StackFit.expand,
       children: [
-        const DecoratedBox(
+        DecoratedBox(
           decoration: BoxDecoration(
             gradient: RadialGradient(
               center: Alignment(0, -0.55),

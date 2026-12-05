@@ -59,7 +59,7 @@ class _SyllabusLibraryScreenState extends ConsumerState<SyllabusLibraryScreen> {
         ),
       ),
       body: coursesAsync.when(
-        loading: () => const Center(
+        loading: () => Center(
           child: CircularProgressIndicator(color: AppColors.gold),
         ),
         error: (_, _) => Center(
@@ -100,15 +100,15 @@ class _SyllabusLibraryScreenState extends ConsumerState<SyllabusLibraryScreen> {
                       prefixIcon: Icon(Icons.search_rounded, size: 20.r),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(AppRadius.md.r),
-                        borderSide: const BorderSide(color: AppColors.cardBorder),
+                        borderSide: BorderSide(color: AppColors.cardBorder),
                       ),
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(AppRadius.md.r),
-                        borderSide: const BorderSide(color: AppColors.cardBorder),
+                        borderSide: BorderSide(color: AppColors.cardBorder),
                       ),
                       focusedBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(AppRadius.md.r),
-                        borderSide: const BorderSide(color: AppColors.goldBorder),
+                        borderSide: BorderSide(color: AppColors.goldBorder),
                       ),
                     ),
                   ),

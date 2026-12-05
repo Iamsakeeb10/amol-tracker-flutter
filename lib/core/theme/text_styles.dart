@@ -19,14 +19,14 @@ class AppTextStyles {
     Locale? locale,
     required double fontSize,
     FontWeight fontWeight = FontWeight.w600,
-    Color color = AppColors.textPrimary,
+    Color? color,
     double? height,
     double letterSpacing = 0,
   }) {
     return TextStyle(
       fontSize: fontSize,
       fontWeight: fontWeight,
-      color: color,
+      color: color ?? AppColors.textPrimary,
       height: height,
       letterSpacing: letterSpacing,
       fontFamily: _isBn(context, locale: locale)
@@ -41,7 +41,7 @@ class AppTextStyles {
     Locale? locale,
     required double fontSize,
     FontWeight fontWeight = FontWeight.w400,
-    Color color = AppColors.textPrimary,
+    Color? color,
     double? height,
     double letterSpacing = 0,
   }) {

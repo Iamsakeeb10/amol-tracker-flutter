@@ -32,6 +32,7 @@ class AppScaffold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isLight = AppColors.active.isLight;
     final scaffold = Scaffold(
       extendBody: true,
       resizeToAvoidBottomInset: resizeToAvoidBottomInset,
@@ -42,23 +43,35 @@ class AppScaffold extends StatelessWidget {
       floatingActionButtonLocation: floatingActionButtonLocation,
       body: Stack(
         children: [
-          const Positioned.fill(
+          Positioned.fill(
             child: DecoratedBox(
               decoration: BoxDecoration(
                 gradient: RadialGradient(
-                  center: Alignment(0, -0.6),
+                  center: const Alignment(0, -0.6),
                   radius: 1.4,
-                  colors: [
-                    AppColors.emeraldLight,
-                    AppColors.emeraldMid,
-                    AppColors.emeraldDeep,
-                  ],
-                  stops: [0.0, 0.5, 1.0],
+                  colors: isLight
+                      ? [
+                          AppColors.emeraldLight,
+                          AppColors.emeraldDeep,
+                          AppColors.emeraldDeep,
+                        ]
+                      : [
+                          AppColors.emeraldLight,
+                          AppColors.emeraldMid,
+                          AppColors.emeraldDeep,
+                        ],
+                  stops: const [0.0, 0.5, 1.0],
                 ),
               ),
             ),
           ),
-          if (showGeoBackground) const Positioned.fill(child: _GeoOverlay()),
+          if (showGeoBackground)
+            Positioned.fill(
+              child: _GeoOverlay(
+                accent: AppColors.gold,
+                isLight: isLight,
+              ),
+            ),
           SafeArea(
             bottom: safeAreaBottom,
             child: Padding(
@@ -77,21 +90,33 @@ class AppScaffold extends StatelessWidget {
 }
 
 class _GeoOverlay extends StatelessWidget {
-  const _GeoOverlay();
+  const _GeoOverlay({required this.accent, required this.isLight});
+
+  final Color accent;
+  final bool isLight;
 
   @override
   Widget build(BuildContext context) {
     return IgnorePointer(
-      child: CustomPaint(painter: _GeoPainter(), size: Size.infinite),
+      child: CustomPaint(
+        painter: _GeoPainter(accent: accent, isLight: isLight),
+        size: Size.infinite,
+      ),
     );
   }
 }
 
 class _GeoPainter extends CustomPainter {
+  _GeoPainter({required this.accent, required this.isLight});
+
+  final Color accent;
+  final bool isLight;
+
   @override
   void paint(Canvas canvas, Size size) {
+    final baseAlpha = isLight ? 0.035 : 0.06;
     final paint = Paint()
-      ..color = AppColors.gold.withValues(alpha: 0.06)
+      ..color = accent.withValues(alpha: baseAlpha)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.r;
 
@@ -101,10 +126,12 @@ class _GeoPainter extends CustomPainter {
     canvas.drawCircle(
       Offset(size.width * 0.5, size.height - 60.h),
       120.r,
-      paint..color = AppColors.gold.withValues(alpha: 0.04),
+      paint..color = accent.withValues(alpha: isLight ? 0.025 : 0.04),
     );
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+  bool shouldRepaint(covariant _GeoPainter oldDelegate) {
+    return oldDelegate.accent != accent || oldDelegate.isLight != isLight;
+  }
 }

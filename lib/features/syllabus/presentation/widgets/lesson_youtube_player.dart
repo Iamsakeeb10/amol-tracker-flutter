@@ -70,15 +70,18 @@ class _LessonYoutubePlayerState extends State<LessonYoutubePlayer> {
     super.dispose();
   }
 
-  YoutubePlayerTheme get _playerTheme => const YoutubePlayerTheme(
+  YoutubePlayerTheme get _playerTheme => YoutubePlayerTheme(
         progressBarActiveColor: AppColors.gold,
-        progressBarBufferedColor: Color(0x66C9A84C),
-        progressBarBackgroundColor: Color(0x33FFFFFF),
+        progressBarBufferedColor: AppColors.gold.withValues(alpha: 0.4),
+        progressBarBackgroundColor: AppColors.textPrimary.withValues(alpha: 0.2),
         controlsColor: AppColors.cream,
         controlsBackgroundGradient: LinearGradient(
           begin: Alignment.bottomCenter,
           end: Alignment.topCenter,
-          colors: [Color(0xCC0D3D2E), Colors.transparent],
+          colors: [
+            AppColors.emeraldDeep.withValues(alpha: 0.8),
+            Colors.transparent,
+          ],
         ),
       );
 

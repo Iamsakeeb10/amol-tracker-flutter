@@ -88,7 +88,7 @@ class _LessonViewerScreenState extends ConsumerState<LessonViewerScreen> {
         ),
       ),
       body: lessonAsync.when(
-        loading: () => const Center(
+        loading: () => Center(
           child: CircularProgressIndicator(color: AppColors.gold),
         ),
         error: (_, _) => Center(

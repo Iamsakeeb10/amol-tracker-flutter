@@ -86,7 +86,7 @@ class AdminCourseTile extends StatelessWidget {
                   icon: Icon(Icons.playlist_play_rounded, size: 16.r),
                   label: Text(l10n.adminCourseManageLessons),
                   style: OutlinedButton.styleFrom(
-                    side: const BorderSide(color: AppColors.cardBorder),
+                    side: BorderSide(color: AppColors.cardBorder),
                     foregroundColor: AppColors.goldLight,
                     padding: EdgeInsets.symmetric(vertical: 8.h),
                   ),
@@ -168,7 +168,7 @@ class AdminCourseTile extends StatelessWidget {
                   onPressed: () => Navigator.pop(ctx, true),
                   child: Text(
                     l10n.delete,
-                    style: const TextStyle(color: AppColors.danger),
+                    style: TextStyle(color: AppColors.danger),
                   ),
                 ),
               ],

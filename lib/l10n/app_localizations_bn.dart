@@ -36,6 +36,15 @@ class AppLocalizationsBn extends AppLocalizations {
   String get bangla => 'বাংলা';
 
   @override
+  String get theme => 'থিম';
+
+  @override
+  String get themePrimary => 'প্রাইমারি';
+
+  @override
+  String get themeGreenish => 'সবুজাভ';
+
+  @override
   String get morningNotification => 'সকালের নোটিফিকেশন';
 
   @override

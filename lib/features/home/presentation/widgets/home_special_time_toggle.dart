@@ -19,6 +19,8 @@ class HomeSpecialTimeToggle extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final isActive = ref.watch(isSpecialTimeActiveForCurrentEntryProvider);
 
+    final onHero = AppColors.onHero;
+
     return Padding(
       padding: EdgeInsets.only(bottom: 12.h),
       child: SizedBox(
@@ -26,16 +28,18 @@ class HomeSpecialTimeToggle extends ConsumerWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Icon(Icons.auto_awesome, size: 16.r, color: AppColors.gold),
+            Icon(Icons.auto_awesome, size: 16.r, color: AppColors.accentSoft),
             SizedBox(width: 8.w),
             Expanded(
               child: Text(
                 l10n.specialTimeToggleTitle,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: AppTextStyles.bodyLarge(
-                  context,
-                ).copyWith(fontSize: 13.sp, fontWeight: FontWeight.w600),
+                style: AppTextStyles.bodyLarge(context).copyWith(
+                  fontSize: 13.sp,
+                  fontWeight: FontWeight.w600,
+                  color: onHero,
+                ),
               ),
             ),
             GestureDetector(
@@ -56,8 +60,10 @@ class HomeSpecialTimeToggle extends ConsumerWidget {
                         value: isActive,
                         onChanged: null,
                         materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                        activeThumbColor: AppColors.emeraldDeep,
-                        activeTrackColor: AppColors.gold,
+                        activeThumbColor: onHero,
+                        activeTrackColor: AppColors.accentSoft,
+                        inactiveThumbColor: onHero.withValues(alpha: 0.9),
+                        inactiveTrackColor: onHero.withValues(alpha: 0.22),
                       ),
                     ),
                   ),

@@ -67,7 +67,7 @@ class AdminBattleQuestionsScreen extends ConsumerWidget {
             },
           );
         },
-        loading: () => const Center(child: CircularProgressIndicator(color: AppColors.gold)),
+        loading: () => Center(child: CircularProgressIndicator(color: AppColors.gold)),
         error: (e, st) => Center(child: Text('Error loading questions: $e', style: TextStyle(color: AppColors.danger))),
       ),
     );

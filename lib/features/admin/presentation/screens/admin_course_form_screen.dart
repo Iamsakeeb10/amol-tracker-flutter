@@ -280,7 +280,7 @@ class _AdminCourseFormScreenState extends ConsumerState<AdminCourseFormScreen> {
                   icon: Icon(Icons.playlist_play_rounded, size: 18.r),
                   label: Text(l10n.adminCourseManageLessons),
                   style: OutlinedButton.styleFrom(
-                    side: const BorderSide(color: AppColors.goldBorder),
+                    side: BorderSide(color: AppColors.goldBorder),
                     foregroundColor: AppColors.goldLight,
                     padding: EdgeInsets.symmetric(vertical: 14.h),
                   ),
@@ -296,7 +296,7 @@ class _AdminCourseFormScreenState extends ConsumerState<AdminCourseFormScreen> {
                     ? SizedBox(
                         width: 18.r,
                         height: 18.r,
-                        child: const CircularProgressIndicator(
+                        child: CircularProgressIndicator(
                           strokeWidth: 2,
                           color: AppColors.emeraldDeep,
                         ),

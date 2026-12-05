@@ -231,12 +231,8 @@ class _GenderCard extends StatelessWidget {
         curve: Curves.easeOut,
         padding: EdgeInsets.symmetric(vertical: 24.h, horizontal: 12.w),
         decoration: BoxDecoration(
-          color: selected ? AppColors.goldCard : AppColors.cardDark,
+          color: selected ? AppColors.accentSoft : AppColors.cardDark,
           borderRadius: BorderRadius.circular(16.r),
-          border: Border.all(
-            color: selected ? AppColors.gold : AppColors.cardBorder,
-            width: selected ? 1.6.r : 1.r,
-          ),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,

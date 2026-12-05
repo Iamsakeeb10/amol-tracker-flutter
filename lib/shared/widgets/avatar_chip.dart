@@ -6,6 +6,7 @@ import '../../core/theme/colors.dart';
 class AvatarChip extends StatelessWidget {
   final String initial;
   final Color color;
+  final Color? foregroundColor;
   final double size;
   final bool ring;
   final double fontSize;
@@ -14,6 +15,7 @@ class AvatarChip extends StatelessWidget {
     super.key,
     required this.initial,
     required this.color,
+    this.foregroundColor,
     this.size = 36,
     this.ring = false,
     this.fontSize = 14,
@@ -31,7 +33,7 @@ class AvatarChip extends StatelessWidget {
       child: Text(
         initial,
         style: TextStyle(
-          color: Colors.white,
+          color: foregroundColor ?? Colors.white,
           fontWeight: FontWeight.w600,
           fontSize: fs,
         ),

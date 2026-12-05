@@ -46,7 +46,7 @@ class QuizResultScreen extends ConsumerWidget {
         if (!context.mounted) return;
         context.go(AppRoutes.quizIntroPath(courseId, quizId));
       });
-      return const Scaffold(
+      return Scaffold(
         body: Center(child: CircularProgressIndicator(color: AppColors.gold)),
       );
     }

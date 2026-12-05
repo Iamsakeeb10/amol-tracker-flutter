@@ -15,12 +15,13 @@ import 'personal_amol_icons.dart';
 /// Visual constants shared by personal-amol modal UI, mirroring the community
 /// amol dialog palette so the two feel identical on the home screen.
 abstract final class PersonalAmolDialogColors {
-  static final barrier = Colors.black.withValues(alpha: 0.6);
-  static final dialogBorder = AppColors.goldBorder.withValues(alpha: 0.8);
-  static final dialogBg = AppColors.emeraldMid.withValues(alpha: 0.98);
-  static final shadow = Colors.black.withValues(alpha: 0.35);
-  static final sublabelBg = AppColors.goldCard;
-  static final sublabelBorder = AppColors.goldBorder.withValues(alpha: 0.45);
+  static Color get barrier => Colors.black.withValues(alpha: 0.6);
+  static Color get dialogBorder => AppColors.goldBorder.withValues(alpha: 0.8);
+  static Color get dialogBg => AppColors.emeraldMid.withValues(alpha: 0.98);
+  static Color get shadow => Colors.black.withValues(alpha: 0.35);
+  static Color get sublabelBg => AppColors.iconWell;
+  static Color get sublabelBorder =>
+      AppColors.goldBorder.withValues(alpha: 0.45);
 }
 
 /// Details dialog for a personal amol on the home screen, styled after the
@@ -130,7 +131,7 @@ class _PersonalAmolDetailsDialog extends ConsumerWidget {
                 height: 42.r,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: isDone ? AppColors.gold : AppColors.goldCard,
+                  color: isDone ? AppColors.gold : AppColors.iconWell,
                   borderRadius: BorderRadius.circular(12.r),
                   border: Border.all(
                     color: isDone ? AppColors.goldBorder : AppColors.goldBorder,
@@ -230,8 +231,8 @@ class _PersonalAmolDetailsDialog extends ConsumerWidget {
                   child: LinearProgressIndicator(
                     value: progress,
                     minHeight: 6.h,
-                    backgroundColor: AppColors.cardBorder,
-                    valueColor: const AlwaysStoppedAnimation<Color>(
+                    backgroundColor: AppColors.iconWell,
+                    valueColor: AlwaysStoppedAnimation<Color>(
                       AppColors.gold,
                     ),
                   ),
@@ -273,7 +274,7 @@ class _PersonalAmolDetailsDialog extends ConsumerWidget {
                   onPressed: () => Navigator.of(context).pop(),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: AppColors.gold,
-                    side: const BorderSide(color: AppColors.goldBorder),
+                    side: BorderSide(color: AppColors.goldBorder),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12.r),
                     ),
@@ -345,9 +346,8 @@ class _InfoChip extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
       decoration: BoxDecoration(
-        color: AppColors.goldCard,
+        color: AppColors.iconWell,
         borderRadius: BorderRadius.circular(8.r),
-        border: Border.all(color: AppColors.goldBorder),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -378,9 +378,8 @@ class _StreakChip extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
       decoration: BoxDecoration(
-        color: AppColors.goldCard,
+        color: AppColors.iconWell,
         borderRadius: BorderRadius.circular(8.r),
-        border: Border.all(color: AppColors.goldBorder),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,

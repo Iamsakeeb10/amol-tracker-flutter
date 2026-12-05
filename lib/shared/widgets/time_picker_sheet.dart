@@ -68,7 +68,6 @@ class _BdTimePickerSheetState extends State<_BdTimePickerSheet> {
       decoration: BoxDecoration(
         color: AppColors.emeraldMid,
         borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
-        border: Border(top: BorderSide(color: AppColors.goldBorder, width: 1.r)),
       ),
       padding: EdgeInsets.fromLTRB(24.w, 16.h, 24.w, 32.h),
       child: Column(
@@ -78,7 +77,7 @@ class _BdTimePickerSheetState extends State<_BdTimePickerSheet> {
             width: 40.w,
             height: 4.h,
             decoration: BoxDecoration(
-              color: AppColors.cardBorder,
+              color: AppColors.textMuted.withValues(alpha: 0.35),
               borderRadius: BorderRadius.circular(2.r),
             ),
           ),
@@ -127,11 +126,10 @@ class _BdTimePickerSheetState extends State<_BdTimePickerSheet> {
           Row(
             children: [
               Expanded(
-                child: OutlinedButton(
+                child: TextButton(
                   onPressed: () => Navigator.pop(context),
-                  style: OutlinedButton.styleFrom(
+                  style: TextButton.styleFrom(
                     foregroundColor: AppColors.textMuted,
-                    side: BorderSide(color: AppColors.cardBorder),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12.r),
                     ),
@@ -145,8 +143,8 @@ class _BdTimePickerSheetState extends State<_BdTimePickerSheet> {
                 child: ElevatedButton(
                   onPressed: () => Navigator.pop(context, _result),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.gold,
-                    foregroundColor: AppColors.emeraldDeep,
+                    backgroundColor: AppColors.accentSoft,
+                    foregroundColor: AppColors.onAccentSoft,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12.r),
@@ -187,9 +185,8 @@ class _ScrollColumn extends StatelessWidget {
           Container(
             height: 48.h,
             decoration: BoxDecoration(
-              color: AppColors.goldCard,
+              color: AppColors.iconWell,
               borderRadius: BorderRadius.circular(10.r),
-              border: Border.all(color: AppColors.goldBorder),
             ),
           ),
           ListWheelScrollView.useDelegate(
@@ -258,7 +255,7 @@ class _Pill extends StatelessWidget {
         width: 52.w,
         height: 40.h,
         decoration: BoxDecoration(
-          color: selected ? AppColors.gold : AppColors.cardBorder,
+          color: selected ? AppColors.gold : AppColors.iconWell,
           borderRadius: BorderRadius.circular(10.r),
         ),
         alignment: Alignment.center,

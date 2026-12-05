@@ -19,6 +19,7 @@ import '../../../../providers/history_provider.dart';
 import '../../../../providers/personal_amol_provider.dart';
 import '../../../../shared/mock/mock_data.dart';
 import '../../../../shared/widgets/app_scaffold.dart';
+import '../../../../shared/widgets/bottom_nav.dart';
 import '../../../../shared/widgets/calendar_day_cell.dart';
 import '../../../../shared/widgets/card_container.dart';
 import '../../../../shared/widgets/stat_card.dart';
@@ -138,19 +139,14 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
             SizedBox(height: 12.h),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 20.w),
-              child: Container(
+              child: CardContainer(
                 padding: EdgeInsets.all(2.r),
-                decoration: BoxDecoration(
-                  color: AppColors.cardDark,
-                  border: Border.all(color: AppColors.cardBorder),
-                  borderRadius: BorderRadius.circular(AppRadius.md.r),
-                ),
+                radius: AppRadius.md,
                 child: TabBar(
                   dividerColor: Colors.transparent,
                   indicator: BoxDecoration(
-                    color: AppColors.goldCard,
+                    color: AppColors.iconWell,
                     borderRadius: BorderRadius.circular((AppRadius.md - 2).r),
-                    border: Border.all(color: AppColors.goldBorder),
                   ),
                   indicatorSize: TabBarIndicatorSize.tab,
                   splashBorderRadius: BorderRadius.circular(AppRadius.md.r),
@@ -446,7 +442,7 @@ class _CommunityHistoryTabState extends ConsumerState<_CommunityHistoryTab>
                         ),
                       ),
                     ],
-                    SizedBox(height: 100.h),
+                    SizedBox(height: FloatingNavScope.clearanceOf(context)),
                   ],
                 ),
               ),
@@ -611,7 +607,11 @@ class _PersonalAmolHistoryTabState extends ConsumerState<_PersonalAmolHistoryTab
                   padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 0),
                   sliver: const SliverToBoxAdapter(child: _Legend()),
                 ),
-                SliverToBoxAdapter(child: SizedBox(height: 100.h)),
+                SliverToBoxAdapter(
+                  child: SizedBox(
+                    height: FloatingNavScope.clearanceOf(context),
+                  ),
+                ),
               ],
             ),
           );
@@ -736,7 +736,7 @@ class _PersonalAmolHistoryTabState extends ConsumerState<_PersonalAmolHistoryTab
                           ),
                         ),
                       const _Legend(),
-                      SizedBox(height: 100.h),
+                      SizedBox(height: FloatingNavScope.clearanceOf(context)),
                     ],
                   ),
                 ),
@@ -768,28 +768,17 @@ class _PersonalAmolHistoryTabState extends ConsumerState<_PersonalAmolHistoryTab
           ),
         ),
         SizedBox(height: 16.h),
-        SizedBox(
-          child: Material(
-            color: AppColors.goldCard,
-            borderRadius: BorderRadius.circular(20.r),
-            child: InkWell(
-              onTap: () => context.push(AppRoutes.personalAmolList),
-              borderRadius: BorderRadius.circular(20.r),
-              child: Container(
-                padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 8.h),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(20.r),
-                  border: Border.all(color: AppColors.goldBorder),
-                ),
-                child: Text(
-                  l10n.personalAmolEmptyCta,
-                  style: AppTextStyles.pill(context).copyWith(
-                    fontSize: 12.sp,
-                    fontWeight: FontWeight.w600,
-                    color: const Color(0xFF412402),
-                  ),
-                ),
-              ),
+        CardContainer(
+          onTap: () => context.push(AppRoutes.personalAmolList),
+          color: AppColors.iconWell,
+          radius: 20,
+          padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 8.h),
+          child: Text(
+            l10n.personalAmolEmptyCta,
+            style: AppTextStyles.pill(context).copyWith(
+              fontSize: 12.sp,
+              fontWeight: FontWeight.w600,
+              color: AppColors.onAccentSoft,
             ),
           ),
         ),
@@ -994,7 +983,12 @@ class _HistorySkeleton extends StatelessWidget {
       baseColor: AppColors.cardDark,
       highlightColor: AppColors.emeraldMid.withValues(alpha: 0.35),
       child: ListView(
-        padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 100.h),
+        padding: EdgeInsets.fromLTRB(
+          20.w,
+          12.h,
+          20.w,
+          FloatingNavScope.clearanceOf(context),
+        ),
         children: [
           Row(
             children: [

@@ -61,7 +61,7 @@ class _QuizQuestionScreenState extends ConsumerState<QuizQuestionScreen> {
         if (!mounted) return;
         context.go(AppRoutes.quizIntroPath(widget.courseId, widget.quizId));
       });
-      return const Scaffold(
+      return Scaffold(
         body: Center(child: CircularProgressIndicator(color: AppColors.gold)),
       );
     }
@@ -72,7 +72,7 @@ class _QuizQuestionScreenState extends ConsumerState<QuizQuestionScreen> {
         appBar: AppBar(
           title: Text(l10n.syllabusQuizTitle, style: AppTextStyles.headlineMedium(context)),
         ),
-        body: const Center(
+        body: Center(
           child: CircularProgressIndicator(color: AppColors.gold),
         ),
       );
@@ -121,7 +121,7 @@ class _QuizQuestionScreenState extends ConsumerState<QuizQuestionScreen> {
             overflow: TextOverflow.ellipsis,
           ),
         ),
-        body: const Center(
+        body: Center(
           child: CircularProgressIndicator(color: AppColors.gold),
         ),
       );
@@ -242,7 +242,7 @@ class _QuizQuestionScreenState extends ConsumerState<QuizQuestionScreen> {
                       ? SizedBox(
                           width: 18.r,
                           height: 18.r,
-                          child: const CircularProgressIndicator(
+                          child: CircularProgressIndicator(
                             strokeWidth: 2,
                             color: AppColors.emeraldDeep,
                           ),

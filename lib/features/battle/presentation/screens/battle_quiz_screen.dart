@@ -211,7 +211,7 @@ class _BattleQuizScreenState extends ConsumerState<BattleQuizScreen> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: Text(l10n.battleStay, style: const TextStyle(color: AppColors.goldLight)),
+              child: Text(l10n.battleStay, style: TextStyle(color: AppColors.goldLight)),
             ),
             ElevatedButton(
               onPressed: () {
@@ -329,15 +329,15 @@ class _BattleQuizScreenState extends ConsumerState<BattleQuizScreen> {
                       contentPadding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 16.w),
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12.r),
-                        borderSide: const BorderSide(color: AppColors.cardBorder),
+                        borderSide: BorderSide(color: AppColors.cardBorder),
                       ),
                       focusedBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12.r),
-                        borderSide: const BorderSide(color: AppColors.gold, width: 1.4),
+                        borderSide: BorderSide(color: AppColors.gold, width: 1.4),
                       ),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12.r),
-                        borderSide: const BorderSide(color: AppColors.cardBorder),
+                        borderSide: BorderSide(color: AppColors.cardBorder),
                       ),
                     ),
                   ),
@@ -352,15 +352,15 @@ class _BattleQuizScreenState extends ConsumerState<BattleQuizScreen> {
                       contentPadding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 16.w),
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12.r),
-                        borderSide: const BorderSide(color: AppColors.cardBorder),
+                        borderSide: BorderSide(color: AppColors.cardBorder),
                       ),
                       focusedBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12.r),
-                        borderSide: const BorderSide(color: AppColors.gold, width: 1.4),
+                        borderSide: BorderSide(color: AppColors.gold, width: 1.4),
                       ),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12.r),
-                        borderSide: const BorderSide(color: AppColors.cardBorder),
+                        borderSide: BorderSide(color: AppColors.cardBorder),
                       ),
                     ),
                   ),
@@ -386,7 +386,7 @@ class _BattleQuizScreenState extends ConsumerState<BattleQuizScreen> {
                               if (context.mounted) {
                                 Navigator.pop(context);
                                 ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(
+                                  SnackBar(
                                     content: Text('Report submitted successfully!'),
                                     backgroundColor: AppColors.success,
                                   ),
@@ -495,12 +495,12 @@ class _BattleQuizScreenState extends ConsumerState<BattleQuizScreen> {
           
           if (questions.isEmpty) {
             if (questionsAsync.isLoading) {
-              return const Center(child: CircularProgressIndicator(color: AppColors.gold));
+              return Center(child: CircularProgressIndicator(color: AppColors.gold));
             }
             return Center(
               child: Text(
                 isBn ? 'প্রশ্ন লোড করতে ব্যর্থ হয়েছে।' : 'Failed to load questions.',
-                style: const TextStyle(color: AppColors.textMuted),
+                style: TextStyle(color: AppColors.textMuted),
               ),
             );
           }
@@ -605,14 +605,14 @@ class _BattleQuizScreenState extends ConsumerState<BattleQuizScreen> {
                           ),
                           SizedBox(height: 24.h),
                           if (_isSubmittingAll) ...[
-                            const CircularProgressIndicator(color: AppColors.gold),
+                            CircularProgressIndicator(color: AppColors.gold),
                             SizedBox(height: 16.h),
                             Text(
                               isBn ? 'আপনার উত্তর সাবমিট হচ্ছে...' : 'Submitting answers...',
                               style: AppTextStyles.bodyMedium(context).copyWith(color: AppColors.textSecondary),
                             ),
                           ] else ...[
-                            const CircularProgressIndicator(color: AppColors.ice),
+                            CircularProgressIndicator(color: AppColors.ice),
                             SizedBox(height: 16.h),
                             Text(
                               timeIsUp 
@@ -790,7 +790,7 @@ class _BattleQuizScreenState extends ConsumerState<BattleQuizScreen> {
             ],
           );
         },
-        loading: () => const Center(child: CircularProgressIndicator(color: AppColors.gold)),
+        loading: () => Center(child: CircularProgressIndicator(color: AppColors.gold)),
         error: (e, st) => Center(child: Text('Error: $e')),
       ),
     ));

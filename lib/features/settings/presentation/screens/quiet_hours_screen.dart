@@ -218,7 +218,7 @@ class _TimeCard extends StatelessWidget {
             icon: Icon(Icons.access_time_rounded, size: 18.r),
             color: AppColors.gold,
             style: IconButton.styleFrom(
-              side: const BorderSide(color: AppColors.cardBorder),
+              side: BorderSide(color: AppColors.cardBorder),
               shape: const CircleBorder(),
               visualDensity: VisualDensity.compact,
             ),
@@ -248,7 +248,7 @@ class _TimeCard extends StatelessWidget {
                 icon: Icon(Icons.remove, size: 20.r),
                 color: AppColors.gold,
                 style: IconButton.styleFrom(
-                  side: const BorderSide(color: AppColors.cardBorder),
+                  side: BorderSide(color: AppColors.cardBorder),
                   shape: const CircleBorder(),
                 ),
               ),
@@ -258,7 +258,7 @@ class _TimeCard extends StatelessWidget {
                 icon: Icon(Icons.add, size: 20.r),
                 color: AppColors.gold,
                 style: IconButton.styleFrom(
-                  side: const BorderSide(color: AppColors.cardBorder),
+                  side: BorderSide(color: AppColors.cardBorder),
                   shape: const CircleBorder(),
                 ),
               ),

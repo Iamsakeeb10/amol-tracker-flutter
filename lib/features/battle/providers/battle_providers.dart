@@ -3,7 +3,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../models/battle_model.dart';
-import '../../../../providers/auth_provider.dart';
+import '../../../providers/auth_provider.dart';
 import '../models/battle_result_model.dart';
 import '../models/battle_history_model.dart';
 import '../models/player_answer_model.dart';

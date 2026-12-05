@@ -59,12 +59,8 @@ class PersonalAmolTile extends StatelessWidget {
 
     return RepaintBoundary(
       child: CardContainer(
-      padding: EdgeInsets.symmetric(
-        horizontal: AppSpacing.md.w + 2.w,
-        vertical: AppSpacing.md.h,
-      ),
-      color: completed ? AppColors.goldCard : AppColors.cardDark,
-      borderColor: completed ? AppColors.goldBorder : AppColors.cardBorder,
+      padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
+      color: AppColors.cardDark,
       onTap: onTap,
       child: Row(
         children: [
@@ -73,14 +69,14 @@ class PersonalAmolTile extends StatelessWidget {
             height: 36.r,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: completed ? AppColors.gold : AppColors.cardBorder,
-              borderRadius: BorderRadius.circular(AppRadius.md.r - 2),
+              color: completed ? AppColors.gold : AppColors.iconWell,
+              borderRadius: BorderRadius.circular(10.r),
             ),
             child: AmolIconView(
               icon: amol.icon,
               onFilled: completed,
               emojiSize: 18,
-              iconSize: 20,
+              iconSize: 18,
               fallbackText: amol.name,
             ),
           ),
@@ -183,6 +179,8 @@ class PersonalAmolTile extends StatelessWidget {
                   onChanged: (_) => onToggle!(),
                   activeThumbColor: AppColors.emeraldDeep,
                   activeTrackColor: AppColors.gold,
+                  inactiveTrackColor: AppColors.iconWell,
+                  inactiveThumbColor: AppColors.textSecondary,
                   materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 ),
               ),

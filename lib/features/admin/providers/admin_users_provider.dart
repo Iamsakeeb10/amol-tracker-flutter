@@ -2,8 +2,8 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod/legacy.dart';
 
-import '../../../../models/user_model.dart';
-import '../../../../models/user_role.dart';
+import '../../../models/user_model.dart';
+import '../../../models/user_role.dart';
 
 final adminUserSearchProvider = StateNotifierProvider.autoDispose<AdminUserSearchNotifier, AsyncValue<UserModel?>>((ref) {
   return AdminUserSearchNotifier();

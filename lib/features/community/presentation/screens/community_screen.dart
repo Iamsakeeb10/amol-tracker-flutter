@@ -23,6 +23,7 @@ import '../../../../providers/auth_provider.dart';
 import '../../../../providers/community_provider.dart';
 import '../../../../providers/history_provider.dart';
 import '../../../../shared/widgets/app_scaffold.dart';
+import '../../../../shared/widgets/bottom_nav.dart';
 import '../../../../shared/widgets/bottom_tab_back_button.dart';
 import '../../../../shared/widgets/card_container.dart';
 import '../../../../shared/widgets/community_row_card.dart';
@@ -302,20 +303,15 @@ class _CommunityScreenState extends ConsumerState<CommunityScreen>
             ],
           ),
           SizedBox(height: 12.h),
-          Container(
+          CardContainer(
             padding: EdgeInsets.all(2.r),
-            decoration: BoxDecoration(
-              color: AppColors.cardDark,
-              border: Border.all(color: AppColors.cardBorder),
-              borderRadius: BorderRadius.circular(AppRadius.md.r),
-            ),
+            radius: AppRadius.md,
             child: TabBar(
               controller: _tabController,
               dividerColor: Colors.transparent,
               indicator: BoxDecoration(
-                color: AppColors.goldCard,
+                color: AppColors.iconWell,
                 borderRadius: BorderRadius.circular((AppRadius.md - 2).r),
-                border: Border.all(color: AppColors.goldBorder),
               ),
               indicatorSize: TabBarIndicatorSize.tab,
               splashBorderRadius: BorderRadius.circular(AppRadius.md.r),
@@ -404,19 +400,19 @@ class _CommunityScreenState extends ConsumerState<CommunityScreen>
                         ),
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(AppRadius.md.r),
-                          borderSide: const BorderSide(
+                          borderSide: BorderSide(
                             color: AppColors.cardBorder,
                           ),
                         ),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(AppRadius.md.r),
-                          borderSide: const BorderSide(
+                          borderSide: BorderSide(
                             color: AppColors.cardBorder,
                           ),
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(AppRadius.md.r),
-                          borderSide: const BorderSide(
+                          borderSide: BorderSide(
                             color: AppColors.goldBorder,
                           ),
                         ),
@@ -642,7 +638,10 @@ class _CommunityScreenState extends ConsumerState<CommunityScreen>
                                           child: Padding(
                                             padding: EdgeInsets.only(
                                               top: 12.h,
-                                              bottom: 20.h,
+                                              bottom:
+                                                  FloatingNavScope.clearanceOf(
+                                                    context,
+                                                  ),
                                             ),
                                             child: Center(
                                               child: state.isLoadingMore
@@ -982,7 +981,7 @@ class _CommunitySheetFullScreenState
                               borderRadius: BorderRadius.circular(
                                 AppRadius.md.r,
                               ),
-                              borderSide: const BorderSide(
+                              borderSide: BorderSide(
                                 color: AppColors.cardBorder,
                               ),
                             ),
@@ -990,7 +989,7 @@ class _CommunitySheetFullScreenState
                               borderRadius: BorderRadius.circular(
                                 AppRadius.md.r,
                               ),
-                              borderSide: const BorderSide(
+                              borderSide: BorderSide(
                                 color: AppColors.cardBorder,
                               ),
                             ),
@@ -998,7 +997,7 @@ class _CommunitySheetFullScreenState
                               borderRadius: BorderRadius.circular(
                                 AppRadius.md.r,
                               ),
-                              borderSide: const BorderSide(
+                              borderSide: BorderSide(
                                 color: AppColors.goldBorder,
                               ),
                             ),
@@ -1211,8 +1210,10 @@ class _ActivityFeedTab extends ConsumerWidget {
         data: (items) {
           if (items.isEmpty) {
             return ListView(
+              padding: EdgeInsets.only(
+                bottom: FloatingNavScope.clearanceOf(context),
+              ),
               children: [
-                SizedBox(height: 100.h),
                 Center(
                   child: Padding(
                     padding: EdgeInsets.symmetric(vertical: 16.h),
@@ -1230,6 +1231,9 @@ class _ActivityFeedTab extends ConsumerWidget {
           }
           return ListView.separated(
             key: const PageStorageKey<String>('community_feed_scroll'),
+            padding: EdgeInsets.only(
+              bottom: FloatingNavScope.clearanceOf(context),
+            ),
             itemCount: items.length,
             separatorBuilder: (_, _) => SizedBox(height: 8.h),
             itemBuilder: (context, index) {
@@ -1262,9 +1266,8 @@ class _FeedItemCard extends StatelessWidget {
           height: 30.w,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: AppColors.goldCard,
+            color: AppColors.iconWell,
             borderRadius: BorderRadius.circular(20.r),
-            border: Border.all(color: AppColors.goldBorder),
           ),
           child: Text(icon, style: TextStyle(fontSize: 14.sp)),
         ),
@@ -1361,21 +1364,18 @@ class _DateTabsRow extends StatelessWidget {
       children: [
         // Dedicated "Today" pill — shown only when not currently on today.
         if (!isSelectedToday) ...[
-          GestureDetector(
+          CardContainer(
             onTap: () => onTapDate(today),
-            child: Container(
+            color: AppColors.gold,
+            radius: AppRadius.md,
+            padding: EdgeInsets.symmetric(horizontal: 12.w),
+            child: SizedBox(
               height: 34.h,
-              padding: EdgeInsets.symmetric(horizontal: 12.w),
-              decoration: BoxDecoration(
-                color: AppColors.emeraldMid.withValues(alpha: 0.22),
-                borderRadius: BorderRadius.circular(AppRadius.md.r),
-                border: Border.all(color: AppColors.emeraldLight),
-              ),
               child: Center(
                 child: Text(
                   AppLocalizations.of(context)!.today,
                   style: AppTextStyles.bodySmall(context).copyWith(
-                    color: AppColors.textPrimary,
+                    color: AppColors.emeraldDeep,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -1397,43 +1397,37 @@ class _DateTabsRow extends StatelessWidget {
                       final date = visibleOptions[index];
                       final isToday = date == today;
                       final selected = date == selectedDate;
+                      final isTodayChip = isToday && isSelectedToday;
 
                       // First chip when viewing today gets the "Today" label.
-                      final label = (isToday && isSelectedToday)
+                      final label = isTodayChip
                           ? AppLocalizations.of(context)!.today
                           : _shortHijriLabel(date, locale);
 
-                      return GestureDetector(
+                      return CardContainer(
                         onTap: () => onTapDate(date),
-                        child: AnimatedContainer(
-                          duration: const Duration(milliseconds: 180),
-                          curve: Curves.easeOut,
-                          padding: EdgeInsets.symmetric(
-                            horizontal: 12.w,
-                            vertical: 6.h,
-                          ),
-                          decoration: BoxDecoration(
-                            color: selected
-                                ? AppColors.goldCard
+                        color: isTodayChip
+                            ? AppColors.gold
+                            : selected
+                                ? AppColors.iconWell
                                 : AppColors.cardDark,
-                            borderRadius: BorderRadius.circular(AppRadius.md.r),
-                            border: Border.all(
-                              color: selected
-                                  ? AppColors.goldBorder
-                                  : AppColors.cardBorder,
-                            ),
-                          ),
-                          child: Center(
-                            child: Text(
-                              label,
-                              style: AppTextStyles.bodySmall(context).copyWith(
-                                color: selected
-                                    ? AppColors.goldLight
-                                    : AppColors.textSecondary,
-                                fontWeight: selected
-                                    ? FontWeight.w600
-                                    : FontWeight.w400,
-                              ),
+                        radius: AppRadius.md,
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 12.w,
+                          vertical: 6.h,
+                        ),
+                        child: Center(
+                          child: Text(
+                            label,
+                            style: AppTextStyles.bodySmall(context).copyWith(
+                              color: isTodayChip
+                                  ? AppColors.emeraldDeep
+                                  : selected
+                                      ? AppColors.goldLight
+                                      : AppColors.textSecondary,
+                              fontWeight: selected
+                                  ? FontWeight.w600
+                                  : FontWeight.w400,
                             ),
                           ),
                         ),

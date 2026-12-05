@@ -92,7 +92,7 @@ class _DayCompleteScreenState extends ConsumerState<DayCompleteScreen> {
           ),
         ),
         body: fieldsAsync.when(
-          loading: () => const Center(
+          loading: () => Center(
             child: CircularProgressIndicator(color: AppColors.gold),
           ),
           error: (_, _) => Center(
@@ -134,7 +134,7 @@ class _DayCompleteScreenState extends ConsumerState<DayCompleteScreen> {
                         ),
                         SizedBox(height: 22.h),
                         CardContainer(
-                          color: AppColors.goldCard,
+                          color: AppColors.iconWell,
                           borderColor: AppColors.goldBorder,
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -321,7 +321,7 @@ class _ScoreRing extends StatelessWidget {
                 child: CircularProgressIndicator(
                   value: value,
                   strokeWidth: 10.r,
-                  valueColor: const AlwaysStoppedAnimation(AppColors.gold),
+                  valueColor: AlwaysStoppedAnimation(AppColors.gold),
                   backgroundColor: AppColors.cardBorder,
                 ),
               ),

@@ -102,7 +102,7 @@ class CourseProgressHeader extends ConsumerWidget {
                     ? SizedBox(
                         width: 16.r,
                         height: 16.r,
-                        child: const CircularProgressIndicator(
+                        child: CircularProgressIndicator(
                           strokeWidth: 2,
                           color: AppColors.emeraldDeep,
                         ),

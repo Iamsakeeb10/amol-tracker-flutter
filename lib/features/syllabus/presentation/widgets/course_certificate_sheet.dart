@@ -136,7 +136,7 @@ class _CourseCertificateSheetState extends ConsumerState<CourseCertificateSheet>
                       onPressed: () => Navigator.of(context).pop(),
                       style: OutlinedButton.styleFrom(
                         foregroundColor: AppColors.cream,
-                        side: const BorderSide(color: AppColors.cardBorder),
+                        side: BorderSide(color: AppColors.cardBorder),
                         padding: EdgeInsets.symmetric(vertical: 12.h),
                       ),
                       child: Text(l10n.cancel),
@@ -150,7 +150,7 @@ class _CourseCertificateSheetState extends ConsumerState<CourseCertificateSheet>
                           ? SizedBox(
                               width: 16.r,
                               height: 16.r,
-                              child: const CircularProgressIndicator(
+                              child: CircularProgressIndicator(
                                 strokeWidth: 2,
                                 color: AppColors.emeraldDeep,
                               ),

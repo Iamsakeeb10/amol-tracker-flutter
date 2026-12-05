@@ -90,7 +90,7 @@ class _KnowledgeBattleBannerState extends State<KnowledgeBattleBanner> {
                   onPressed: widget.onNo,
                   style: OutlinedButton.styleFrom(
                     foregroundColor: AppColors.textSecondary,
-                    side: const BorderSide(color: AppColors.cardBorder),
+                    side: BorderSide(color: AppColors.cardBorder),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8.r),
                     ),

@@ -7,18 +7,21 @@ import '../../../../shared/widgets/card_container.dart';
 
 export 'home_progress_card.dart';
 export 'home_quick_nav_section.dart';
-export 'home_top_performers.dart';
 export 'home_submitted_amal_sliver.dart';
+export 'home_top_performers.dart';
 export 'knowledge_battle_banner.dart';
+
 abstract final class HomeUiColors {
-  static final offlineBannerBg =
+  static Color get offlineBannerBg =>
       AppColors.warningLight.withValues(alpha: 0.35);
-  static final offlineBannerBorder =
+  static Color get offlineBannerBorder =>
       AppColors.warning.withValues(alpha: 0.5);
-  static final warningButtonBorder =
+  static Color get warningButtonBorder =>
       AppColors.warning.withValues(alpha: 0.65);
-  static final statusCardBg = AppColors.warningLight.withValues(alpha: 0.25);
-  static final statusCardBorder = AppColors.warning.withValues(alpha: 0.35);
+  static Color get statusCardBg =>
+      AppColors.warningLight.withValues(alpha: 0.25);
+  static Color get statusCardBorder =>
+      AppColors.warning.withValues(alpha: 0.35);
 }
 
 class HomeSubmittedAmalIconButton extends StatelessWidget {
@@ -26,17 +29,18 @@ class HomeSubmittedAmalIconButton extends StatelessWidget {
     super.key,
     required this.icon,
     required this.tooltip,
-    this.iconColor = AppColors.gold,
+    this.iconColor,
     this.onPressed,
   });
 
   final IconData icon;
   final String tooltip;
-  final Color iconColor;
+  final Color? iconColor;
   final VoidCallback? onPressed;
 
   @override
   Widget build(BuildContext context) {
+    final resolvedIconColor = iconColor ?? AppColors.gold;
     return Tooltip(
       message: tooltip,
       child: Material(
@@ -49,11 +53,10 @@ class HomeSubmittedAmalIconButton extends StatelessWidget {
             height: 40.r,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: AppColors.goldCard,
-              border: Border.all(color: AppColors.goldBorder),
+              color: AppColors.iconWell,
               borderRadius: BorderRadius.circular(12.r),
             ),
-            child: Icon(icon, color: iconColor, size: 20.r),
+            child: Icon(icon, color: resolvedIconColor, size: 20.r),
           ),
         ),
       ),
@@ -72,9 +75,8 @@ class HomeDetailChip extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 8.h),
       decoration: BoxDecoration(
-        color: AppColors.goldCard,
+        color: AppColors.iconWell,
         borderRadius: BorderRadius.circular(99.r),
-        border: Border.all(color: AppColors.goldBorder),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,

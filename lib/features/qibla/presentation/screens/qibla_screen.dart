@@ -118,7 +118,7 @@ class _QiblaScreenState extends State<QiblaScreen> {
   Widget _buildBody(AppLocalizations l10n) {
     switch (_state) {
       case _State.loading:
-        return const Center(
+        return Center(
           child: CircularProgressIndicator(color: AppColors.gold),
         );
 
@@ -169,7 +169,7 @@ class _CompassViewState extends State<_CompassView> {
       builder: (context, snapshot) {
         final raw = snapshot.data?.heading;
         if (raw == null) {
-          return const Center(
+          return Center(
             child: CircularProgressIndicator(color: AppColors.gold),
           );
         }

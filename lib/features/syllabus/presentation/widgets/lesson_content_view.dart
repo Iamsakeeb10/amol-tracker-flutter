@@ -165,7 +165,7 @@ class _ExternalResourceCard extends StatelessWidget {
               label: Text(actionLabel),
               style: OutlinedButton.styleFrom(
                 foregroundColor: AppColors.gold,
-                side: const BorderSide(color: AppColors.gold),
+                side: BorderSide(color: AppColors.gold),
                 padding: EdgeInsets.symmetric(vertical: 12.h),
               ),
             ),

@@ -264,7 +264,7 @@ class _AdminLessonFormScreenState extends ConsumerState<AdminLessonFormScreen> {
                     ? SizedBox(
                         width: 18.r,
                         height: 18.r,
-                        child: const CircularProgressIndicator(
+                        child: CircularProgressIndicator(
                           strokeWidth: 2,
                           color: AppColors.emeraldDeep,
                         ),

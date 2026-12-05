@@ -28,16 +28,17 @@ class HomeProgressCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final onHero = AppColors.onHero;
+    final onHeroMuted = onHero.withValues(alpha: 0.78);
+
     return CardContainer(
+      color: AppColors.heroSurface,
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (header != null) ...[
             header!,
-            // SizedBox(height: 10.h),
-            // Divider(height: 1.h, thickness: 1, color: AppColors.cardBorder),
-            // SizedBox(height: 12.h),
           ],
           Row(
             children: [
@@ -46,39 +47,55 @@ class HomeProgressCard extends StatelessWidget {
                   l10n.todaysProgress,
                   style: AppTextStyles.bodySmall(
                     context,
-                  ).copyWith(color: AppColors.textSecondary, fontSize: 13.sp),
+                  ).copyWith(color: onHeroMuted, fontSize: 13.sp),
                 ),
               ),
               Text(
                 '$done/$total',
                 style: AppTextStyles.goldNumeric(
                   context,
-                ).copyWith(fontSize: 14.sp),
+                ).copyWith(fontSize: 14.sp, color: onHero),
               ),
             ],
           ),
           SizedBox(height: 8.h),
-          ScoreBar(value: total == 0 ? 0 : done / total, height: 4),
+          ScoreBar(
+            value: total == 0 ? 0 : done / total,
+            height: 4,
+            color: AppColors.accentSoft,
+            trackColor: onHero.withValues(alpha: 0.2),
+          ),
           SizedBox(height: 10.h),
-          Row(
-            children: [
-              Icon(
-                Icons.workspace_premium_outlined,
-                color: AppColors.gold,
-                size: 14.r,
+          Align(
+            alignment: Alignment.centerLeft,
+            child: Container(
+              padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
+              decoration: BoxDecoration(
+                color: AppColors.accentSoft,
+                borderRadius: BorderRadius.circular(999.r),
               ),
-              SizedBox(width: 6.w),
-              Flexible(
-                child: Text(
-                  l10n.scoreOutOfPoints(score, maxScore),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTextStyles.bodySmall(
-                    context,
-                  ).copyWith(color: AppColors.textSecondary, fontSize: 12.sp),
-                ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    Icons.workspace_premium_outlined,
+                    color: AppColors.onAccentSoft,
+                    size: 14.r,
+                  ),
+                  SizedBox(width: 6.w),
+                  Text(
+                    l10n.scoreOutOfPoints(score, maxScore),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTextStyles.bodySmall(context).copyWith(
+                      color: AppColors.onAccentSoft,
+                      fontSize: 12.sp,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ],
               ),
-            ],
+            ),
           ),
         ],
       ),

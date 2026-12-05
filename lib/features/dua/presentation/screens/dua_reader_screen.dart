@@ -333,7 +333,7 @@ class _DuaReaderScreenState extends ConsumerState<DuaReaderScreen> {
                         horizontal: 20.w,
                         vertical: 8.h,
                       ),
-                      color: AppColors.goldCard,
+                      color: AppColors.iconWell,
                       child: Row(
                         children: [
                           Expanded(

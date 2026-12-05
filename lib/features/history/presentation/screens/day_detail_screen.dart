@@ -369,7 +369,7 @@ class DayDetailScreen extends ConsumerWidget {
                                     onPressed: () => context.go(AppRoutes.home),
                                     style: OutlinedButton.styleFrom(
                                       foregroundColor: AppColors.gold,
-                                      side: const BorderSide(
+                                      side: BorderSide(
                                         color: AppColors.goldBorder,
                                       ),
                                       shape: RoundedRectangleBorder(

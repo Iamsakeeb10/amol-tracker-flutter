@@ -134,13 +134,8 @@ class _AmalNumericPickerState extends State<AmalNumericPicker> {
               child: Container(
                 padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
                 decoration: BoxDecoration(
-                  color: AppColors.goldCard,
+                  color: AppColors.iconWell,
                   borderRadius: BorderRadius.circular(10.r),
-                  border: Border.all(
-                    color: hasValue
-                        ? AppColors.goldBorder
-                        : AppColors.cardBorder,
-                  ),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -250,7 +245,7 @@ class _AmalNumericOverlayPanel extends StatelessWidget {
               return InkWell(
                 onTap: () => onSelect(value),
                 splashColor: AppColors.goldBorder.withValues(alpha: 0.2),
-                highlightColor: AppColors.goldCard.withValues(alpha: 0.15),
+                highlightColor: AppColors.iconWell.withValues(alpha: 0.15),
                 child: Container(
                   // No bg at all — glassmorphic panel, checkmark is the only indicator
                   color: Colors.transparent,

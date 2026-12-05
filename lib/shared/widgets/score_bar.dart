@@ -44,7 +44,12 @@ class ScoreBar extends ConsumerWidget {
             height: height.h,
             child: Stack(
               children: [
-                Container(color: trackColor ?? AppColors.cardBorder),
+                Container(
+                  color: trackColor ??
+                      (AppColors.active.isLight
+                          ? AppColors.iconWell
+                          : AppColors.emeraldLight.withValues(alpha: 0.35)),
+                ),
                 if (reduceMotion)
                   Container(width: fillWidth, decoration: fillDecoration)
                 else

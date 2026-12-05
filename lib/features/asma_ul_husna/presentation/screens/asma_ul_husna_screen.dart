@@ -81,7 +81,7 @@ class _AsmaUlHusnaScreenState extends ConsumerState<AsmaUlHusnaScreen> {
         ),
       ),
       body: state.isLoading
-          ? const Center(child: CircularProgressIndicator(color: AppColors.gold))
+          ? Center(child: CircularProgressIndicator(color: AppColors.gold))
           : CustomScrollView(
               slivers: [
                 SliverToBoxAdapter(
@@ -110,15 +110,15 @@ class _AsmaUlHusnaScreenState extends ConsumerState<AsmaUlHusnaScreen> {
                         prefixIcon: Icon(Icons.search_rounded, size: 20.r),
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(AppRadius.md.r),
-                          borderSide: const BorderSide(color: AppColors.cardBorder),
+                          borderSide: BorderSide(color: AppColors.cardBorder),
                         ),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(AppRadius.md.r),
-                          borderSide: const BorderSide(color: AppColors.cardBorder),
+                          borderSide: BorderSide(color: AppColors.cardBorder),
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(AppRadius.md.r),
-                          borderSide: const BorderSide(color: AppColors.goldBorder),
+                          borderSide: BorderSide(color: AppColors.goldBorder),
                         ),
                       ),
                     ),

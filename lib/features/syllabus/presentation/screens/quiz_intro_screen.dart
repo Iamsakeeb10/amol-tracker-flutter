@@ -65,7 +65,7 @@ class QuizIntroScreen extends ConsumerWidget {
     QuizProgressInfo progress,
   ) {
     if (session.isLoading) {
-      return const Center(
+      return Center(
         child: CircularProgressIndicator(color: AppColors.gold),
       );
     }

@@ -164,7 +164,7 @@ class _AdminBattleQuestionFormScreenState extends ConsumerState<AdminBattleQuest
         ],
       ),
       body: _isLoading
-          ? const Center(child: CircularProgressIndicator(color: AppColors.gold))
+          ? Center(child: CircularProgressIndicator(color: AppColors.gold))
           : Form(
               key: _formKey,
               child: ListView(

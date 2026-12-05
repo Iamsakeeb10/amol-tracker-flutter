@@ -246,8 +246,7 @@ class _PersonalAmolHeader extends ConsumerWidget {
           height: 40.r,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: AppColors.goldCard,
-            border: Border.all(color: AppColors.goldBorder),
+            color: AppColors.iconWell,
             borderRadius: BorderRadius.circular(12.r),
           ),
           child: Icon(icon, color: AppColors.gold, size: 20.r),
@@ -273,8 +272,8 @@ class _MoreMenuButton extends StatelessWidget {
   final VoidCallback onInfo;
   final VoidCallback onManage;
 
-  static const Color _menuBg = AppColors.emeraldMid;
-  static const Color _menuBorder = AppColors.goldBorder;
+  static Color get _menuBg => AppColors.emeraldMid;
+  static Color get _menuBorder => AppColors.goldBorder;
 
   @override
   Widget build(BuildContext context) {
@@ -295,7 +294,7 @@ class _MoreMenuButton extends StatelessWidget {
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(14.r),
-          side: const BorderSide(color: _menuBorder, width: 1),
+          side: BorderSide(color: _menuBorder, width: 1),
         ),
         onSelected: (action) {
           switch (action) {
@@ -324,9 +323,8 @@ class _MoreMenuButton extends StatelessWidget {
           height: 40.r,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: AppColors.goldCard,
+            color: AppColors.iconWell,
             borderRadius: BorderRadius.circular(12.r),
-            border: Border.all(color: AppColors.goldBorder),
           ),
           child: Icon(
             Icons.more_horiz_rounded,
@@ -355,9 +353,8 @@ class _MoreMenuButton extends StatelessWidget {
             height: 32.r,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: AppColors.goldCard,
+              color: AppColors.iconWell,
               borderRadius: BorderRadius.circular(8.r),
-              border: Border.all(color: AppColors.goldBorder),
             ),
             child: Icon(icon, color: AppColors.gold, size: 18.r),
           ),

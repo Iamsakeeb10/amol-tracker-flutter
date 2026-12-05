@@ -234,6 +234,8 @@ class PrayerReminderRow extends StatelessWidget {
             onChanged: onToggle,
             activeThumbColor: AppColors.emeraldDeep,
             activeTrackColor: AppColors.gold,
+            inactiveTrackColor: AppColors.iconWell,
+            inactiveThumbColor: AppColors.textSecondary,
           ),
         ],
       ),

@@ -47,8 +47,8 @@ class PersonalAmolProgressRow extends StatelessWidget {
           child: LinearProgressIndicator(
             value: progress,
             minHeight: 5.h,
-            backgroundColor: AppColors.cardBorder,
-            valueColor: const AlwaysStoppedAnimation(AppColors.gold),
+            backgroundColor: AppColors.iconWell,
+            valueColor: AlwaysStoppedAnimation(AppColors.gold),
           ),
         ),
       ],

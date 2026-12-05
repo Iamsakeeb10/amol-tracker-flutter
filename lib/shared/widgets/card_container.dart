@@ -43,8 +43,7 @@ class CardContainer extends StatelessWidget {
       key: key,
       padding: padding,
       margin: margin,
-      color: AppColors.goldCard,
-      borderColor: AppColors.goldBorder,
+      color: AppColors.cardDark,
       radius: radius,
       onTap: onTap,
       child: child,
@@ -97,6 +96,9 @@ class CardContainer extends StatelessWidget {
   BorderSide _resolveBorderSide() {
     final b = border;
     if (b is Border) return b.top;
-    return BorderSide(color: borderColor ?? AppColors.cardBorder, width: 1.r);
+    // Borderless by default; only draw when an explicit color is passed.
+    if (borderColor == null) return BorderSide.none;
+    if (borderColor!.a == 0) return BorderSide.none;
+    return BorderSide(color: borderColor!, width: 1.r);
   }
 }

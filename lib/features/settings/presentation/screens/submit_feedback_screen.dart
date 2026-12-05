@@ -205,7 +205,7 @@ class _SubmitFeedbackScreenState extends ConsumerState<SubmitFeedbackScreen> {
                       ? SizedBox(
                           width: 22.r,
                           height: 22.r,
-                          child: const CircularProgressIndicator(
+                          child: CircularProgressIndicator(
                             strokeWidth: 2,
                             color: AppColors.emeraldDeep,
                           ),

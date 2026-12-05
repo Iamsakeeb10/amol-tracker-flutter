@@ -607,7 +607,7 @@ AppRouterSetup buildAppRouter() {
           child: Text(
             l10n?.routeNotFound(state.uri.path) ??
                 'Route not found: ${state.uri.path}',
-            style: const TextStyle(color: AppColors.textSecondary),
+            style: TextStyle(color: AppColors.textSecondary),
           ),
         ),
       );

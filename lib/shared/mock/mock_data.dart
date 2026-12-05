@@ -21,7 +21,7 @@ class MockUser {
   final int todayScore;
   final bool doneToday;
 
-  const MockUser({
+  MockUser({
     required this.id,
     required this.name,
     required this.initial,
@@ -34,7 +34,7 @@ class MockUser {
   });
 }
 
-const MockUser kCurrentUser = MockUser(
+MockUser kCurrentUser = MockUser(
   id: 'me',
   name: 'You',
   initial: 'Y',
@@ -46,7 +46,7 @@ const MockUser kCurrentUser = MockUser(
   doneToday: false,
 );
 
-const List<MockUser> kFriends = [
+final List<MockUser> kFriends = [
   MockUser(
     id: 'u1',
     name: 'Ahmad',
@@ -124,7 +124,7 @@ class MockGroup {
   });
 }
 
-const MockGroup kGroup = MockGroup(
+final MockGroup kGroup = MockGroup(
   id: 'g1',
   name: 'Brothers of Madinah',
   description: 'Daily Fajr challenge',
@@ -200,7 +200,7 @@ class MockActivity {
   final String time;
   final bool isMilestone;
 
-  const MockActivity({
+  MockActivity({
     required this.id,
     required this.userInitial,
     required this.avatarColor,
@@ -210,7 +210,7 @@ class MockActivity {
   });
 }
 
-const List<MockActivity> kActivities = [
+List<MockActivity> kActivities = [
   MockActivity(
     id: 'a1',
     userInitial: 'A',

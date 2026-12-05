@@ -100,7 +100,7 @@ class DhikrSelectorSheet extends ConsumerWidget {
                   ),
                 ),
                 style: OutlinedButton.styleFrom(
-                  side: const BorderSide(color: AppColors.goldBorder),
+                  side: BorderSide(color: AppColors.goldBorder),
                   backgroundColor: AppColors.goldCard,
                   padding: EdgeInsets.symmetric(vertical: 10.h),
                   shape: RoundedRectangleBorder(

@@ -52,7 +52,7 @@ class AdminQuizListSection extends ConsumerWidget {
             icon: Icon(Icons.add_rounded, size: 18.r),
             label: Text(l10n.adminQuizCreateTitle),
             style: OutlinedButton.styleFrom(
-              side: const BorderSide(color: AppColors.goldBorder),
+              side: BorderSide(color: AppColors.goldBorder),
               foregroundColor: AppColors.goldLight,
               padding: EdgeInsets.symmetric(vertical: 12.h),
             ),
@@ -172,7 +172,7 @@ class _AdminQuizRow extends StatelessWidget {
                   onPressed: () => Navigator.pop(ctx, true),
                   child: Text(
                     l10n.delete,
-                    style: const TextStyle(color: AppColors.danger),
+                    style: TextStyle(color: AppColors.danger),
                   ),
                 ),
               ],

@@ -163,7 +163,7 @@ class _BattleConfigScreenState extends ConsumerState<BattleConfigScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const CircularProgressIndicator(color: AppColors.gold),
+              CircularProgressIndicator(color: AppColors.gold),
               SizedBox(height: 16.h),
               Text(
                 loadingText,
@@ -285,7 +285,7 @@ class _BattleConfigScreenState extends ConsumerState<BattleConfigScreen> {
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(AppRadius.md.r),
-                          borderSide: const BorderSide(color: AppColors.gold, width: 1.4),
+                          borderSide: BorderSide(color: AppColors.gold, width: 1.4),
                         ),
                         errorBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(AppRadius.md.r),
@@ -293,7 +293,7 @@ class _BattleConfigScreenState extends ConsumerState<BattleConfigScreen> {
                         ),
                         focusedErrorBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(AppRadius.md.r),
-                          borderSide: const BorderSide(color: AppColors.danger, width: 1.4),
+                          borderSide: BorderSide(color: AppColors.danger, width: 1.4),
                         ),
                       ),
                       onChanged: (v) {
@@ -768,7 +768,7 @@ class _CreateBattleButton extends StatelessWidget {
                 ? SizedBox(
                     height: 20.r,
                     width: 20.r,
-                    child: const CircularProgressIndicator(
+                    child: CircularProgressIndicator(
                       strokeWidth: 2.2,
                       color: AppColors.emeraldDeep,
                     ),

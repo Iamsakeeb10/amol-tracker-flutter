@@ -762,9 +762,8 @@ class _EditOptionalFieldsSectionState
             borderRadius: BorderRadius.circular(radius),
             child: Container(
               decoration: BoxDecoration(
-                color: AppColors.goldCard,
+                color: AppColors.iconWell,
                 borderRadius: BorderRadius.circular(radius),
-                border: Border.all(color: AppColors.goldBorder, width: 1),
               ),
               padding:
                   EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),

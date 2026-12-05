@@ -710,11 +710,8 @@ class _DuaPhraseButton extends StatelessWidget {
           alignment: Alignment.center,
           padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 6.h),
           decoration: BoxDecoration(
-            color: selected ? AppColors.goldCard : AppColors.cardDark,
+            color: selected ? AppColors.iconWell : AppColors.cardDark,
             borderRadius: BorderRadius.circular(12.r),
-            border: Border.all(
-              color: selected ? AppColors.goldBorder : AppColors.cardBorder,
-            ),
           ),
           child: Text(
             phrase,
@@ -757,16 +754,13 @@ class _AmalReadOnlyRow extends StatelessWidget {
           height: 26.r,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: done ? AppColors.goldCard : AppColors.cardDark,
+            color: done ? AppColors.gold : AppColors.iconWell,
             borderRadius: BorderRadius.circular(8.r),
-            border: Border.all(
-              color: done ? AppColors.goldBorder : AppColors.cardBorder,
-            ),
           ),
           child: AmalFieldIcon(
             fieldId: field.id,
             size: 14.r,
-            color: done ? AppColors.gold : AppColors.textMuted,
+            color: done ? AppColors.emeraldDeep : AppColors.textSecondary,
           ),
         ),
         SizedBox(width: 10.w),
@@ -852,8 +846,8 @@ class _WeeklyBars extends StatelessWidget {
                           begin: Alignment.bottomCenter,
                           end: Alignment.topCenter,
                           colors: missed
-                              ? const [AppColors.danger, AppColors.dangerLight]
-                              : const [AppColors.gold, AppColors.goldLight],
+                              ? [AppColors.danger, AppColors.dangerLight]
+                              : [AppColors.gold, AppColors.goldLight],
                         ),
                         borderRadius: BorderRadius.vertical(
                           top: Radius.circular(4.r),

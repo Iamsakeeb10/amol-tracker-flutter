@@ -82,7 +82,7 @@ class HijriCalDayCell extends StatelessWidget {
                           child: Container(
                             width: dotSize,
                             height: dotSize,
-                            decoration: const BoxDecoration(
+                            decoration: BoxDecoration(
                               color: AppColors.gold,
                               shape: BoxShape.circle,
                             ),

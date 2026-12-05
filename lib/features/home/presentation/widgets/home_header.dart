@@ -60,8 +60,7 @@ class HomeHeader extends ConsumerWidget {
                     vertical: 6.h,
                   ),
                   decoration: BoxDecoration(
-                    color: AppColors.goldCard,
-                    border: Border.all(color: AppColors.goldBorder),
+                    color: AppColors.iconWell,
                     borderRadius: BorderRadius.circular(99.r),
                   ),
                   child: Row(
@@ -107,8 +106,7 @@ class HomeHeader extends ConsumerWidget {
                         height: 34.r,
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
-                          color: AppColors.goldCard,
-                          border: Border.all(color: AppColors.goldBorder),
+                          color: AppColors.iconWell,
                           borderRadius: BorderRadius.circular(12.r),
                         ),
                         child: Icon(
@@ -160,8 +158,7 @@ class HomeHeader extends ConsumerWidget {
                     width: 34.r,
                     height: 34.r,
                     decoration: BoxDecoration(
-                      color: AppColors.goldCard,
-                      border: Border.all(color: AppColors.goldBorder),
+                      color: AppColors.iconWell,
                       shape: BoxShape.circle,
                     ),
                     child: ClipOval(

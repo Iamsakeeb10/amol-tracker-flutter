@@ -89,10 +89,9 @@ class Pill extends StatelessWidget {
             text,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: AppTextStyles.pill(context).copyWith(
-              color: fg,
-              fontWeight: FontWeight.w500,
-            ),
+            style: AppTextStyles.pill(
+              context,
+            ).copyWith(color: fg, fontWeight: FontWeight.w500),
           ),
         ],
       ),

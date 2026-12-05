@@ -13,6 +13,8 @@ import 'core/services/analytics_service.dart';
 import 'core/services/background_cleanup_service.dart';
 import 'core/services/islamic_date_service.dart';
 import 'core/services/notification_service.dart';
+import 'core/theme/app_palette.dart';
+import 'core/theme/colors.dart';
 import 'core/theme/theme.dart';
 import 'features/badges/presentation/widgets/badge_celebration_overlay.dart';
 import 'features/syllabus/presentation/widgets/lms_level_up_overlay.dart';
@@ -21,6 +23,7 @@ import 'providers/amal_fields_provider.dart';
 import 'providers/amal_provider.dart';
 import 'providers/auth_provider.dart';
 import 'providers/badge_celebration_provider.dart';
+import 'providers/color_theme_provider.dart';
 import 'providers/date_provider.dart';
 import 'providers/history_provider.dart';
 import 'providers/locale_provider.dart';
@@ -183,13 +186,16 @@ class _AmolTrackerAppState extends ConsumerState<AmolTrackerApp>
     });
 
     final locale = ref.watch(localeProvider);
+    final colorTheme = ref.watch(colorThemeProvider);
+    final palette = colorTheme.palette;
+    AppColors.apply(palette);
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context)!.appTitle,
       debugShowCheckedModeBanner: false,
       locale: locale,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
-      theme: AppTheme.build(context, locale: locale),
+      theme: AppTheme.build(context, locale: locale, palette: palette),
       builder: (context, child) {
         return MediaQuery(
           data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: false),

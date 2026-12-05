@@ -103,7 +103,7 @@ class _BattleResultsScreenState extends ConsumerState<BattleResultsScreen> with 
             style: AppTextStyles.headlineMedium(context),
           ),
           leading: IconButton(
-            icon: const Icon(Icons.close, color: AppColors.textPrimary),
+            icon: Icon(Icons.close, color: AppColors.textPrimary),
             onPressed: widget.fromHistory ? () => context.pop() : _goToHome,
           ),
         ),
@@ -117,7 +117,7 @@ class _BattleResultsScreenState extends ConsumerState<BattleResultsScreen> with 
                     SizedBox(
                       width: 28.r,
                       height: 28.r,
-                      child: const CircularProgressIndicator(
+                      child: CircularProgressIndicator(
                         color: AppColors.gold,
                         strokeWidth: 2.5,
                       ),
@@ -287,7 +287,7 @@ class _BattleResultsScreenState extends ConsumerState<BattleResultsScreen> with 
               ],
             );
           },
-          loading: () => const Center(child: CircularProgressIndicator(color: AppColors.gold)),
+          loading: () => Center(child: CircularProgressIndicator(color: AppColors.gold)),
           error: (e, st) => Center(
             child: Container(
               margin: EdgeInsets.symmetric(horizontal: AppSpacing.xl.w),
@@ -443,7 +443,7 @@ class _BattleResultsScreenState extends ConsumerState<BattleResultsScreen> with 
               padding: EdgeInsets.symmetric(horizontal: AppSpacing.lg.w, vertical: AppSpacing.md.h),
               decoration: BoxDecoration(
                 color: isMe ? AppColors.goldCard : Colors.transparent,
-                border: isLast ? null : const Border(bottom: BorderSide(color: AppColors.cardBorder)),
+                border: isLast ? null : Border(bottom: BorderSide(color: AppColors.cardBorder)),
               ),
               child: Row(
                 children: [
@@ -674,7 +674,7 @@ class _BattleResultsScreenState extends ConsumerState<BattleResultsScreen> with 
       width: double.infinity,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(AppRadius.lg.r),
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           colors: [AppColors.gold, AppColors.goldLight],
           begin: Alignment.centerLeft,
           end: Alignment.centerRight,

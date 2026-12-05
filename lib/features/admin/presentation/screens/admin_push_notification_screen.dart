@@ -257,7 +257,7 @@ class _AdminPushNotificationScreenState
             ),
             if (!hasKey) ...[
               SizedBox(height: 12.h),
-              const Pill(
+              Pill(
                 text: 'Gateway key optional',
                 icon: Icons.info_outline,
                 color: AppColors.warningLight,
@@ -273,7 +273,7 @@ class _AdminPushNotificationScreenState
                     ? SizedBox(
                         width: 18.r,
                         height: 18.r,
-                        child: const CircularProgressIndicator(
+                        child: CircularProgressIndicator(
                           strokeWidth: 2,
                           color: AppColors.emeraldDeep,
                         ),
@@ -416,7 +416,7 @@ class _AdminPushNotificationScreenState
                   ? SizedBox(
                       width: 16.r,
                       height: 16.r,
-                      child: const CircularProgressIndicator(
+                      child: CircularProgressIndicator(
                         strokeWidth: 2,
                         color: AppColors.gold,
                       ),
@@ -456,7 +456,7 @@ class _AdminPushNotificationScreenState
                 shrinkWrap: true,
                 padding: EdgeInsets.zero,
                 itemCount: _searchResults.length,
-                separatorBuilder: (context, index) => const Divider(
+                separatorBuilder: (context, index) => Divider(
                   height: 1, 
                   color: AppColors.cardBorder,
                 ),

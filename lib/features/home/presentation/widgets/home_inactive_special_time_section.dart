@@ -114,7 +114,7 @@ class _InactiveSpecialTimeHeader extends StatelessWidget {
           duration: const Duration(milliseconds: 220),
           curve: Curves.easeOut,
           decoration: BoxDecoration(
-            color: AppColors.goldCard,
+            color: AppColors.iconWell,
             borderRadius: BorderRadius.circular(radius),
             border: Border.all(
               color: expanded

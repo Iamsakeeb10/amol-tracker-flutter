@@ -174,7 +174,7 @@ class _WaitingRoomScreenState extends ConsumerState<WaitingRoomScreen> {
               LocalStorageService.clearActiveBattleCode();
               if (mounted) context.go(AppRoutes.home);
             });
-            return const Center(child: CircularProgressIndicator(color: AppColors.gold));
+            return Center(child: CircularProgressIndicator(color: AppColors.gold));
           }
 
           // Handle battle lifecycle state routing here
@@ -193,7 +193,7 @@ class _WaitingRoomScreenState extends ConsumerState<WaitingRoomScreen> {
               }
             });
             // Show a tiny transition while navigating
-            return const Center(child: CircularProgressIndicator(color: AppColors.gold));
+            return Center(child: CircularProgressIndicator(color: AppColors.gold));
           }
 
           final isHost = currentUser?.uid == battle.hostUid;
@@ -285,7 +285,7 @@ class _WaitingRoomScreenState extends ConsumerState<WaitingRoomScreen> {
                         SizedBox(
                           width: 28.r,
                           height: 28.r,
-                          child: const CircularProgressIndicator(
+                          child: CircularProgressIndicator(
                             strokeWidth: 2.5,
                             color: AppColors.gold,
                           ),
@@ -307,13 +307,13 @@ class _WaitingRoomScreenState extends ConsumerState<WaitingRoomScreen> {
             ),
           );
         },
-        loading: () => const Center(child: CircularProgressIndicator(color: AppColors.gold)),
+        loading: () => Center(child: CircularProgressIndicator(color: AppColors.gold)),
         error: (e, st) {
           WidgetsBinding.instance.addPostFrameCallback((_) {
             LocalStorageService.clearActiveBattleCode();
             if (mounted) context.go(AppRoutes.home);
           });
-          return const Center(child: CircularProgressIndicator(color: AppColors.gold));
+          return Center(child: CircularProgressIndicator(color: AppColors.gold));
         },
       ),
     ));
@@ -381,7 +381,7 @@ class _WaitingRoomScreenState extends ConsumerState<WaitingRoomScreen> {
         backgroundColor: AppColors.emeraldDeep,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppRadius.xl.r),
-          side: const BorderSide(color: AppColors.cardBorder),
+          side: BorderSide(color: AppColors.cardBorder),
         ),
         title: Text(
           isBn ? (isHost ? 'ব্যাটেল বাতিল করবেন?' : 'ব্যাটেল ত্যাগ করবেন?') : (isHost ? 'Cancel Battle?' : 'Leave Battle?'),

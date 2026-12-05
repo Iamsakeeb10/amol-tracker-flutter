@@ -83,7 +83,7 @@ class AdminQuestionTile extends StatelessWidget {
                   onPressed: () => Navigator.pop(ctx, true),
                   child: Text(
                     l10n.delete,
-                    style: const TextStyle(color: AppColors.danger),
+                    style: TextStyle(color: AppColors.danger),
                   ),
                 ),
               ],

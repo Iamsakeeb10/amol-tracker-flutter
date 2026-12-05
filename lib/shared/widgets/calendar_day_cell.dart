@@ -13,7 +13,6 @@ class CalendarDayCell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Color bg;
-    Color border;
     Color textColor = AppColors.textPrimary;
     FontWeight fontWeight = FontWeight.w400;
 
@@ -21,59 +20,48 @@ class CalendarDayCell extends StatelessWidget {
       case DayCompletion.full:
         // ✅ Alhamdulillah — gold, celebrated
         bg = AppColors.gold;
-        border = AppColors.goldLight;
         textColor = AppColors.emeraldDeep;
         fontWeight = FontWeight.w600;
 
       case DayCompletion.partial:
         // 🌙 Ma sha Allah — warm amber, acknowledged
         bg = AppColors.warningLight;
-        border = AppColors.warning.withValues(alpha: 0.4);
         textColor = AppColors.goldPale;
         fontWeight = FontWeight.w500;
 
       case DayCompletion.light:
         // 🟠 Keep Going — faint amber, not shamed
         bg = AppColors.warning.withValues(alpha: 0.08);
-        border = AppColors.warning.withValues(alpha: 0.25);
         textColor = AppColors.warning.withValues(alpha: 0.7);
 
       case DayCompletion.minimal:
         // 💧 A Start — very subtle, neutral-positive
         bg = AppColors.cardDark.withValues(alpha: 0.6);
-        border = AppColors.textMuted.withValues(alpha: 0.3);
         textColor = AppColors.textMuted;
 
       case DayCompletion.miss:
         // score == 0 but log exists — neutral grey, no red shame
         bg = AppColors.cardDark;
-        border = AppColors.cardBorder;
         textColor = AppColors.textMuted;
 
       case DayCompletion.noData:
         // No log at all — completely blank, non-judgmental
         bg = Colors.transparent;
-        border = AppColors.cardBorder.withValues(alpha: 0.4);
         textColor = AppColors.textHint;
 
       case DayCompletion.today:
         bg = AppColors.success.withValues(alpha: 0.15);
-        border = AppColors.success;
         textColor = AppColors.success;
         fontWeight = FontWeight.w600;
 
       case DayCompletion.future:
         bg = Colors.transparent;
-        border = AppColors.cardBorder;
         textColor = AppColors.textHint;
 
       case DayCompletion.preAccount:
         bg = AppColors.cardDark.withValues(alpha: 0.3);
-        border = AppColors.cardBorder.withValues(alpha: 0.3);
         textColor = AppColors.textMuted.withValues(alpha: 0.4);
     }
-
-    final borderW = day.state == DayCompletion.today ? 1.5.r : 1.r;
 
     return GestureDetector(
       onTap: onTap,
@@ -87,7 +75,6 @@ class CalendarDayCell extends StatelessWidget {
               decoration: BoxDecoration(
                 color: bg,
                 borderRadius: BorderRadius.circular(10.r),
-                border: Border.all(color: border, width: borderW),
               ),
               alignment: Alignment.center,
               child: Column(

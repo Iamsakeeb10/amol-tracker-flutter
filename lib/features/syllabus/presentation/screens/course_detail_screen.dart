@@ -97,7 +97,7 @@ class CourseDetailScreen extends ConsumerWidget {
         ),
       ),
       body: courseAsync.when(
-        loading: () => const Center(
+        loading: () => Center(
           child: CircularProgressIndicator(color: AppColors.gold),
         ),
         error: (_, _) => Center(
@@ -212,7 +212,7 @@ class CourseDetailScreen extends ConsumerWidget {
                         label: Text(l10n.courseCertificateView),
                         style: OutlinedButton.styleFrom(
                           foregroundColor: AppColors.gold,
-                          side: const BorderSide(color: AppColors.gold),
+                          side: BorderSide(color: AppColors.gold),
                           padding: EdgeInsets.symmetric(vertical: 12.h),
                         ),
                       ),

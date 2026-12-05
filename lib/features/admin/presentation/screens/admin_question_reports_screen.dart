@@ -123,7 +123,7 @@ class _AdminQuestionReportsScreenState extends ConsumerState<AdminQuestionReport
         backgroundColor: Colors.transparent,
         elevation: 0,
         title: Text(l10n.adminQuestionReportsTitle, style: AppTextStyles.headlineMedium(context)),
-        leading: const BackButton(color: AppColors.textPrimary),
+        leading: BackButton(color: AppColors.textPrimary),
       ),
       body: Column(
         children: [
@@ -216,7 +216,7 @@ class _AdminQuestionReportsScreenState extends ConsumerState<AdminQuestionReport
                   },
                 );
               },
-              loading: () => const Center(child: CircularProgressIndicator(color: AppColors.gold)),
+              loading: () => Center(child: CircularProgressIndicator(color: AppColors.gold)),
               error: (e, st) => Center(child: Text('Error: $e')),
             ),
           ),

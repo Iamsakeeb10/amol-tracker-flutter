@@ -406,7 +406,7 @@ class _NotificationRow extends StatelessWidget {
                       Container(
                         width: 8.r,
                         height: 8.r,
-                        decoration: const BoxDecoration(
+                        decoration: BoxDecoration(
                           color: AppColors.gold,
                           shape: BoxShape.circle,
                         ),

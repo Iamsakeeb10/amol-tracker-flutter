@@ -93,11 +93,11 @@ class AdminFeedbacksScreen extends ConsumerWidget {
                                 actions: [
                                   TextButton(
                                     onPressed: () => context.pop(false),
-                                    child: Text(l10n.cancel, style: const TextStyle(color: AppColors.textPrimary)),
+                                    child: Text(l10n.cancel, style: TextStyle(color: AppColors.textPrimary)),
                                   ),
                                   TextButton(
                                     onPressed: () => context.pop(true),
-                                    child: Text(l10n.delete, style: const TextStyle(color: AppColors.danger)),
+                                    child: Text(l10n.delete, style: TextStyle(color: AppColors.danger)),
                                   ),
                                 ],
                               ),
@@ -160,7 +160,7 @@ class AdminFeedbacksScreen extends ConsumerWidget {
                           label: Text('প্রাপ্তিস্বীকার পাঠান', style: TextStyle(fontSize: 12.sp)),
                           style: OutlinedButton.styleFrom(
                             foregroundColor: AppColors.gold,
-                            side: const BorderSide(color: AppColors.goldBorder),
+                            side: BorderSide(color: AppColors.goldBorder),
                             padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
                             visualDensity: VisualDensity.compact,
                           ),

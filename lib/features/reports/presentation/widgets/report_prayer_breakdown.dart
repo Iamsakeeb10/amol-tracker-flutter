@@ -91,7 +91,7 @@ class ReportPrayerBreakdownSection extends StatelessWidget {
                 if (i != activeFields.length - 1)
                   Padding(
                     padding: EdgeInsets.symmetric(vertical: compact ? 8.h : 12.h),
-                    child: const Divider(height: 1, color: AppColors.cardBorder),
+                    child: Divider(height: 1, color: AppColors.cardBorder),
                   ),
               ],
             ],

@@ -15,6 +15,7 @@ import '../../../../providers/amal_fields_provider.dart';
 import '../../../../providers/amal_provider.dart';
 import '../../../../providers/battle_teaser_provider.dart';
 import '../../../../providers/home_banners_provider.dart';
+import '../../../../shared/widgets/bottom_nav.dart';
 import '../../../../shared/widgets/card_container.dart';
 import '../../../../providers/auth_provider.dart';
 import '../../../battle/providers/battle_providers.dart';
@@ -164,7 +165,10 @@ class _HomeScrollBodyState extends ConsumerState<HomeScrollBody> {
                         20.w,
                         0,
                         20.w,
-                        widget.showSaveFab ? 112.h : 96.h,
+                        FloatingNavScope.clearanceOf(
+                          context,
+                          fabExtra: widget.showSaveFab ? 20.h : 0,
+                        ),
                       ),
                       sliver: SliverMainAxisGroup(
                         slivers: [

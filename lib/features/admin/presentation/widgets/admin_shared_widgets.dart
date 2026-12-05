@@ -212,19 +212,19 @@ class AdminFormField extends StatelessWidget {
           prefixIconConstraints: BoxConstraints(minWidth: 54.w, minHeight: 34.h),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12.r),
-            borderSide: const BorderSide(color: AppColors.cardBorder),
+            borderSide: BorderSide(color: AppColors.cardBorder),
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12.r),
-            borderSide: const BorderSide(color: AppColors.goldBorder),
+            borderSide: BorderSide(color: AppColors.goldBorder),
           ),
           errorBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12.r),
-            borderSide: const BorderSide(color: AppColors.danger),
+            borderSide: BorderSide(color: AppColors.danger),
           ),
           disabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12.r),
-            borderSide: const BorderSide(color: AppColors.cardBorder),
+            borderSide: BorderSide(color: AppColors.cardBorder),
           ),
         ),
         validator: _effectiveValidator,
@@ -317,7 +317,7 @@ class AdminFormActionRow extends StatelessWidget {
             icon: Icon(Icons.visibility_outlined, size: 18.r),
             label: Text(previewLabel),
             style: OutlinedButton.styleFrom(
-              side: const BorderSide(color: AppColors.goldBorder),
+              side: BorderSide(color: AppColors.goldBorder),
               foregroundColor: AppColors.goldLight,
               padding: EdgeInsets.symmetric(vertical: 14.h),
             ),
@@ -331,7 +331,7 @@ class AdminFormActionRow extends StatelessWidget {
                 ? SizedBox(
                     width: 18.r,
                     height: 18.r,
-                    child: const CircularProgressIndicator(
+                    child: CircularProgressIndicator(
                       strokeWidth: 2,
                       color: AppColors.emeraldDeep,
                     ),

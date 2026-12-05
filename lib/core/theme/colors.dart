@@ -1,41 +1,64 @@
 import 'package:flutter/material.dart';
 
+import 'app_palette.dart';
+
+/// Facade over the active [AppPalette]. Prefer reading these in `build`
+/// methods so theme switches rebuild correctly.
 class AppColors {
   AppColors._();
 
+  static AppPalette _active = AppPalette.primary;
+
+  /// Currently applied palette (also registered as a [ThemeExtension]).
+  static AppPalette get active => _active;
+
+  /// Updates the active palette. Call from app root whenever the theme
+  /// preference changes so getters resolve the correct colors.
+  static void apply(AppPalette palette) {
+    _active = palette;
+  }
+
   // Brand palette
-  static const emeraldDeep = Color(0xFF0D3D2E);
-  static const emeraldMid = Color(0xFF1A5C42);
-  static const emeraldLight = Color(0xFF256B4E);
+  static Color get emeraldDeep => _active.emeraldDeep;
+  static Color get emeraldMid => _active.emeraldMid;
+  static Color get emeraldLight => _active.emeraldLight;
 
-  static const gold = Color(0xFFC9A84C);
-  static const goldLight = Color(0xFFE8C96A);
-  static const goldPale = Color(0xFFF5DFA0);
+  static Color get gold => _active.gold;
+  static Color get goldLight => _active.goldLight;
+  static Color get goldPale => _active.goldPale;
 
-  static const cream = Color(0xFFFAF6EE);
-  static const creamDark = Color(0xFFF2EBD9);
+  static Color get cream => _active.cream;
+  static Color get creamDark => _active.creamDark;
 
   // Semantic
-  static const success = Color(0xFF2ECC71);
-  static const successLight = Color(0x332ECC71);
-  static const warning = Color(0xFFE67E22);
-  static const warningLight = Color(0x33E67E22);
-  static const danger = Color(0xFFE74C3C);
-  static const dangerLight = Color(0x33E74C3C);
-  static const ice = Color(0xFF5DADE2);
-  static const iceLight = Color(0x335DADE2);
+  static Color get success => _active.success;
+  static Color get successLight => _active.successLight;
+  static Color get warning => _active.warning;
+  static Color get warningLight => _active.warningLight;
+  static Color get danger => _active.danger;
+  static Color get dangerLight => _active.dangerLight;
+  static Color get ice => _active.ice;
+  static Color get iceLight => _active.iceLight;
 
   // UI surface
-  static const cardDark = Color(0x0FFFFFFF);
-  static const cardBorder = Color(0x14FFFFFF);
-  static const goldCard = Color(0x1AC9A84C);
-  static const goldBorder = Color(0x40C9A84C);
+  static Color get cardDark => _active.cardDark;
+  static Color get cardBorder => _active.cardBorder;
+  static Color get goldCard => _active.goldCard;
+  static Color get goldBorder => _active.goldBorder;
 
   // Text
-  static const textPrimary = Color(0xFFFFFFFF);
-  static const textSecondary = Color(0xB3FFFFFF);
-  static const textMuted = Color(0x66FFFFFF);
-  static const textHint = Color(0x4DFFFFFF);
+  static Color get textPrimary => _active.textPrimary;
+  static Color get textSecondary => _active.textSecondary;
+  static Color get textMuted => _active.textMuted;
+  static Color get textHint => _active.textHint;
+
+  // Screenshot-driven extras
+  static Color get accentSoft => _active.accentSoft;
+  static Color get iconWell => _active.iconWell;
+  static Color get heroSurface => _active.heroSurface;
+  static Color get onHero => _active.onHero;
+  static Color get infoSurface => _active.infoSurface;
+  static Color get onAccentSoft => _active.onAccentSoft;
 }
 
 class AppSpacing {

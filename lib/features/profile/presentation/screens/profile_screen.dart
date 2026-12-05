@@ -549,16 +549,16 @@ class _WeekChart extends StatelessWidget {
                               begin: Alignment.bottomCenter,
                               end: Alignment.topCenter,
                               colors: b.notJoined
-                                  ? const [
+                                  ? [
                                       AppColors.cardBorder,
                                       AppColors.cardBorder,
                                     ]
                                   : (b.missed
-                                        ? const [
+                                        ? [
                                             AppColors.danger,
                                             AppColors.dangerLight,
                                           ]
-                                        : const [
+                                        : [
                                             AppColors.gold,
                                             AppColors.goldLight,
                                           ]),

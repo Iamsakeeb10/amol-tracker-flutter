@@ -152,6 +152,24 @@ abstract class AppLocalizations {
   /// **'বাংলা'**
   String get bangla;
 
+  /// No description provided for @theme.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get theme;
+
+  /// No description provided for @themePrimary.
+  ///
+  /// In en, this message translates to:
+  /// **'Primary'**
+  String get themePrimary;
+
+  /// No description provided for @themeGreenish.
+  ///
+  /// In en, this message translates to:
+  /// **'Greenish'**
+  String get themeGreenish;
+
   /// No description provided for @morningNotification.
   ///
   /// In en, this message translates to:

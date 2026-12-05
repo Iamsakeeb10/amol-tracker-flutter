@@ -370,7 +370,7 @@ class _PrayerCircleState extends State<_PrayerCircle>
                 painter: _BloomFillPainter(
                   bloom: _bloom.value,
                   fillColor: AppColors.gold,
-                  borderColor: AppColors.cardBorder,
+                  borderColor: AppColors.gold.withValues(alpha: 0.22),
                   strokeWidth: 1.5.r,
                 ),
                 child: Center(

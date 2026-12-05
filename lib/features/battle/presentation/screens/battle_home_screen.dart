@@ -344,7 +344,7 @@ class _JoinBattleSheetState extends ConsumerState<_JoinBattleSheet> {
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(AppRadius.md.r),
-                  borderSide: const BorderSide(color: AppColors.gold, width: 1.4),
+                  borderSide: BorderSide(color: AppColors.gold, width: 1.4),
                 ),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(AppRadius.md.r),
@@ -396,7 +396,7 @@ class _JoinBattleSheetState extends ConsumerState<_JoinBattleSheet> {
                       ? SizedBox(
                           height: 20.r,
                           width: 20.r,
-                          child: const CircularProgressIndicator(
+                          child: CircularProgressIndicator(
                             strokeWidth: 2.2,
                             color: AppColors.emeraldDeep,
                           ),

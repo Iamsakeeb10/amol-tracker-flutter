@@ -271,7 +271,7 @@ class _AdminQuizFormScreenState extends ConsumerState<AdminQuizFormScreen> {
                     ? SizedBox(
                         width: 18.r,
                         height: 18.r,
-                        child: const CircularProgressIndicator(
+                        child: CircularProgressIndicator(
                           strokeWidth: 2,
                           color: AppColors.emeraldDeep,
                         ),
@@ -323,7 +323,7 @@ class _AdminQuizQuestionsSection extends StatelessWidget {
           icon: Icon(Icons.add_rounded, size: 18.r),
           label: Text(l10n.adminQuizAddQuestion),
           style: OutlinedButton.styleFrom(
-            side: const BorderSide(color: AppColors.goldBorder),
+            side: BorderSide(color: AppColors.goldBorder),
             foregroundColor: AppColors.goldLight,
             padding: EdgeInsets.symmetric(vertical: 12.h),
           ),

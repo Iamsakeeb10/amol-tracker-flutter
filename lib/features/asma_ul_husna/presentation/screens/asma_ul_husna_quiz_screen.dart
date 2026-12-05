@@ -39,7 +39,7 @@ class AsmaUlHusnaQuizScreen extends ConsumerWidget {
         appBar: AppBar(
           title: Text(l10n.husnaQuiz, style: AppTextStyles.headlineMedium(context)),
         ),
-        body: const Center(child: CircularProgressIndicator(color: AppColors.gold)),
+        body: Center(child: CircularProgressIndicator(color: AppColors.gold)),
       );
     }
 

@@ -81,16 +81,17 @@ class DuaCategoryIcon extends StatelessWidget {
     super.key,
     required this.iconFile,
     this.size,
-    this.color = AppColors.gold,
+    this.color,
   });
 
   final String iconFile;
   final double? size;
-  final Color color;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
     final resolvedSize = size ?? 45.r;
+    final resolvedColor = color ?? AppColors.gold;
 
     return Image.asset(
       DuaCategoryIcons.pngAssetPath(iconFile),
@@ -100,7 +101,7 @@ class DuaCategoryIcon extends StatelessWidget {
       gaplessPlayback: true,
       errorBuilder: (_, __, ___) => Icon(
         DuaCategoryIcons.resolve(iconFile),
-        color: color,
+        color: resolvedColor,
         size: resolvedSize,
       ),
     );
@@ -134,8 +135,7 @@ class DuaCategoryCard extends StatelessWidget {
             child: CardContainer(
               padding: EdgeInsets.all(12.r),
               radius: AppRadius.xl,
-              color: AppColors.goldCard,
-              borderColor: AppColors.goldBorder,
+              color: AppColors.cardDark,
               onTap: onTap,
               child: Center(child: DuaCategoryIcon(iconFile: category.icon)),
             ),

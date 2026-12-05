@@ -55,6 +55,15 @@ class ScaffoldWithBottomNav extends ConsumerStatefulWidget {
   final Widget child;
   const ScaffoldWithBottomNav({super.key, required this.child});
 
+  /// Floating pill height (must match [_FloatingBottomNav]).
+  static const double floatingBarHeight = 56;
+
+  /// Gap between pill top and Save FAB / content.
+  static const double floatingBarContentGap = 12;
+
+  static const hideDuration = Duration(milliseconds: 260);
+  static const hideCurve = Curves.easeOutCubic;
+
   @override
   ConsumerState<ScaffoldWithBottomNav> createState() =>
       _ScaffoldWithBottomNavState();
@@ -65,8 +74,6 @@ class _ScaffoldWithBottomNavState extends ConsumerState<ScaffoldWithBottomNav> {
   double _lastPixels = 0;
   double _scrollAcc = 0;
 
-  static const _hideDuration = Duration(milliseconds: 260);
-  static const _hideCurve = Curves.easeOutCubic;
   static const _scrollThreshold = 10.0;
 
   int _selectedIndex(BuildContext context) {
@@ -147,8 +154,10 @@ class _ScaffoldWithBottomNavState extends ConsumerState<ScaffoldWithBottomNav> {
       // Keep a small safe gap only — do not reserve bar height while hidden.
       return safeBottom > 0 ? safeBottom : 12.h;
     }
-    // Bar (56) + float gap above safe area.
-    return 56.h + (safeBottom > 0 ? safeBottom : 12.h) + 8.h;
+    // Bar + float gap above safe area + breathing room for last list items.
+    return ScaffoldWithBottomNav.floatingBarHeight.h +
+        (safeBottom > 0 ? safeBottom : 12.h) +
+        ScaffoldWithBottomNav.floatingBarContentGap.h;
   }
 
   @override
@@ -161,8 +170,8 @@ class _ScaffoldWithBottomNavState extends ConsumerState<ScaffoldWithBottomNav> {
 
     return ConfirmExitAppOnBack(
       child: TweenAnimationBuilder<double>(
-        duration: _hideDuration,
-        curve: _hideCurve,
+        duration: ScaffoldWithBottomNav.hideDuration,
+        curve: ScaffoldWithBottomNav.hideCurve,
         tween: Tween<double>(end: clearance),
         builder: (context, animatedClearance, child) {
           return FloatingNavScope(
@@ -174,7 +183,7 @@ class _ScaffoldWithBottomNavState extends ConsumerState<ScaffoldWithBottomNav> {
         child: Scaffold(
           extendBody: true,
           backgroundColor: AppColors.emeraldDeep,
-          floatingActionButton: onHome ? const HomeSaveFab() : null,
+          floatingActionButton: onHome ? const _HomeSaveFabSlot() : null,
           floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
           // No Scaffold.bottomNavigationBar — overlay so hide frees height.
           body: Stack(
@@ -191,12 +200,12 @@ class _ScaffoldWithBottomNavState extends ConsumerState<ScaffoldWithBottomNav> {
                 child: IgnorePointer(
                   ignoring: !_navVisible,
                   child: AnimatedSlide(
-                    duration: _hideDuration,
-                    curve: _hideCurve,
+                    duration: ScaffoldWithBottomNav.hideDuration,
+                    curve: ScaffoldWithBottomNav.hideCurve,
                     offset: _navVisible ? Offset.zero : const Offset(0, 1.1),
                     child: AnimatedOpacity(
-                      duration: _hideDuration,
-                      curve: _hideCurve,
+                      duration: ScaffoldWithBottomNav.hideDuration,
+                      curve: ScaffoldWithBottomNav.hideCurve,
                       opacity: _navVisible ? 1 : 0,
                       child: _FloatingBottomNav(
                         currentIndex: _selectedIndex(context),
@@ -210,6 +219,27 @@ class _ScaffoldWithBottomNavState extends ConsumerState<ScaffoldWithBottomNav> {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Lifts [HomeSaveFab] above the floating pill while it is visible.
+class _HomeSaveFabSlot extends StatelessWidget {
+  const _HomeSaveFabSlot();
+
+  @override
+  Widget build(BuildContext context) {
+    final navVisible = FloatingNavScope.maybeOf(context)?.visible ?? true;
+    final lift = navVisible
+        ? ScaffoldWithBottomNav.floatingBarHeight.h +
+            ScaffoldWithBottomNav.floatingBarContentGap.h
+        : 8.h;
+
+    return AnimatedPadding(
+      duration: ScaffoldWithBottomNav.hideDuration,
+      curve: ScaffoldWithBottomNav.hideCurve,
+      padding: EdgeInsets.only(bottom: lift),
+      child: const HomeSaveFab(),
     );
   }
 }
@@ -252,7 +282,7 @@ class _FloatingBottomNav extends StatelessWidget {
       color: Colors.transparent,
       elevation: 0,
       child: Container(
-        height: 56.h,
+        height: ScaffoldWithBottomNav.floatingBarHeight.h,
         padding: EdgeInsets.fromLTRB(4.w, 5.h, 4.w, 5.h),
         decoration: BoxDecoration(
           color: barColor,

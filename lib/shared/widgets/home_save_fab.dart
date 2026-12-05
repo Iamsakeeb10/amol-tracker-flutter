@@ -23,6 +23,9 @@ class HomeSaveFab extends ConsumerWidget {
   static const _iconSize = 20.0;
   static const _labelSize = 15.0;
 
+  /// Extra scroll inset so the last amol row clears this FAB above the tab.
+  static double get scrollClearanceExtra => _fabHeight.h + 16.h;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final authUser = ref.watch(authStateProvider).asData?.value;

@@ -17,6 +17,7 @@ import '../../../../providers/battle_teaser_provider.dart';
 import '../../../../providers/home_banners_provider.dart';
 import '../../../../shared/widgets/bottom_nav.dart';
 import '../../../../shared/widgets/card_container.dart';
+import '../../../../shared/widgets/home_save_fab.dart';
 import '../../../../providers/auth_provider.dart';
 import '../../../battle/providers/battle_providers.dart';
 import 'home_editing_amal_sliver.dart';
@@ -167,7 +168,9 @@ class _HomeScrollBodyState extends ConsumerState<HomeScrollBody> {
                         20.w,
                         FloatingNavScope.clearanceOf(
                           context,
-                          fabExtra: widget.showSaveFab ? 20.h : 0,
+                          fabExtra: widget.showSaveFab
+                              ? HomeSaveFab.scrollClearanceExtra
+                              : 12.h,
                         ),
                       ),
                       sliver: SliverMainAxisGroup(
@@ -404,7 +407,7 @@ class _HomeScrollBodyState extends ConsumerState<HomeScrollBody> {
                             ref: ref,
                             context: context,
                           ),
-                          SliverToBoxAdapter(child: SizedBox(height: 10.h)),
+                          SliverToBoxAdapter(child: SizedBox(height: 16.h)),
                         ],
                       ),
                     ),

@@ -11,6 +11,7 @@ import '../../../../core/theme/text_styles.dart';
 import '../../../../core/utils/time_display_helper.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../providers/auth_provider.dart';
+import '../../../../providers/color_theme_provider.dart';
 import '../../../../providers/history_provider.dart';
 import '../../../../providers/notification_provider.dart';
 import '../../../../providers/syllabus_provider.dart';
@@ -38,6 +39,8 @@ class _MoreScreenState extends ConsumerState<MoreScreen> {
 
   @override
   Widget build(BuildContext context) {
+    // Re-resolve AppColors-backed text/icons immediately on theme switch.
+    ref.watch(colorThemeProvider);
     final l10n = AppLocalizations.of(context)!;
     final user = ref.watch(currentUserProvider).asData?.value;
     final prefs = ref.watch(notificationPrefsProvider);

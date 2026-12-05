@@ -170,9 +170,13 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
 
   Future<void> _showThemeSheet() async {
     final l10n = AppLocalizations.of(context)!;
-    await showModalBottomSheet<void>(
+    // Select inside the sheet; apply after it fully closes so the MaterialApp
+    // theme rebuild does not race with modal route disposal (which can leave
+    // Settings / More in a broken layout state).
+    final selected = await showModalBottomSheet<AppColorThemeId>(
       context: context,
       backgroundColor: AppColors.emeraldMid,
+      isScrollControlled: true,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(18.r)),
       ),
@@ -180,78 +184,75 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         return Consumer(
           builder: (ctx, ref, _) {
             final themeId = ref.watch(colorThemeProvider);
-            return Padding(
-              padding: EdgeInsets.fromLTRB(18.w, 16.h, 18.w, 22.h),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(l10n.theme, style: AppTextStyles.headlineMedium(ctx)),
-                  SizedBox(height: 16.h),
-                  Container(
-                    decoration: BoxDecoration(
-                      color: AppColors.cardDark,
-                      borderRadius: BorderRadius.circular(12.r),
-                      border: Border.all(color: AppColors.cardBorder),
+            return SafeArea(
+              top: false,
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(18.w, 16.h, 18.w, 22.h),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(l10n.theme, style: AppTextStyles.headlineMedium(ctx)),
+                    SizedBox(height: 16.h),
+                    Container(
+                      decoration: BoxDecoration(
+                        color: AppColors.cardDark,
+                        borderRadius: BorderRadius.circular(12.r),
+                        border: Border.all(color: AppColors.cardBorder),
+                      ),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          _ThemeOptionTile(
+                            title: l10n.themePrimary,
+                            selected: themeId == AppColorThemeId.primary,
+                            swatchColors: const [
+                              Color(0xFFFFF9F0),
+                              Color(0xFFFFF3DE),
+                              Color(0xFF093033),
+                              Color(0xFFF8E5C0),
+                            ],
+                            onTap: () =>
+                                Navigator.pop(ctx, AppColorThemeId.primary),
+                          ),
+                          const Divider(height: 1),
+                          _ThemeOptionTile(
+                            title: l10n.themeGreenish,
+                            selected: themeId == AppColorThemeId.greenish,
+                            swatchColors: const [
+                              Color(0xFF0D3D2E),
+                              Color(0xFF1A5C42),
+                              Color(0xFFC9A84C),
+                              Color(0xFFF5DFA0),
+                            ],
+                            onTap: () =>
+                                Navigator.pop(ctx, AppColorThemeId.greenish),
+                          ),
+                        ],
+                      ),
                     ),
-                    child: Column(
-                      children: [
-                        _ThemeOptionTile(
-                          title: l10n.themePrimary,
-                          selected: themeId == AppColorThemeId.primary,
-                          swatchColors: const [
-                            Color(0xFFFFF9F0),
-                            Color(0xFFFFF3DE),
-                            Color(0xFF093033),
-                            Color(0xFFF8E5C0),
-                          ],
-                          onTap: () {
-                            ref
-                                .read(colorThemeProvider.notifier)
-                                .setTheme(AppColorThemeId.primary);
-                            AnalyticsService.instance.logColorThemeChanged(
-                              theme: 'primary',
-                            );
-                            Navigator.pop(ctx);
-                          },
-                        ),
-                        const Divider(height: 1),
-                        _ThemeOptionTile(
-                          title: l10n.themeGreenish,
-                          selected: themeId == AppColorThemeId.greenish,
-                          swatchColors: const [
-                            Color(0xFF0D3D2E),
-                            Color(0xFF1A5C42),
-                            Color(0xFFC9A84C),
-                            Color(0xFFF5DFA0),
-                          ],
-                          onTap: () {
-                            ref
-                                .read(colorThemeProvider.notifier)
-                                .setTheme(AppColorThemeId.greenish);
-                            AnalyticsService.instance.logColorThemeChanged(
-                              theme: 'greenish',
-                            );
-                            Navigator.pop(ctx);
-                          },
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             );
           },
         );
       },
     );
+
+    if (!mounted || selected == null) return;
+    await ref.read(colorThemeProvider.notifier).setTheme(selected);
+    AnalyticsService.instance.logColorThemeChanged(
+      theme: selected.storageValue,
+    );
   }
 
   Future<void> _showLanguageSheet() async {
     final l10n = AppLocalizations.of(context)!;
-    await showModalBottomSheet<void>(
+    final selected = await showModalBottomSheet<Locale>(
       context: context,
       backgroundColor: AppColors.emeraldMid,
+      isScrollControlled: true,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(18.r)),
       ),
@@ -259,94 +260,93 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         return Consumer(
           builder: (ctx, ref, _) {
             final locale = ref.watch(localeProvider);
-            return Padding(
-              padding: EdgeInsets.fromLTRB(18.w, 16.h, 18.w, 22.h),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(l10n.language, style: AppTextStyles.headlineMedium(ctx)),
-                  SizedBox(height: 16.h),
-                  Container(
-                    decoration: BoxDecoration(
-                      color: AppColors.cardDark,
-                      borderRadius: BorderRadius.circular(12.r),
-                      border: Border.all(color: AppColors.cardBorder),
+            return SafeArea(
+              top: false,
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(18.w, 16.h, 18.w, 22.h),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.language,
+                      style: AppTextStyles.headlineMedium(ctx),
                     ),
-                    child: Column(
-                      children: [
-                        ListTile(
-                          contentPadding: EdgeInsets.symmetric(
-                            horizontal: 16.w,
+                    SizedBox(height: 16.h),
+                    Container(
+                      decoration: BoxDecoration(
+                        color: AppColors.cardDark,
+                        borderRadius: BorderRadius.circular(12.r),
+                        border: Border.all(color: AppColors.cardBorder),
+                      ),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          ListTile(
+                            contentPadding: EdgeInsets.symmetric(
+                              horizontal: 16.w,
+                            ),
+                            leading: Icon(
+                              Icons.language_outlined,
+                              size: 20.r,
+                              color: AppColors.gold,
+                            ),
+                            title: Text(
+                              l10n.english,
+                              style: AppTextStyles.bodyLarge(ctx),
+                            ),
+                            trailing: Icon(
+                              locale.languageCode == 'en'
+                                  ? Icons.radio_button_checked
+                                  : Icons.radio_button_off,
+                              color: locale.languageCode == 'en'
+                                  ? AppColors.gold
+                                  : AppColors.textMuted,
+                            ),
+                            onTap: () =>
+                                Navigator.pop(ctx, const Locale('en')),
                           ),
-                          leading: Icon(
-                            Icons.language_outlined,
-                            size: 20.r,
-                            color: AppColors.gold,
+                          const Divider(height: 1),
+                          ListTile(
+                            contentPadding: EdgeInsets.symmetric(
+                              horizontal: 16.w,
+                            ),
+                            leading: Icon(
+                              Icons.language_outlined,
+                              size: 20.r,
+                              color: AppColors.gold,
+                            ),
+                            title: Text(
+                              l10n.bangla,
+                              style: AppTextStyles.bodyLarge(ctx),
+                            ),
+                            trailing: Icon(
+                              locale.languageCode == 'bn'
+                                  ? Icons.radio_button_checked
+                                  : Icons.radio_button_off,
+                              color: locale.languageCode == 'bn'
+                                  ? AppColors.gold
+                                  : AppColors.textMuted,
+                            ),
+                            onTap: () =>
+                                Navigator.pop(ctx, const Locale('bn')),
                           ),
-                          title: Text(
-                            l10n.english,
-                            style: AppTextStyles.bodyLarge(ctx),
-                          ),
-                          trailing: Icon(
-                            locale.languageCode == 'en'
-                                ? Icons.radio_button_checked
-                                : Icons.radio_button_off,
-                            color: locale.languageCode == 'en'
-                                ? AppColors.gold
-                                : AppColors.textMuted,
-                          ),
-                          onTap: () {
-                            ref
-                                .read(localeProvider.notifier)
-                                .setLocale(const Locale('en'));
-                            AnalyticsService.instance.logLanguageChanged(
-                              language: 'en',
-                            );
-                            Navigator.pop(ctx);
-                          },
-                        ),
-                        const Divider(height: 1),
-                        ListTile(
-                          contentPadding: EdgeInsets.symmetric(
-                            horizontal: 16.w,
-                          ),
-                          leading: Icon(
-                            Icons.language_outlined,
-                            size: 20.r,
-                            color: AppColors.gold,
-                          ),
-                          title: Text(
-                            l10n.bangla,
-                            style: AppTextStyles.bodyLarge(ctx),
-                          ),
-                          trailing: Icon(
-                            locale.languageCode == 'bn'
-                                ? Icons.radio_button_checked
-                                : Icons.radio_button_off,
-                            color: locale.languageCode == 'bn'
-                                ? AppColors.gold
-                                : AppColors.textMuted,
-                          ),
-                          onTap: () {
-                            ref
-                                .read(localeProvider.notifier)
-                                .setLocale(const Locale('bn'));
-                            AnalyticsService.instance.logLanguageChanged(
-                              language: 'bn',
-                            );
-                            Navigator.pop(ctx);
-                          },
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             );
           },
         );
       },
+    );
+
+    if (!mounted || selected == null) return;
+    await ref.read(localeProvider.notifier).setLocale(selected);
+    AnalyticsService.instance.logLanguageChanged(
+      language: selected.languageCode,
     );
   }
 
@@ -577,7 +577,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                           height: 34.r,
                           alignment: Alignment.center,
                           decoration: BoxDecoration(
-                            color: AppColors.cardBorder,
+                            color: AppColors.iconWell,
                             borderRadius: BorderRadius.circular(10.r),
                           ),
                           child: Icon(
@@ -590,16 +590,25 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         Expanded(
                           child: Text(
                             l10n.reminderTimes,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                             style: AppTextStyles.bodyLarge(
                               context,
                             ).copyWith(fontSize: 14.sp),
                           ),
                         ),
-                        Text(
-                          formatBdTime(context, prefs.morningTime),
-                          style: AppTextStyles.bodyMedium(
-                            context,
-                          ).copyWith(color: AppColors.textMuted),
+                        SizedBox(width: 8.w),
+                        ConstrainedBox(
+                          constraints: BoxConstraints(maxWidth: 100.w),
+                          child: Text(
+                            formatBdTime(context, prefs.morningTime),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            textAlign: TextAlign.end,
+                            style: AppTextStyles.bodyMedium(
+                              context,
+                            ).copyWith(color: AppColors.textMuted),
+                          ),
                         ),
                         SizedBox(width: 6.w),
                         Icon(
@@ -640,7 +649,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                           height: 34.r,
                           alignment: Alignment.center,
                           decoration: BoxDecoration(
-                            color: AppColors.cardBorder,
+                            color: AppColors.iconWell,
                             borderRadius: BorderRadius.circular(10.r),
                           ),
                           child: Icon(
@@ -653,16 +662,25 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         Expanded(
                           child: Text(
                             l10n.quietHours,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                             style: AppTextStyles.bodyLarge(
                               context,
                             ).copyWith(fontSize: 14.sp),
                           ),
                         ),
-                        Text(
-                          '${formatBdTime(context, prefs.quietFrom)} — ${formatBdTime(context, prefs.quietTo)}',
-                          style: AppTextStyles.bodyMedium(
-                            context,
-                          ).copyWith(color: AppColors.textMuted),
+                        SizedBox(width: 8.w),
+                        ConstrainedBox(
+                          constraints: BoxConstraints(maxWidth: 120.w),
+                          child: Text(
+                            '${formatBdTime(context, prefs.quietFrom)} — ${formatBdTime(context, prefs.quietTo)}',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            textAlign: TextAlign.end,
+                            style: AppTextStyles.bodyMedium(
+                              context,
+                            ).copyWith(color: AppColors.textMuted),
+                          ),
                         ),
                         SizedBox(width: 6.w),
                         Icon(
@@ -882,32 +900,53 @@ class _ThemeOptionTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListTile(
-      contentPadding: EdgeInsets.symmetric(horizontal: 16.w),
-      leading: SizedBox(
-        width: 44.w,
+    final colors = swatchColors.take(4).toList(growable: false);
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(12.r),
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
         child: Row(
           children: [
-            for (final color in swatchColors.take(4))
-              Container(
-                width: 10.r,
-                height: 10.r,
-                margin: EdgeInsets.only(right: 2.w),
-                decoration: BoxDecoration(
-                  color: color,
-                  shape: BoxShape.circle,
-                  border: Border.all(color: AppColors.cardBorder, width: 0.5),
-                ),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                for (var i = 0; i < colors.length; i++)
+                  Container(
+                    width: 10.r,
+                    height: 10.r,
+                    margin: EdgeInsets.only(
+                      right: i == colors.length - 1 ? 0 : 2.w,
+                    ),
+                    decoration: BoxDecoration(
+                      color: colors[i],
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: AppColors.textMuted.withValues(alpha: 0.35),
+                        width: 0.5,
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+            SizedBox(width: 12.w),
+            Expanded(
+              child: Text(
+                title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTextStyles.bodyLarge(context),
               ),
+            ),
+            SizedBox(width: 8.w),
+            Icon(
+              selected ? Icons.radio_button_checked : Icons.radio_button_off,
+              color: selected ? AppColors.gold : AppColors.textMuted,
+              size: 22.r,
+            ),
           ],
         ),
       ),
-      title: Text(title, style: AppTextStyles.bodyLarge(context)),
-      trailing: Icon(
-        selected ? Icons.radio_button_checked : Icons.radio_button_off,
-        color: selected ? AppColors.gold : AppColors.textMuted,
-      ),
-      onTap: onTap,
     );
   }
 }

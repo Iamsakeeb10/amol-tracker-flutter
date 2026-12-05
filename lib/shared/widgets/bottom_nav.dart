@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -10,6 +11,7 @@ import '../../core/theme/colors.dart';
 import '../../core/theme/text_styles.dart';
 import '../../core/utils/confirm_exit_app_on_back.dart';
 import '../../l10n/app_localizations.dart';
+import '../../providers/color_theme_provider.dart';
 import 'home_save_fab.dart';
 
 /// Scroll-content bottom inset for the fixed bottom tab bar.
@@ -160,6 +162,11 @@ class _ScaffoldWithBottomNavState extends ConsumerState<ScaffoldWithBottomNav> {
 
   @override
   Widget build(BuildContext context) {
+    // Tabs (incl. More) bake AppColors into TextStyles at build time and do
+    // not call Theme.of, so they will not rebuild from Theme alone. Watching
+    // here forces the shell + current tab to refresh as soon as theme changes
+    // (e.g. while Settings is open above the shell).
+    ref.watch(colorThemeProvider);
     final location = GoRouterState.of(context).matchedLocation;
     final onHome = location == AppRoutes.home;
     final showFloatingNav = isPrimaryTabLocation(location);
@@ -169,57 +176,72 @@ class _ScaffoldWithBottomNavState extends ConsumerState<ScaffoldWithBottomNav> {
         ? _bottomClearance(bottomInset)
         : (bottomInset > 0 ? bottomInset : 12.h);
     final navVisible = showFloatingNav && _navVisible;
+    // Match home body + floating tab bar (emeraldDeep).
+    final tabBarColor = AppColors.emeraldDeep;
+    final isLight = AppColors.active.isLight;
 
-    return ConfirmExitAppOnBack(
-      child: TweenAnimationBuilder<double>(
-        duration: ScaffoldWithBottomNav.hideDuration,
-        curve: ScaffoldWithBottomNav.hideCurve,
-        tween: Tween<double>(end: clearance),
-        builder: (context, animatedClearance, child) {
-          return FloatingNavScope(
-            visible: navVisible,
-            bottomClearance: animatedClearance,
-            child: child!,
-          );
-        },
-        child: Scaffold(
-          extendBody: true,
-          backgroundColor: AppColors.emeraldDeep,
-          floatingActionButton: onHome ? const _HomeSaveFabSlot() : null,
-          floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
-          // No Scaffold.bottomNavigationBar — overlay so hide frees height.
-          body: Stack(
-            clipBehavior: Clip.none,
-            children: [
-              NotificationListener<ScrollNotification>(
-                onNotification: _handleScroll,
-                child: widget.child,
-              ),
-              if (showFloatingNav)
-                Positioned(
-                  left: 0,
-                  right: 0,
-                  bottom: 0,
-                  child: IgnorePointer(
-                    ignoring: !navVisible,
-                    child: AnimatedSlide(
-                      duration: ScaffoldWithBottomNav.hideDuration,
-                      curve: ScaffoldWithBottomNav.hideCurve,
-                      offset: navVisible ? Offset.zero : const Offset(0, 1.1),
-                      child: AnimatedOpacity(
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness:
+            isLight ? Brightness.dark : Brightness.light,
+        statusBarBrightness: isLight ? Brightness.light : Brightness.dark,
+        systemNavigationBarColor: tabBarColor,
+        systemNavigationBarIconBrightness:
+            isLight ? Brightness.dark : Brightness.light,
+        systemNavigationBarDividerColor: tabBarColor,
+      ),
+      child: ConfirmExitAppOnBack(
+        child: TweenAnimationBuilder<double>(
+          duration: ScaffoldWithBottomNav.hideDuration,
+          curve: ScaffoldWithBottomNav.hideCurve,
+          tween: Tween<double>(end: clearance),
+          builder: (context, animatedClearance, child) {
+            return FloatingNavScope(
+              visible: navVisible,
+              bottomClearance: animatedClearance,
+              child: child!,
+            );
+          },
+          child: Scaffold(
+            extendBody: true,
+            backgroundColor: tabBarColor,
+            floatingActionButton: onHome ? const _HomeSaveFabSlot() : null,
+            floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
+            // No Scaffold.bottomNavigationBar — overlay so hide frees height.
+            body: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                NotificationListener<ScrollNotification>(
+                  onNotification: _handleScroll,
+                  child: widget.child,
+                ),
+                if (showFloatingNav)
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                    child: IgnorePointer(
+                      ignoring: !navVisible,
+                      child: AnimatedSlide(
                         duration: ScaffoldWithBottomNav.hideDuration,
                         curve: ScaffoldWithBottomNav.hideCurve,
-                        opacity: navVisible ? 1 : 0,
-                        child: _FloatingBottomNav(
-                          currentIndex: _selectedIndex(context),
-                          onTap: (i) => _onTap(context, i),
-                          bottomInset: bottomInset,
+                        offset: navVisible ? Offset.zero : const Offset(0, 1.1),
+                        child: AnimatedOpacity(
+                          duration: ScaffoldWithBottomNav.hideDuration,
+                          curve: ScaffoldWithBottomNav.hideCurve,
+                          opacity: navVisible ? 1 : 0,
+                          child: _FloatingBottomNav(
+                            currentIndex: _selectedIndex(context),
+                            onTap: (i) => _onTap(context, i),
+                            bottomInset: bottomInset,
+                          ),
                         ),
                       ),
                     ),
                   ),
-                ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -283,9 +305,8 @@ class _FloatingBottomNav extends StatelessWidget {
       _NavItem(Icons.menu_rounded, Icons.menu_open_rounded, l10n.navMore),
     ];
 
-    final barColor = AppColors.active.isLight
-        ? const Color(0xFFFFFEFB)
-        : AppColors.emeraldMid;
+    // Same as home / shell body background.
+    final barColor = AppColors.emeraldDeep;
     final activePill = AppColors.active.isLight
         ? AppColors.iconWell
         : AppColors.goldCard;

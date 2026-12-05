@@ -48,21 +48,16 @@ class AppTheme {
             onError: palette.textPrimary,
           );
 
-    final overlayStyle = isLight
-        ? const SystemUiOverlayStyle(
-            statusBarColor: Colors.transparent,
-            statusBarIconBrightness: Brightness.dark,
-            statusBarBrightness: Brightness.light,
-            systemNavigationBarColor: Color(0xFFFFF9F0),
-            systemNavigationBarIconBrightness: Brightness.dark,
-          )
-        : const SystemUiOverlayStyle(
-            statusBarColor: Colors.transparent,
-            statusBarIconBrightness: Brightness.light,
-            statusBarBrightness: Brightness.dark,
-            systemNavigationBarColor: Color(0xFF0D3D2E),
-            systemNavigationBarIconBrightness: Brightness.light,
-          );
+    // Hardware nav / back-gesture bar matches body + bottom tab (emeraldDeep).
+    final overlayStyle = SystemUiOverlayStyle(
+      statusBarColor: Colors.transparent,
+      statusBarIconBrightness: isLight ? Brightness.dark : Brightness.light,
+      statusBarBrightness: isLight ? Brightness.light : Brightness.dark,
+      systemNavigationBarColor: palette.emeraldDeep,
+      systemNavigationBarIconBrightness:
+          isLight ? Brightness.dark : Brightness.light,
+      systemNavigationBarDividerColor: palette.emeraldDeep,
+    );
 
     return base.copyWith(
       scaffoldBackgroundColor: palette.emeraldDeep,

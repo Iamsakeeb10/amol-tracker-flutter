@@ -139,9 +139,9 @@ class NavRow extends StatelessWidget {
               ),
             ),
             if (trailing != null) ...[
-              Flexible(
-                flex: 0,
-                fit: FlexFit.loose,
+              SizedBox(width: 8.w),
+              ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: 120.w),
                 child: Text(
                   trailing!,
                   maxLines: 1,

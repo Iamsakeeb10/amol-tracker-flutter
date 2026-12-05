@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../core/theme/colors.dart';
+import '../../core/theme/app_palette.dart';
 import 'exit_back_handler.dart';
 
 class AppScaffold extends StatelessWidget {
@@ -32,11 +32,14 @@ class AppScaffold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isLight = AppColors.active.isLight;
+    // Subscribe to Theme so scaffold chrome tracks palette switches even when
+    // the parent screen only reads static AppColors getters.
+    final palette = context.appPalette;
+    final isLight = palette.isLight;
     final scaffold = Scaffold(
       extendBody: true,
       resizeToAvoidBottomInset: resizeToAvoidBottomInset,
-      backgroundColor: AppColors.emeraldDeep,
+      backgroundColor: palette.emeraldDeep,
       appBar: appBar,
       bottomNavigationBar: bottomNavigationBar,
       floatingActionButton: floatingActionButton,
@@ -51,14 +54,14 @@ class AppScaffold extends StatelessWidget {
                   radius: 1.4,
                   colors: isLight
                       ? [
-                          AppColors.emeraldLight,
-                          AppColors.emeraldDeep,
-                          AppColors.emeraldDeep,
+                          palette.emeraldLight,
+                          palette.emeraldDeep,
+                          palette.emeraldDeep,
                         ]
                       : [
-                          AppColors.emeraldLight,
-                          AppColors.emeraldMid,
-                          AppColors.emeraldDeep,
+                          palette.emeraldLight,
+                          palette.emeraldMid,
+                          palette.emeraldDeep,
                         ],
                   stops: const [0.0, 0.5, 1.0],
                 ),
@@ -68,7 +71,7 @@ class AppScaffold extends StatelessWidget {
           if (showGeoBackground)
             Positioned.fill(
               child: _GeoOverlay(
-                accent: AppColors.gold,
+                accent: palette.gold,
                 isLight: isLight,
               ),
             ),

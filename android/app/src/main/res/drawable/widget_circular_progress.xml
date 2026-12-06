@@ -15,7 +15,7 @@
             android:innerRadiusRatio="2.5"
             android:thicknessRatio="10"
             android:useLevel="false">
-            <solid android:color="#1F5C3E"/>
+            <solid android:color="#F8E5C0"/>
         </shape>
     </item>
 
@@ -31,7 +31,7 @@
                 android:innerRadiusRatio="2.5"
                 android:thicknessRatio="10"
                 android:useLevel="true">
-                <solid android:color="#E8C96A"/>
+                <solid android:color="#093033"/>
             </shape>
         </rotate>
     </item>

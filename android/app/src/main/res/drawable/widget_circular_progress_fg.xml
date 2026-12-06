@@ -10,6 +10,6 @@
         android:innerRadiusRatio="2.8"
         android:thicknessRatio="12"
         android:useLevel="true">
-        <solid android:color="#E8C96A"/>
+        <solid android:color="#093033"/>
     </shape>
 </rotate>

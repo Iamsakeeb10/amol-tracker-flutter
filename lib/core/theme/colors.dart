@@ -46,6 +46,14 @@ class AppColors {
   static Color get goldCard => _active.goldCard;
   static Color get goldBorder => _active.goldBorder;
 
+  // Shimmer skeletons — higher contrast than the card surfaces so loading
+  // placeholders stay clearly visible on both the light and dark palettes.
+  static Color get shimmerBase =>
+      _active.isLight ? _active.goldPale : _active.emeraldMid;
+  static Color get shimmerHighlight => _active.isLight
+      ? _active.emeraldDeep
+      : _active.goldLight.withValues(alpha: 0.45);
+
   // Text
   static Color get textPrimary => _active.textPrimary;
   static Color get textSecondary => _active.textSecondary;

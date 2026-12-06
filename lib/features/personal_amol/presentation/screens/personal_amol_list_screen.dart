@@ -265,8 +265,8 @@ class _PersonalAmolListScreenState
     return Padding(
       padding: EdgeInsets.fromLTRB(20.w, 16.h, 20.w, 0),
       child: Shimmer.fromColors(
-        baseColor: AppColors.cardDark,
-        highlightColor: AppColors.emeraldMid.withValues(alpha: 0.35),
+        baseColor: AppColors.shimmerBase,
+        highlightColor: AppColors.shimmerHighlight,
         child: Column(
           children: List.generate(
             4,

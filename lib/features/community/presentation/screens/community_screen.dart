@@ -1500,8 +1500,8 @@ class _FeedLoadingState extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Shimmer.fromColors(
-      baseColor: AppColors.cardDark,
-      highlightColor: AppColors.emeraldMid.withValues(alpha: 0.35),
+      baseColor: AppColors.shimmerBase,
+      highlightColor: AppColors.shimmerHighlight,
       child: ListView.separated(
         itemCount: 5,
         separatorBuilder: (_, _) => SizedBox(height: 8.h),
@@ -1523,8 +1523,8 @@ class _SheetLoadingShimmer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Shimmer.fromColors(
-      baseColor: AppColors.cardDark,
-      highlightColor: AppColors.emeraldMid.withValues(alpha: 0.35),
+      baseColor: AppColors.shimmerBase,
+      highlightColor: AppColors.shimmerHighlight,
       child: ListView.separated(
         itemCount: 6,
         separatorBuilder: (_, _) => SizedBox(height: 8.h),

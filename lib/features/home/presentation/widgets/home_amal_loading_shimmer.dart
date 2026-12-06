@@ -9,16 +9,13 @@ class HomeAmalLoadingShimmer extends StatelessWidget {
 
   final int rowCount;
 
-  static final Color _shimmerHighlight =
-      AppColors.emeraldMid.withValues(alpha: 0.35);
-
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 10.h),
       child: Shimmer.fromColors(
-        baseColor: AppColors.cardDark,
-        highlightColor: _shimmerHighlight,
+        baseColor: AppColors.shimmerBase,
+        highlightColor: AppColors.shimmerHighlight,
         child: Column(
           children: List.generate(
             rowCount,

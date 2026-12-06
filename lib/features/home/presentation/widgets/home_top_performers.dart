@@ -268,13 +268,13 @@ class _PerformerCard extends StatelessWidget {
       ),
       child: asyncData.isLoading
           ? Shimmer.fromColors(
-              baseColor: AppColors.gold.withValues(alpha: 0.15),
-              highlightColor: AppColors.gold.withValues(alpha: 0.35),
+              baseColor: AppColors.shimmerBase,
+              highlightColor: AppColors.shimmerHighlight,
               child: Container(
                 height: 11.h,
                 width: 32.w,
                 decoration: BoxDecoration(
-                  color: AppColors.gold.withValues(alpha: 0.2),
+                  color: Colors.white,
                   borderRadius: BorderRadius.circular(6.r),
                 ),
               ),
@@ -408,15 +408,15 @@ class _PerformerCard extends StatelessWidget {
         );
       },
       loading: () => Shimmer.fromColors(
-        baseColor: AppColors.iconWell.withValues(alpha: 0.45),
-        highlightColor: AppColors.iconWell,
+        baseColor: AppColors.shimmerBase,
+        highlightColor: AppColors.shimmerHighlight,
         child: Row(
           children: [
             Container(
               width: _avatarSize.r,
               height: _avatarSize.r,
               decoration: BoxDecoration(
-                color: AppColors.iconWell,
+                color: Colors.white,
                 shape: BoxShape.circle,
               ),
             ),
@@ -430,7 +430,7 @@ class _PerformerCard extends StatelessWidget {
                     height: 11.h,
                     width: 72.w,
                     decoration: BoxDecoration(
-                      color: AppColors.iconWell,
+                      color: Colors.white,
                       borderRadius: BorderRadius.circular(4.r),
                     ),
                   ),
@@ -439,7 +439,7 @@ class _PerformerCard extends StatelessWidget {
                     height: 14.h,
                     width: 100.w,
                     decoration: BoxDecoration(
-                      color: AppColors.iconWell,
+                      color: Colors.white,
                       borderRadius: BorderRadius.circular(4.r),
                     ),
                   ),
@@ -448,7 +448,7 @@ class _PerformerCard extends StatelessWidget {
                     height: 11.h,
                     width: 48.w,
                     decoration: BoxDecoration(
-                      color: AppColors.iconWell,
+                      color: Colors.white,
                       borderRadius: BorderRadius.circular(4.r),
                     ),
                   ),

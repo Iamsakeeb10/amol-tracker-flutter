@@ -210,8 +210,8 @@ class _NotificationsLoadingShimmer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Shimmer.fromColors(
-      baseColor: AppColors.cardDark,
-      highlightColor: AppColors.emeraldMid.withValues(alpha: 0.35),
+      baseColor: AppColors.shimmerBase,
+      highlightColor: AppColors.shimmerHighlight,
       child: ListView.separated(
         padding: EdgeInsets.fromLTRB(0, 4.h, 0, 24.h),
         itemCount: 6,

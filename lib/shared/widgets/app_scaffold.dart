@@ -11,6 +11,7 @@ class AppScaffold extends StatelessWidget {
   final Widget? floatingActionButton;
   final FloatingActionButtonLocation? floatingActionButtonLocation;
   final bool showGeoBackground;
+  final bool showGradientBackground;
   final EdgeInsetsGeometry? padding;
   final bool safeAreaBottom;
   final bool handleExitBack;
@@ -23,7 +24,8 @@ class AppScaffold extends StatelessWidget {
     this.bottomNavigationBar,
     this.floatingActionButton,
     this.floatingActionButtonLocation,
-    this.showGeoBackground = true,
+    this.showGeoBackground = false,
+    this.showGradientBackground = false,
     this.padding,
     this.safeAreaBottom = true,
     this.handleExitBack = true,
@@ -46,28 +48,29 @@ class AppScaffold extends StatelessWidget {
       floatingActionButtonLocation: floatingActionButtonLocation,
       body: Stack(
         children: [
-          Positioned.fill(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: RadialGradient(
-                  center: const Alignment(0, -0.6),
-                  radius: 1.4,
-                  colors: isLight
-                      ? [
-                          palette.emeraldLight,
-                          palette.emeraldDeep,
-                          palette.emeraldDeep,
-                        ]
-                      : [
-                          palette.emeraldLight,
-                          palette.emeraldMid,
-                          palette.emeraldDeep,
-                        ],
-                  stops: const [0.0, 0.5, 1.0],
+          if (showGradientBackground)
+            Positioned.fill(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: RadialGradient(
+                    center: const Alignment(0, -0.6),
+                    radius: 1.4,
+                    colors: isLight
+                        ? [
+                            palette.emeraldLight,
+                            palette.emeraldDeep,
+                            palette.emeraldDeep,
+                          ]
+                        : [
+                            palette.emeraldLight,
+                            palette.emeraldMid,
+                            palette.emeraldDeep,
+                          ],
+                    stops: const [0.0, 0.5, 1.0],
+                  ),
                 ),
               ),
             ),
-          ),
           if (showGeoBackground)
             Positioned.fill(
               child: _GeoOverlay(

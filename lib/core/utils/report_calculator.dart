@@ -270,6 +270,33 @@ class ReportCalculator {
     );
   }
 
+  /// Ordered Hijri keys for the rolling window ending today:
+  /// `[today - (days - 1), …, today]`.
+  static List<String> rollingWindowKeys(String todayStr, int days) {
+    if (todayStr.isEmpty || days <= 0) return const [];
+    final start = IslamicDateService.shiftStorageByDays(todayStr, -(days - 1));
+    return _enumerateDays(start, todayStr);
+  }
+
+  /// Number of days in [dayKeys] a user could have logged: on/after
+  /// [accountCreatedHijri], not in the future, and today only once submitted.
+  /// Same rule [compute] uses for `eligibleDays`.
+  static int eligibleDayCount({
+    required List<String> dayKeys,
+    required Set<String> loggedDates,
+    required String todayStr,
+    required String accountCreatedHijri,
+  }) {
+    var count = 0;
+    for (final key in dayKeys) {
+      if (key.compareTo(accountCreatedHijri) < 0) continue;
+      if (key.compareTo(todayStr) > 0) continue;
+      if (key == todayStr && !loggedDates.contains(key)) continue;
+      count++;
+    }
+    return count;
+  }
+
   static List<String> _enumerateDays(String start, String end) {
     if (start.isEmpty || end.isEmpty) return const [];
     final from = start.compareTo(end) <= 0 ? start : end;

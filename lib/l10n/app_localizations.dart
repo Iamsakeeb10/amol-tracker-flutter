@@ -6276,6 +6276,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Close'**
   String get closeLabel;
+
+  /// No description provided for @statsLast30Days.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 30 days'**
+  String get statsLast30Days;
+
+  /// No description provided for @avg30Day.
+  ///
+  /// In en, this message translates to:
+  /// **'30-day avg'**
+  String get avg30Day;
+
+  /// No description provided for @prayerBasedOnDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on {days} days. Days without a log count as missed.'**
+  String prayerBasedOnDays(String days);
+
+  /// No description provided for @prayerInfoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How is this calculated?'**
+  String get prayerInfoTitle;
+
+  /// No description provided for @prayerInfoBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Each circle shows how many days you prayed that salah out of the days you could have logged in this period.\n\n• Days without a log count as missed.\n• Days before you joined are not counted.\n• Today is counted only after you submit it.\n\nExample: 1 day logged out of 30 → about 3%.'**
+  String get prayerInfoBody;
 }
 
 class _AppLocalizationsDelegate

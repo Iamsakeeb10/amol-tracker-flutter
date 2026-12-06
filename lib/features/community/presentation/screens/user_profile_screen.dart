@@ -14,6 +14,7 @@ import '../../../../core/theme/colors.dart';
 import '../../../../core/theme/text_styles.dart';
 import '../../../../core/utils/dua_push_debug.dart';
 import '../../../../core/utils/hijri_helper.dart';
+import '../../../../core/utils/report_calculator.dart';
 import '../../../../core/utils/streak_helper.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../models/amal_log_model.dart';
@@ -26,6 +27,8 @@ import '../../../../shared/widgets/app_scaffold.dart';
 import '../../../../shared/widgets/avatar_chip.dart';
 import '../../../../shared/widgets/badge_tile.dart';
 import '../../../../shared/widgets/card_container.dart';
+import '../../../../shared/widgets/period_section_title.dart';
+import '../../../../shared/widgets/recent_days_score_chart.dart';
 import '../../../../shared/widgets/stat_card.dart';
 import '../../../../shared/widgets/streak_badge.dart';
 import '../../../../features/reports/presentation/widgets/report_prayer_breakdown.dart';
@@ -228,7 +231,7 @@ class _UserProfileScreenState extends ConsumerState<UserProfileScreen> {
                           prominent: true,
                         ),
                         StatCard(
-                          label: l10n.avg,
+                          label: l10n.avg30Day,
                           value: '$avgScore',
                           sublabel: '/$maxScore',
                           prominent: true,
@@ -283,16 +286,26 @@ class _UserProfileScreenState extends ConsumerState<UserProfileScreen> {
                     style: AppTextStyles.headlineMedium(context),
                   ),
                   SizedBox(height: 8.h),
-                   _WeeklyBars(logs: weekly),
+                  RecentDaysScoreChart(
+                    logs: weekly,
+                    todayStr:
+                        IslamicDateService.getCurrentIslamicDateStringSafe(),
+                    accountCreatedHijri:
+                        IslamicDateService.hijriStorageForAccountCreated(
+                          user.createdAt,
+                        ),
+                  ),
                   SizedBox(height: 16.h),
-                  Text(
-                    l10n.prayerStats,
-                    style: AppTextStyles.headlineMedium(context),
+                  PeriodSectionTitle(
+                    title: l10n.prayerStats,
+                    period: l10n.statsLast30Days,
+                    onInfoTap: () => showPrayerCalculationInfo(context),
                   ),
                   SizedBox(height: 8.h),
                   ReportPrayerBreakdownSection(
                     logs: weekly,
                     fields: fields,
+                    periodEligibleDays: profileData?.windowEligibleDays,
                     compact: true,
                   ),
                   SizedBox(height: 16.h),
@@ -461,17 +474,36 @@ class _UserProfileScreenState extends ConsumerState<UserProfileScreen> {
       todayHijri: today,
       frozenDates: frozenDates,
     );
-    final avgScore = allLogs.isEmpty
+    // Stats use a date window (last 30 days), not "last 30 logs" — otherwise
+    // old activity shows up as this week and prayer rates read 100%.
+    final windowKeys = ReportCalculator.rollingWindowKeys(
+      today,
+      _kStatsWindowDays,
+    );
+    final windowKeySet = windowKeys.toSet();
+    final windowLogs = allLogs
+        .where((l) => windowKeySet.contains(l.hijriDate))
+        .toList();
+    final windowEligibleDays = ReportCalculator.eligibleDayCount(
+      dayKeys: windowKeys,
+      loggedDates: {for (final l in windowLogs) l.hijriDate},
+      todayStr: today,
+      accountCreatedHijri:
+          IslamicDateService.hijriStorageForAccountCreated(user.createdAt),
+    );
+    final scoredLogs = windowLogs.where((l) => l.score > 0).toList();
+    final avgScore = scoredLogs.isEmpty
         ? 0
-        : (allLogs
+        : (scoredLogs
                   .map((e) =>
                       e.maxScore > 0 ? (e.score / e.maxScore) * 100 : 0.0)
                   .reduce((a, b) => a + b) /
-              allLogs.length)
+              scoredLogs.length)
             .round();
     return _ProfileData(
       selectedLog: selectedLog ?? fallback,
-      weeklyLogs: allLogs,
+      weeklyLogs: windowLogs,
+      windowEligibleDays: windowEligibleDays,
       computedStreak: computedStreak,
       avgScore: avgScore,
       effectiveDate: effectiveDate,
@@ -821,89 +853,22 @@ String _toBengaliNumeral(int number) {
       .join();
 }
 
-class _WeeklyBars extends StatelessWidget {
-  const _WeeklyBars({required this.logs});
-
-  final List<AmalLogModel> logs;
-
-  @override
-  Widget build(BuildContext context) {
-    if (logs.isEmpty) {
-      return CardContainer(
-        child: Text(
-          AppLocalizations.of(context)!.noRecentLogs,
-          style: AppTextStyles.bodyMedium(context),
-        ),
-      );
-    }
-    final bars = logs.length <= 7 ? logs : logs.sublist(logs.length - 7);
-    return CardContainer(
-      child: SizedBox(
-        height: 130.h,
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.end,
-          children: bars.map((log) {
-            final barMax = log.maxScore <= 0 ? 1 : log.maxScore;
-            final ratio = (log.score / barMax).clamp(0.0, 1.0);
-            final missed = log.score < (barMax * 0.5).round();
-            return Expanded(
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 4.w),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    Text(
-                      '${log.score}',
-                      style: AppTextStyles.bodySmall(context).copyWith(
-                        fontSize: 10.sp,
-                        color: missed ? AppColors.danger : AppColors.gold,
-                      ),
-                    ),
-                    SizedBox(height: 4.h),
-                    Container(
-                      height: 80.h * ratio,
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.bottomCenter,
-                          end: Alignment.topCenter,
-                          colors: missed
-                              ? [AppColors.danger, AppColors.dangerLight]
-                              : [AppColors.gold, AppColors.goldLight],
-                        ),
-                        borderRadius: BorderRadius.vertical(
-                          top: Radius.circular(4.r),
-                        ),
-                      ),
-                    ),
-                    SizedBox(height: 6.h),
-                    Text(
-                      log.hijriDate.split('-').last,
-                      style: AppTextStyles.bodySmall(
-                        context,
-                      ).copyWith(fontSize: 10.sp),
-                    ),
-                  ],
-                ),
-              ),
-            );
-          }).toList(),
-        ),
-      ),
-    );
-  }
-}
+const int _kStatsWindowDays = 30;
 
 class _ProfileData {
   const _ProfileData({
     required this.selectedLog,
     required this.weeklyLogs,
+    required this.windowEligibleDays,
     required this.computedStreak,
     required this.avgScore,
     required this.effectiveDate,
   });
 
   final AmalLogModel? selectedLog;
+  /// Logs within the last [_kStatsWindowDays] days (by date).
   final List<AmalLogModel> weeklyLogs;
+  final int windowEligibleDays;
   final int computedStreak;
   final int avgScore;
   final String effectiveDate;

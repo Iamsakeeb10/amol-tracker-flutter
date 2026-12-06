@@ -3376,4 +3376,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get closeLabel => 'Close';
+
+  @override
+  String get statsLast30Days => 'Last 30 days';
+
+  @override
+  String get avg30Day => '30-day avg';
+
+  @override
+  String prayerBasedOnDays(String days) {
+    return 'Based on $days days. Days without a log count as missed.';
+  }
+
+  @override
+  String get prayerInfoTitle => 'How is this calculated?';
+
+  @override
+  String get prayerInfoBody =>
+      'Each circle shows how many days you prayed that salah out of the days you could have logged in this period.\n\n• Days without a log count as missed.\n• Days before you joined are not counted.\n• Today is counted only after you submit it.\n\nExample: 1 day logged out of 30 → about 3%.';
 }

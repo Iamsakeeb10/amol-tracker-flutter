@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/constants/amal_fields.dart';
 import '../../../../core/theme/colors.dart';
 import '../../../../core/theme/text_styles.dart';
+import '../../../../core/utils/bengali_numeral_helper.dart';
 import '../../../../core/utils/prayer_analytics.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../models/amal_log_model.dart';
@@ -21,11 +22,16 @@ class ReportPrayerBreakdownSection extends StatelessWidget {
     super.key,
     required this.logs,
     required this.fields,
+    this.periodEligibleDays,
     this.compact = false,
   });
 
   final List<AmalLogModel> logs;
   final List<AmalField> fields;
+
+  /// Days in the viewed period the user could have logged. Unlogged days
+  /// count as missed prayers. See [PrayerAnalytics.compute].
+  final int? periodEligibleDays;
   /// If true, uses a slightly smaller layout for profile screens.
   final bool compact;
 
@@ -77,27 +83,107 @@ class ReportPrayerBreakdownSection extends StatelessWidget {
       );
     }
 
+    final l10n = AppLocalizations.of(context);
+    final showFootnote = periodEligibleDays != null && l10n != null;
+
     return CardContainer(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              for (var i = 0; i < activeFields.length; i++) ...[
-                _PrayerFieldStats(
-                  field: activeFields[i],
-                  logs: logs,
-                  locale: locale,
-                  compact: compact,
-                ),
-                if (i != activeFields.length - 1)
-                  Padding(
-                    padding: EdgeInsets.symmetric(vertical: compact ? 8.h : 12.h),
-                    child: Divider(height: 1, color: AppColors.cardBorder),
-                  ),
-              ],
-            ],
-          ),
-        );
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (var i = 0; i < activeFields.length; i++) ...[
+            _PrayerFieldStats(
+              field: activeFields[i],
+              logs: logs,
+              locale: locale,
+              compact: compact,
+              periodEligibleDays: periodEligibleDays,
+            ),
+            if (i != activeFields.length - 1)
+              Padding(
+                padding: EdgeInsets.symmetric(vertical: compact ? 8.h : 12.h),
+                child: Divider(height: 1, color: AppColors.cardBorder),
+              ),
+          ],
+          if (showFootnote) ...[
+            SizedBox(height: compact ? 10.h : 12.h),
+            _PrayerFootnote(
+              text: l10n.prayerBasedOnDays(
+                localeAwareNumeral(context, periodEligibleDays!),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
   }
+}
+
+/// "Based on N days…" caption plus an ⓘ button explaining the formula, so a
+/// low percentage after a short logging gap is not mistaken for a bug.
+class _PrayerFootnote extends StatelessWidget {
+  const _PrayerFootnote({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      borderRadius: BorderRadius.circular(8.r),
+      onTap: () => showPrayerCalculationInfo(context),
+      child: Padding(
+        padding: EdgeInsets.symmetric(vertical: 2.h),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: Text(
+                text,
+                style: AppTextStyles.bodySmall(context).copyWith(
+                  fontSize: 10.sp,
+                  color: AppColors.textMuted,
+                ),
+              ),
+            ),
+            SizedBox(width: 6.w),
+            Icon(
+              Icons.info_outline_rounded,
+              size: 16.r,
+              color: AppColors.textMuted,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Explains how prayer percentages are calculated.
+Future<void> showPrayerCalculationInfo(BuildContext context) {
+  final l10n = AppLocalizations.of(context)!;
+  return showDialog<void>(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      backgroundColor: AppColors.cardDark,
+      title: Text(
+        l10n.prayerInfoTitle,
+        style: AppTextStyles.bodyLarge(ctx).copyWith(
+          fontWeight: FontWeight.w700,
+        ),
+      ),
+      content: Text(
+        l10n.prayerInfoBody,
+        style: AppTextStyles.bodyMedium(ctx).copyWith(
+          color: AppColors.textSecondary,
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(ctx).pop(),
+          child: Text(l10n.closeLabel),
+        ),
+      ],
+    ),
+  );
 }
 
 class _PrayerFieldStats extends StatelessWidget {
@@ -106,12 +192,14 @@ class _PrayerFieldStats extends StatelessWidget {
     required this.logs,
     required this.locale,
     required this.compact,
+    this.periodEligibleDays,
   });
 
   final AmalField field;
   final List<AmalLogModel> logs;
   final String locale;
   final bool compact;
+  final int? periodEligibleDays;
 
   @override
   Widget build(BuildContext context) {
@@ -119,6 +207,7 @@ class _PrayerFieldStats extends StatelessWidget {
       logs: logs,
       fieldId: field.id,
       slotCount: field.maxValue,
+      periodEligibleDays: periodEligibleDays,
     );
 
     return Column(
@@ -189,24 +278,32 @@ class _PrayerCircleStat extends StatelessWidget {
     return Column(
       children: [
         Tooltip(
-          message: '$doneCount / $eligibleDays days',
+          message:
+              '${localeAwareNumeral(context, doneCount)} / '
+              '${localeAwareNumeral(context, eligibleDays)}',
           child: SizedBox(
             width: circleSize,
             height: circleSize,
             child: Stack(
               fit: StackFit.expand,
               children: [
+                // Remaining (incomplete) share — muted ring so 3% reads as
+                // "3% of a full circle", not a floating number.
+                // (cardBorder is transparent in both palettes, so not used.)
                 CircularProgressIndicator(
                   value: 1.0,
                   strokeWidth: compact ? 3.r : 4.r,
-                  color: AppColors.cardBorder,
+                  color: AppColors.textMuted.withValues(alpha: 0.22),
                 ),
-                CircularProgressIndicator(
-                  value: rate,
-                  strokeWidth: compact ? 3.r : 4.r,
-                  backgroundColor: Colors.transparent,
-                  color: rate == 0 ? Colors.transparent : color,
-                ),
+                if (rate > 0)
+                  CircularProgressIndicator(
+                    // Keep tiny rates visible as a short rounded arc.
+                    value: rate.clamp(0.04, 1.0),
+                    strokeWidth: compact ? 3.r : 4.r,
+                    strokeCap: StrokeCap.round,
+                    backgroundColor: Colors.transparent,
+                    color: color,
+                  ),
                 Center(
                   child: Text(
                     '${(rate * 100).round()}%',
@@ -227,6 +324,15 @@ class _PrayerCircleStat extends StatelessWidget {
           style: AppTextStyles.label(context).copyWith(
             fontSize: compact ? 9.sp : 10.sp,
             color: AppColors.textSecondary,
+          ),
+        ),
+        SizedBox(height: 1.h),
+        Text(
+          '${localeAwareNumeral(context, doneCount)}/'
+          '${localeAwareNumeral(context, eligibleDays)}',
+          style: AppTextStyles.label(context).copyWith(
+            fontSize: compact ? 8.sp : 9.sp,
+            color: AppColors.textMuted,
           ),
         ),
       ],

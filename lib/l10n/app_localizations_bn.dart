@@ -3382,4 +3382,22 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get closeLabel => 'বন্ধ করুন';
+
+  @override
+  String get statsLast30Days => 'গত ৩০ দিন';
+
+  @override
+  String get avg30Day => '৩০ দিনের গড়';
+
+  @override
+  String prayerBasedOnDays(String days) {
+    return '$days দিনের ভিত্তিতে। লগ না করা দিন মিসড হিসেবে গণ্য হয়।';
+  }
+
+  @override
+  String get prayerInfoTitle => 'এটি কীভাবে হিসাব করা হয়?';
+
+  @override
+  String get prayerInfoBody =>
+      'প্রতিটি বৃত্ত দেখায়, এই সময়ে আপনি যতদিন লগ করতে পারতেন তার মধ্যে কতদিন ওই নামাজ আদায় করেছেন।\n\n• লগ না করা দিন মিসড হিসেবে গণ্য হয়।\n• যোগদানের আগের দিনগুলো গণ্য হয় না।\n• আজকের দিন সাবমিট করার পরেই গণ্য হয়।\n\nউদাহরণ: ৩০ দিনের মধ্যে ১ দিন লগ → প্রায় ৩%।';
 }

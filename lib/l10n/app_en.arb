@@ -1668,5 +1668,11 @@
   },
   "personalAmolReminderBodyCount": "Finish the rest before today ends.",
   "reportsPersonalAmolBreakdown": "Personal Amol Breakdown",
-  "closeLabel": "Close"
+  "closeLabel": "Close",
+  "statsLast30Days": "Last 30 days",
+  "avg30Day": "30-day avg",
+  "prayerBasedOnDays": "Based on {days} days. Days without a log count as missed.",
+  "@prayerBasedOnDays": {"placeholders": {"days": {"type": "String"}}},
+  "prayerInfoTitle": "How is this calculated?",
+  "prayerInfoBody": "Each circle shows how many days you prayed that salah out of the days you could have logged in this period.\n\n• Days without a log count as missed.\n• Days before you joined are not counted.\n• Today is counted only after you submit it.\n\nExample: 1 day logged out of 30 → about 3%."
 }

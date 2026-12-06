@@ -6,6 +6,8 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/constants/default_amal_fields.dart';
 import '../../../../core/router/routes.dart';
 import '../../../../core/services/analytics_service.dart';
+import '../../../../core/services/islamic_date_service.dart';
+import '../../../../core/utils/report_calculator.dart';
 import '../../../../core/theme/colors.dart';
 import '../../../../core/theme/text_styles.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -17,31 +19,33 @@ import '../../../../shared/widgets/app_scaffold.dart';
 import '../../../../shared/widgets/avatar_chip.dart';
 import '../../../../shared/widgets/badge_tile.dart';
 import '../../../../shared/widgets/card_container.dart';
+import '../../../../shared/widgets/period_section_title.dart';
+import '../../../../shared/widgets/recent_days_score_chart.dart';
 import '../../../../shared/widgets/stat_card.dart';
 import '../../../../features/syllabus/presentation/widgets/lms_xp_widgets.dart';
 import '../../../../shared/widgets/streak_badge.dart';
 import '../../../../features/reports/presentation/widgets/report_prayer_breakdown.dart';
 import '../widgets/profile_personal_amol_section.dart';
 
-final profileRecentLogsProvider =
-    FutureProvider.family<List<AmalLogModel>, int>((ref, limit) async {
+/// Rolling window used by the profile "Avg" stat and prayer habits.
+const int kProfileStatsWindowDays = 30;
+
+/// Logs from the last [kProfileStatsWindowDays] Hijri days (by date, not by
+/// count — older logs must never leak into "this week" / prayer stats).
+final profileWindowLogsProvider =
+    FutureProvider.autoDispose<List<AmalLogModel>>((ref) async {
       ref.watch(amalLogRefreshProvider);
       final user = ref.watch(authStateProvider).asData?.value;
       if (user == null) return <AmalLogModel>[];
+      final today = IslamicDateService.getCurrentIslamicDateStringSafe();
+      final start = IslamicDateService.shiftStorageByDays(
+        today,
+        -(kProfileStatsWindowDays - 1),
+      );
       return ref
           .read(firestoreServiceProvider)
-          .getRecentLogs(user.uid, limit: limit);
+          .getLogsInRange(user.uid, start, today);
     });
-
-final profileMonthAvgScoreProvider = Provider.autoDispose<int>((ref) {
-  final logs = ref.watch(profileRecentLogsProvider(30)).asData?.value ?? [];
-  if (logs.isEmpty) return 0;
-  return (logs
-              .map((e) => e.maxScore > 0 ? (e.score / e.maxScore) * 100 : 0.0)
-              .reduce((a, b) => a + b) /
-          logs.length)
-      .round();
-});
 
 class ProfileScreen extends ConsumerStatefulWidget {
   const ProfileScreen({super.key});
@@ -64,11 +68,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     final l10n = AppLocalizations.of(context)!;
     final authUser = ref.watch(authStateProvider).asData?.value;
     final user = ref.watch(currentUserProvider).asData?.value;
-    final weekLogs =
-        ref.watch(profileRecentLogsProvider(7)).asData?.value ?? [];
-    final monthLogs = 
-        ref.watch(profileRecentLogsProvider(30)).asData?.value ?? [];
-    final averageScore = ref.watch(profileMonthAvgScoreProvider);
+    final windowLogs =
+        ref.watch(profileWindowLogsProvider).asData?.value ?? [];
 
     if (authUser == null || user == null) {
       return AppScaffold(
@@ -82,6 +83,36 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     final fields = ref.watch(amalFieldsListProvider);
     const maxScore = kDefaultMaxDailyScore;
     final liveStreak = ref.watch(liveStreakProvider).value ?? user.currentStreak;
+
+    final todayStr = IslamicDateService.getCurrentIslamicDateStringSafe();
+    final accountCreatedHijri =
+        IslamicDateService.hijriStorageForAccountCreated(user.createdAt);
+    final windowKeys = ReportCalculator.rollingWindowKeys(
+      todayStr,
+      kProfileStatsWindowDays,
+    );
+    final windowKeySet = windowKeys.toSet();
+    final monthLogs = windowLogs
+        .where((l) => windowKeySet.contains(l.hijriDate))
+        .toList();
+    final monthEligibleDays = ReportCalculator.eligibleDayCount(
+      dayKeys: windowKeys,
+      loggedDates: {for (final l in monthLogs) l.hijriDate},
+      todayStr: todayStr,
+      accountCreatedHijri: accountCreatedHijri,
+    );
+    final scoredLogs = monthLogs.where((l) => l.score > 0).toList();
+    final averageScore = scoredLogs.isEmpty
+        ? 0
+        : (scoredLogs
+                      .map(
+                        (e) => e.maxScore > 0
+                            ? (e.score / e.maxScore) * 100
+                            : 0.0,
+                      )
+                      .reduce((a, b) => a + b) /
+                  scoredLogs.length)
+              .round();
 
     return AppScaffold(
       appBar: AppBar(
@@ -180,7 +211,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   prominent: true,
                 ),
                 StatCard(
-                  label: l10n.avg,
+                  label: l10n.avg30Day,
                   value: '$averageScore',
                   sublabel: '/$maxScore',
                   prominent: true,
@@ -201,13 +232,14 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    l10n.thisWeek,
+                    l10n.last7Days,
                     style: AppTextStyles.headlineMedium(context),
                   ),
                   SizedBox(height: 8.h),
-                  _WeekChart(
-                    logs: weekLogs,
-                    createdAt: user.createdAt,
+                  RecentDaysScoreChart(
+                    logs: monthLogs,
+                    todayStr: todayStr,
+                    accountCreatedHijri: accountCreatedHijri,
                   ),
                 ],
               ),
@@ -219,14 +251,16 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    l10n.prayerHabits,
-                    style: AppTextStyles.headlineMedium(context),
+                  PeriodSectionTitle(
+                    title: l10n.prayerHabits,
+                    period: l10n.statsLast30Days,
+                    onInfoTap: () => showPrayerCalculationInfo(context),
                   ),
                   SizedBox(height: 8.h),
                   ReportPrayerBreakdownSection(
                     logs: monthLogs,
                     fields: fields,
+                    periodEligibleDays: monthEligibleDays,
                     compact: true,
                   ),
                 ],
@@ -504,157 +538,4 @@ class _EditNameDialogState extends ConsumerState<_EditNameDialog> {
       ),
     );
   }
-}
-
-class _WeekChart extends StatelessWidget {
-  const _WeekChart({
-    required this.logs,
-    required this.createdAt,
-  });
-
-  final List<AmalLogModel> logs;
-  final DateTime createdAt;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    return CardContainer(
-      child: SizedBox(
-        height: 130.h,
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.end,
-          children: _buildBars(l10n)
-              .map(
-                (b) => Expanded(
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 4.w),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      children: [
-                        Text(
-                          b.notJoined
-                              ? '--'
-                              : '${b.displayScore}',
-                          style: AppTextStyles.bodySmall(context).copyWith(
-                            fontSize: 9.sp,
-                            color: b.notJoined
-                                ? AppColors.textMuted
-                                : (b.missed
-                                      ? AppColors.danger
-                                      : AppColors.gold),
-                          ),
-                        ),
-                        SizedBox(height: 4.h),
-                        Container(
-                          height: 80.h *
-                              (b.notJoined
-                                  ? 0
-                                  : (b.displayScore / b.maxScore)
-                                      .clamp(0.0, 1.0)),
-                          decoration: BoxDecoration(
-                            gradient: LinearGradient(
-                              begin: Alignment.bottomCenter,
-                              end: Alignment.topCenter,
-                              colors: b.notJoined
-                                  ? [
-                                      AppColors.cardBorder,
-                                      AppColors.cardBorder,
-                                    ]
-                                  : (b.missed
-                                        ? [
-                                            AppColors.danger,
-                                            AppColors.dangerLight,
-                                          ]
-                                        : [
-                                            AppColors.gold,
-                                            AppColors.goldLight,
-                                          ]),
-                            ),
-                            borderRadius: BorderRadius.vertical(
-                              top: Radius.circular(4.r),
-                            ),
-                          ),
-                        ),
-                        SizedBox(height: 6.h),
-                        Text(
-                          b.label,
-                          style: AppTextStyles.bodySmall(
-                            context,
-                          ).copyWith(fontSize: 10.sp),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              )
-              .toList(),
-        ),
-      ),
-    );
-  }
-
-  List<_ChartBar> _buildBars(AppLocalizations l10n) {
-    final seed = <_ChartBar>[
-      _ChartBar(label: l10n.weekdayMon, displayScore: 0, maxScore: 1),
-      _ChartBar(label: l10n.weekdayTue, displayScore: 0, maxScore: 1),
-      _ChartBar(label: l10n.weekdayWed, displayScore: 0, maxScore: 1),
-      _ChartBar(label: l10n.weekdayThu, displayScore: 0, maxScore: 1),
-      _ChartBar(label: l10n.weekdayFri, displayScore: 0, maxScore: 1),
-      _ChartBar(label: l10n.weekdaySat, displayScore: 0, maxScore: 1),
-      _ChartBar(label: l10n.weekdaySun, displayScore: 0, maxScore: 1),
-    ];
-    final createdDate = DateTime(
-      createdAt.toLocal().year,
-      createdAt.toLocal().month,
-      createdAt.toLocal().day,
-    );
-    final now = DateTime.now().toLocal();
-    final weekStart = DateTime(
-      now.year,
-      now.month,
-      now.day,
-    ).subtract(const Duration(days: 6));
-    final bars = List<_ChartBar>.from(seed);
-    for (var i = 0; i < 7; i++) {
-      final day = DateTime(weekStart.year, weekStart.month, weekStart.day + i);
-      if (day.isBefore(createdDate)) {
-        bars[i] = _ChartBar(
-          label: bars[i].label,
-          displayScore: 0,
-          maxScore: 1,
-          notJoined: true,
-        );
-      }
-    }
-    if (logs.isEmpty) return bars;
-    final tail = logs.length <= 7 ? logs : logs.sublist(logs.length - 7);
-    for (var i = 0; i < tail.length; i++) {
-      final logMax = tail[i].maxScore <= 0 ? 1 : tail[i].maxScore;
-      final score = tail[i].score.clamp(0, logMax);
-      final index = 7 - tail.length + i;
-      if (bars[index].notJoined) continue;
-      bars[index] = _ChartBar(
-        label: bars[index].label,
-        displayScore: score,
-        maxScore: logMax,
-        missed: score < (logMax * 0.5).round(),
-      );
-    }
-    return bars;
-  }
-}
-
-class _ChartBar {
-  const _ChartBar({
-    required this.label,
-    required this.displayScore,
-    required this.maxScore,
-    this.missed = false,
-    this.notJoined = false,
-  });
-  final String label;
-  final int displayScore;
-  final int maxScore;
-  final bool missed;
-  final bool notJoined;
 }

@@ -231,6 +231,7 @@ class ReportShareCard extends StatelessWidget {
                 ReportPrayerBreakdownSection(
                   logs: summary.logs,
                   fields: fields,
+                  periodEligibleDays: summary.eligibleDays,
                 ),
               ],
               if (personalAmolStats.isNotEmpty) ...[

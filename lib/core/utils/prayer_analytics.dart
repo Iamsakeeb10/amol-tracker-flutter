@@ -23,7 +23,7 @@ class PrayerStat {
   /// Number of days this prayer was performed.
   final int doneCount;
 
-  /// Number of days the parent field had any value (≥ 1 prayer attempted).
+  /// Days this prayer could have been performed in the period.
   final int eligibleDays;
 
   /// Completion rate in [0, 1]. Safe — returns 0 when eligibleDays == 0.
@@ -46,25 +46,52 @@ class PrayerAnalytics {
   ///
   /// [fieldId]   — e.g. `'fard_salah'`.
   /// [slotCount] — number of prayer slots for this field (typically 5).
+  /// [periodEligibleDays] — number of days in the viewed period the user
+  /// *could* have logged (account-floor → today, excluding an unsubmitted
+  /// today). When provided, days with **no log at all** count as missed, so a
+  /// single fully-prayed log no longer reads as 100%. Logged days that carry no
+  /// per-prayer data for this field (legacy logs / field inactive) are still
+  /// excluded from the denominator. When null, only logged days are used.
   static List<PrayerStat> compute({
     required List<AmalLogModel> logs,
     required String fieldId,
     int slotCount = 5,
+    int? periodEligibleDays,
   }) {
     final clampedSlots = slotCount.clamp(1, kPrayerKeys.length);
 
-    // Only include logs that have per-prayer data for this field.
-    final relevant = logs
-        .where((log) => log.prayers.containsKey(fieldId))
-        .toList();
+    // One entry per day — guard against duplicate docs for the same date.
+    final byDate = <String, AmalLogModel>{
+      for (final log in logs) log.hijriDate: log,
+    };
 
-    // Eligible = any log that has prayers data for this field.
-    final eligible = relevant.length;
+    // Logs with per-prayer data for this field. A post-tracking log where the
+    // field was active but no prayer was ticked counts as 0 for every slot.
+    final relevant = <AmalLogModel>[];
+    var loggedWithoutData = 0;
+    for (final log in byDate.values) {
+      final hasKey = log.prayers.containsKey(fieldId);
+      final trackedZero = !hasKey &&
+          log.prayers.isNotEmpty &&
+          log.activeFieldIds.contains(fieldId);
+      if (hasKey || trackedZero) {
+        relevant.add(log);
+      } else {
+        loggedWithoutData++;
+      }
+    }
 
-    // Tally done count per slot index.
+    var eligible = relevant.length;
+    if (periodEligibleDays != null) {
+      final fromPeriod = periodEligibleDays - loggedWithoutData;
+      if (fromPeriod > eligible) eligible = fromPeriod;
+    }
+
+    // Tally done count per slot index (unique slots per day).
     final doneCounts = List<int>.filled(clampedSlots, 0);
     for (final log in relevant) {
-      for (final slotIndex in log.prayers[fieldId]!) {
+      final slots = (log.prayers[fieldId] ?? const <int>[]).toSet();
+      for (final slotIndex in slots) {
         if (slotIndex >= 0 && slotIndex < clampedSlots) {
           doneCounts[slotIndex]++;
         }

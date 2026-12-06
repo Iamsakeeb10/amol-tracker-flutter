@@ -102,7 +102,7 @@ class _MoreScreenState extends ConsumerState<MoreScreen> {
             child: Row(
               children: [
                 AvatarChip(
-                  initial: user?.isAnonymousDisplay == true ? '🕌' : initial,
+                  initial: user?.isAnonymousDisplay == true ? kAnonymousInitial : initial,
                   color: AppColors.gold,
                   foregroundColor: AppColors.onHero,
                   size: 44,

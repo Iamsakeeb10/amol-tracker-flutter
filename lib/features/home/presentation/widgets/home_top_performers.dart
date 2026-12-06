@@ -261,7 +261,7 @@ class _PerformerCard extends StatelessWidget {
 
   Widget _buildBadge(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 3.h),
+      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
       decoration: BoxDecoration(
         color: AppColors.iconWell,
         borderRadius: BorderRadius.circular(999.r),
@@ -299,7 +299,7 @@ class _PerformerCard extends StatelessWidget {
           return Row(
             children: [
               AvatarChip(
-                initial: '🕌',
+                initial: kAnonymousInitial,
                 color: AppColors.iconWell,
                 foregroundColor: AppColors.goldLight,
                 size: _avatarSize,
@@ -340,7 +340,7 @@ class _PerformerCard extends StatelessWidget {
         return Row(
           children: [
             AvatarChip(
-              initial: top.isAnonymousDisplay ? '🕌' : initial,
+              initial: top.isAnonymousDisplay ? kAnonymousInitial : initial,
               color: AppColors.iconWell,
               foregroundColor: AppColors.goldLight,
               size: _avatarSize,

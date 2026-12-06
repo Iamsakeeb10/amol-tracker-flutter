@@ -1230,7 +1230,7 @@ class NotificationService {
     final selectedBody = _pickMessage(category: 'jumuah', pool: _jumuahBodies);
     await _schedulePolicyAware(
       id: _jumuahId,
-      title: '🕌 জুমুআহর বরকতময় সময় শুরু হয়েছে',
+      title: 'জুমুআহর বরকতময় সময় শুরু হয়েছে',
       body: selectedBody,
       scheduledDate: _nextWeeklyInstance(DateTime.friday, at),
       payload: AppRoutes.home,

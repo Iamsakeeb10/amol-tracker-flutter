@@ -101,7 +101,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 children: [
                   Center(
                     child: AvatarChip(
-                      initial: user.isAnonymousDisplay ? '🕌' : initial,
+                      initial: user.isAnonymousDisplay ? kAnonymousInitial : initial,
                       color: AppColors.gold,
                       foregroundColor: AppColors.onHero,
                       size: 88,

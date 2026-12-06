@@ -116,7 +116,7 @@ class _LeaderboardScreenState extends ConsumerState<LeaderboardScreen> {
   }
 
   String _displayName(LeaderboardEntry user) => user.isAnonymousDisplay
-      ? '🕌 ${AppLocalizations.of(context)!.anonymous}'
+      ? '${AppLocalizations.of(context)!.anonymous}'
       : user.displayName;
 
   String _statLabel() => _isStreak
@@ -659,7 +659,7 @@ class _PinnedBottomCard extends StatelessWidget {
               ),
               AvatarChip(
                 initial: entry.isAnonymousDisplay
-                    ? '🕌'
+                    ? kAnonymousInitial
                     : displayName.substring(0, 1).toUpperCase(),
                 color: entry.isAnonymousDisplay
                     ? AppColors.cardBorder
@@ -798,7 +798,7 @@ class _Podium extends StatelessWidget {
                     children: [
                       AvatarChip(
                         initial: order[i].isAnonymousDisplay
-                            ? '🕌'
+                            ? kAnonymousInitial
                             : (displayName(order[i]).isEmpty
                                     ? '?'
                                     : displayName(order[i])
@@ -894,7 +894,7 @@ class _RankRow extends StatelessWidget {
             ),
             AvatarChip(
               initial: user.isAnonymousDisplay
-                  ? '🕌'
+                  ? kAnonymousInitial
                   : displayName.substring(0, 1).toUpperCase(),
               color: user.isAnonymousDisplay
                   ? AppColors.cardBorder

@@ -167,7 +167,7 @@ class _UserProfileScreenState extends ConsumerState<UserProfileScreen> {
                           Center(
                             child: AvatarChip(
                               initial: displayAnonymous
-                                  ? '🕌'
+                                  ? kAnonymousInitial
                                   : (shownName.isNotEmpty
                                         ? shownName
                                               .substring(0, 1)

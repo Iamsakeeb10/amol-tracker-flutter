@@ -3,6 +3,10 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../core/theme/colors.dart';
 
+/// Sentinel `initial` value that makes [AvatarChip] render a mosque icon
+/// (used for anonymous users). Private-use char, unaffected by toUpperCase().
+const String kAnonymousInitial = '\uE000';
+
 class AvatarChip extends StatelessWidget {
   final String initial;
   final Color color;
@@ -36,14 +40,16 @@ class AvatarChip extends StatelessWidget {
       height: sz,
       alignment: Alignment.center,
       decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-      child: Text(
-        initial,
-        style: TextStyle(
-          color: resolvedFg,
-          fontWeight: FontWeight.w600,
-          fontSize: fs,
-        ),
-      ),
+      child: initial == kAnonymousInitial
+          ? Icon(Icons.mosque_rounded, color: resolvedFg, size: fs * 1.3)
+          : Text(
+              initial,
+              style: TextStyle(
+                color: resolvedFg,
+                fontWeight: FontWeight.w600,
+                fontSize: fs,
+              ),
+            ),
     );
 
     if (!ring) return inner;

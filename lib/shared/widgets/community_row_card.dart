@@ -109,7 +109,7 @@ class CommunityRowCard extends StatelessWidget {
               ? 'Community member'
               : log.displayName.trim());
     final initial = log.isAnonymousDisplay
-        ? '🕌'
+        ? kAnonymousInitial
         : (displayName.isNotEmpty
               ? displayName.substring(0, 1).toUpperCase()
               : 'A');

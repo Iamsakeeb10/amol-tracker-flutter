@@ -157,7 +157,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
     textHint: Color(0xFF4A5558),
     accentSoft: Color(0xFFF8E5C0),
    iconWell: Color(0xFFFAE9C9),
-    heroSurface: Color(0xFF16272C),
+    heroSurface: Color(0xFF123D3B),
     onHero: Color(0xFFF9FBFA),
     infoSurface: Color(0xFFAFDFDF),
     onAccentSoft: Color(0xFF121717),

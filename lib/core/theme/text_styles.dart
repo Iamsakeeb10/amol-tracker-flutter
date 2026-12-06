@@ -7,7 +7,14 @@ class AppTextStyles {
   AppTextStyles._();
 
   /// Primary Bangla UI face (titles, body, labels).
+  ///
+  /// Bengali digit glyphs (০–৯) are intentionally omitted from the bundled
+  /// Hind Siliguri files because digit ১ renders broken; numerals fall back
+  /// to [banglaNumericFontFamily] via [fontFamilyFallback].
   static const String banglaFontFamily = 'HindSiliguri';
+
+  /// Reliable Bangla numerals (and general Bangla fallback).
+  static const String banglaNumericFontFamily = 'NotoSansBengali';
 
   static const String latinFontFamily = 'PlusJakartaSans';
 
@@ -22,6 +29,12 @@ class AppTextStyles {
   /// Locale-aware UI font family.
   static String fontFamily(BuildContext context, {Locale? locale}) {
     return _isBn(context, locale: locale) ? banglaFontFamily : latinFontFamily;
+  }
+
+  static List<String>? _fontFamilyFallback(BuildContext context, {Locale? locale}) {
+    return _isBn(context, locale: locale)
+        ? const [banglaNumericFontFamily]
+        : null;
   }
 
   static TextStyle _displayFont(
@@ -40,6 +53,7 @@ class AppTextStyles {
       height: height,
       letterSpacing: letterSpacing,
       fontFamily: fontFamily(context, locale: locale),
+      fontFamilyFallback: _fontFamilyFallback(context, locale: locale),
       decoration: TextDecoration.none,
     );
   }

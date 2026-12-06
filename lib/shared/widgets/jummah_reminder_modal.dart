@@ -63,6 +63,9 @@ class JummahReminderModal extends StatelessWidget {
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontFamily: AppTextStyles.banglaFontFamily,
+                      fontFamilyFallback: const [
+                        AppTextStyles.banglaNumericFontFamily,
+                      ],
                       fontSize: 16.sp,
                       fontWeight: FontWeight.bold,
                       color: AppColors.textPrimary,
@@ -102,6 +105,9 @@ class JummahReminderModal extends StatelessWidget {
                         'বন্ধ করুন',
                         style: TextStyle(
                           fontFamily: AppTextStyles.banglaFontFamily,
+                      fontFamilyFallback: const [
+                        AppTextStyles.banglaNumericFontFamily,
+                      ],
                           fontSize: 14.sp,
                           fontWeight: FontWeight.bold,
                           color: AppColors.textMuted,
@@ -131,6 +137,9 @@ class JummahReminderModal extends StatelessWidget {
               text,
               style: TextStyle(
                 fontFamily: AppTextStyles.banglaFontFamily,
+                      fontFamilyFallback: const [
+                        AppTextStyles.banglaNumericFontFamily,
+                      ],
                 fontSize: 13.sp,
                 color: AppColors.textSecondary,
                 height: 1.6,

@@ -131,6 +131,9 @@ class _AnnouncementModalState extends ConsumerState<AnnouncementModal> {
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontFamily: AppTextStyles.banglaFontFamily,
+                      fontFamilyFallback: const [
+                        AppTextStyles.banglaNumericFontFamily,
+                      ],
                       fontSize: 16.sp,
                       fontWeight: FontWeight.bold,
                       color: AppColors.textPrimary,
@@ -142,6 +145,9 @@ class _AnnouncementModalState extends ConsumerState<AnnouncementModal> {
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontFamily: AppTextStyles.banglaFontFamily,
+                      fontFamilyFallback: const [
+                        AppTextStyles.banglaNumericFontFamily,
+                      ],
                       fontSize: 13.sp,
                       color: AppColors.textSecondary,
                       height: 1.6,

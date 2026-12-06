@@ -114,7 +114,7 @@ class HomeHeader extends ConsumerWidget {
                       borderRadius: BorderRadius.circular(12.r),
                     ),
                     child: Icon(
-                      Icons.favorite_rounded,
+                      Icons.card_giftcard_rounded,
                       color: AppColors.gold,
                       size: 18.r,
                     ),

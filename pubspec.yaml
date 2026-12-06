@@ -124,7 +124,7 @@ flutter:
         - asset: assets/fonts/PlusJakartaSans-Variable.ttf
     - family: NotoSansBengali
       fonts:
-        - asset: assets/fonts/NotoSansBengali-Variable.ttf
+        - asset: assets/fonts/NotoSansBengali-Regular.ttf
     - family: HindSiliguri
       fonts:
         - asset: assets/fonts/HindSiliguri-Regular.ttf

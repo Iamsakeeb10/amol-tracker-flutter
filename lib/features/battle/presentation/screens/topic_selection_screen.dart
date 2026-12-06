@@ -7,6 +7,7 @@ import '../../../../core/theme/colors.dart';
 import '../../../../core/theme/text_styles.dart';
 import '../../../../core/router/routes.dart';
 import '../../../../shared/widgets/app_scaffold.dart';
+import '../../../../shared/widgets/card_container.dart';
 import '../../../../providers/locale_provider.dart';
 import '../../providers/topic_providers.dart';
 import '../../models/topic_model.dart';
@@ -32,104 +33,89 @@ class TopicSelectionScreen extends ConsumerWidget {
           style: AppTextStyles.headlineMedium(context),
         ),
       ),
-      body: Stack(
-        clipBehavior: Clip.none,
+      // Match the home screen body: let AppScaffold paint the standard
+      // emerald gradient + geo overlay (no extra ambient glow tinting).
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Subtle ambient glow, consistent with the app's emerald + gold identity.
-          Positioned(
-            top: -80.r,
-            right: -60.r,
-            child: _AmbientGlow(color: AppColors.gold, size: 220.r),
+          Padding(
+            padding: EdgeInsets.fromLTRB(6.w, 12.h, 6.w, 8.h),
+            child: Row(
+              children: [
+                Container(
+                  width: 4.w,
+                  height: 16.h,
+                  decoration: BoxDecoration(
+                    color: AppColors.gold,
+                    borderRadius: BorderRadius.circular(AppRadius.sm.r),
+                  ),
+                ),
+                SizedBox(width: 8.w),
+                Text(
+                  isBn ? 'টপিক নির্বাচন করুন' : 'Select a Topic',
+                  style: AppTextStyles.bodyMedium(context).copyWith(
+                    color: AppColors.textSecondary,
+                    fontWeight: FontWeight.w600,
+                    letterSpacing: 0.2,
+                  ),
+                ),
+              ],
+            ),
           ),
-          Positioned(
-            bottom: -100.r,
-            left: -80.r,
-            child: _AmbientGlow(color: AppColors.emeraldLight, size: 260.r),
-          ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Padding(
-                padding: EdgeInsets.fromLTRB(6.w, 12.h, 6.w, 8.h),
-                child: Row(
+          Expanded(
+            child: activeTopicsAsync.when(
+              data: (topics) {
+                if (topics.isEmpty) {
+                  return _EmptyState(isBn: isBn);
+                }
+
+                return GridView.builder(
+                  padding: EdgeInsets.fromLTRB(6.w, 4.h, 6.w, 100.h),
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    crossAxisSpacing: 16.w,
+                    mainAxisSpacing: 16.h,
+                    childAspectRatio: 0.88,
+                  ),
+                  itemCount: topics.length,
+                  itemBuilder: (context, index) {
+                    final topic = topics[index];
+                    return _TopicCard(
+                      topic: topic,
+                      locale: locale,
+                      onTap: () {
+                        context.push(AppRoutes.battleConfigPath(topic.id));
+                      },
+                    );
+                  },
+                );
+              },
+              loading: () => Center(
+                child: CircularProgressIndicator(
+                  color: AppColors.gold,
+                  strokeWidth: 2.5.r,
+                ),
+              ),
+              error: (err, stack) => Center(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
                   children: [
-                    Container(
-                      width: 4.w,
-                      height: 16.h,
-                      decoration: BoxDecoration(
-                        color: AppColors.gold,
-                        borderRadius: BorderRadius.circular(AppRadius.sm.r),
-                      ),
+                    Icon(
+                      Icons.error_outline_rounded,
+                      color: AppColors.danger,
+                      size: 32.r,
                     ),
-                    SizedBox(width: 8.w),
+                    SizedBox(height: 8.h),
                     Text(
-                      isBn ? 'টপিক নির্বাচন করুন' : 'Select a Topic',
-                      style: AppTextStyles.bodyMedium(context).copyWith(
-                        color: AppColors.textSecondary,
-                        fontWeight: FontWeight.w600,
-                        letterSpacing: 0.2,
-                      ),
+                      isBn ? 'টপিক লোড করা যায়নি' : 'Error loading topics',
+                      style: AppTextStyles.bodyMedium(
+                        context,
+                      ).copyWith(color: AppColors.danger),
                     ),
                   ],
                 ),
               ),
-              Expanded(
-
-                child: activeTopicsAsync.when(
-                  data: (topics) {
-                    if (topics.isEmpty) {
-                      return _EmptyState(isBn: isBn);
-                    }
-
-                    return GridView.builder(
-                      padding: EdgeInsets.fromLTRB(6.w, 4.h, 6.w, 100.h),
-                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 2,
-                        crossAxisSpacing: 16.w,
-                        mainAxisSpacing: 16.h,
-                        childAspectRatio: 0.88,
-                      ),
-                      itemCount: topics.length,
-                      itemBuilder: (context, index) {
-                        final topic = topics[index];
-                        return _TopicCard(
-                          topic: topic,
-                          locale: locale,
-                          onTap: () {
-                            context.push(AppRoutes.battleConfigPath(topic.id));
-                          },
-                        );
-                      },
-                    );
-                  },
-                  loading: () => Center(
-                    child: CircularProgressIndicator(
-                      color: AppColors.gold,
-                      strokeWidth: 2.5.r,
-                    ),
-                  ),
-                  error: (err, stack) => Center(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          Icons.error_outline_rounded,
-                          color: AppColors.danger,
-                          size: 32.r,
-                        ),
-                        SizedBox(height: 8.h),
-                        Text(
-                          isBn ? 'টপিক লোড করা যায়নি' : 'Error loading topics',
-                          style: AppTextStyles.bodyMedium(context).copyWith(
-                            color: AppColors.danger,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ],
+            ),
           ),
         ],
       ),
@@ -137,8 +123,8 @@ class TopicSelectionScreen extends ConsumerWidget {
   }
 }
 
-/// Inline replacement for CardContainer — a self-contained, tappable topic
-/// tile styled explicitly with AppColors (no default Material theming).
+/// Tappable topic tile built on [CardContainer] so it matches the home
+/// screen cards (same fill, radius, border, and ink feedback).
 class _TopicCard extends StatelessWidget {
   final TopicModel topic;
   final String locale;
@@ -171,114 +157,66 @@ class _TopicCard extends StatelessWidget {
         ? '${topic.questionCount} টি প্রশ্ন'
         : '${topic.questionCount} questions';
 
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(AppRadius.lg.r),
-        splashColor: AppColors.goldCard,
-        highlightColor: AppColors.goldCard,
-        child: Container(
-          padding: EdgeInsets.all(16.r),
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [
-                AppColors.cardDark,
-                AppColors.emeraldMid.withValues(alpha: 0.35),
+    return CardContainer(
+      onTap: onTap,
+      padding: EdgeInsets.all(16.r),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Container(
+            padding: EdgeInsets.all(14.r),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [AppColors.goldLight, AppColors.gold],
+              ),
+              shape: BoxShape.circle,
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.gold.withValues(alpha: 0.35),
+                  blurRadius: 14.r,
+                  offset: Offset(0, 4.h),
+                ),
               ],
             ),
-            borderRadius: BorderRadius.circular(AppRadius.lg.r),
-            border: Border.all(color: AppColors.cardBorder, width: 1.r),
+            child: Icon(
+              _getIconData(topic.iconName),
+              color: AppColors.emeraldDeep,
+              size: 26.r,
+            ),
           ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Container(
-                padding: EdgeInsets.all(14.r),
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: [AppColors.goldLight, AppColors.gold],
-                  ),
-                  shape: BoxShape.circle,
-                  boxShadow: [
-                    BoxShadow(
-                      color: AppColors.gold.withValues(alpha: 0.35),
-                      blurRadius: 14.r,
-                      offset: Offset(0, 4.h),
-                    ),
-                  ],
-                ),
-                child: Icon(
-                  _getIconData(topic.iconName),
-                  color: AppColors.emeraldDeep,
-                  size: 26.r,
-                ),
-              ),
-              SizedBox(height: 14.h),
-              Text(
-                topic.displayName(locale),
-                textAlign: TextAlign.center,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: AppTextStyles.bodyMedium(context).copyWith(
-                  color: AppColors.textPrimary,
-                  fontWeight: FontWeight.w600,
-                  height: 1.2,
-                ),
-              ),
-              SizedBox(height: 10.h),
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
-                decoration: BoxDecoration(
-                  color: AppColors.goldCard,
-                  borderRadius: BorderRadius.circular(AppRadius.sm.r),
-                  border: Border.all(color: AppColors.goldBorder, width: 1.r),
-                ),
-                child: Text(
-                  questionsText,
-                  textAlign: TextAlign.center,
-                  style: AppTextStyles.bodySmall(context).copyWith(
-                    color: AppColors.goldLight,
-                    fontSize: 11.sp,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
-            ],
+          SizedBox(height: 14.h),
+          Text(
+            topic.displayName(locale),
+            textAlign: TextAlign.center,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: AppTextStyles.bodyMedium(context).copyWith(
+              color: AppColors.textPrimary,
+              fontWeight: FontWeight.w600,
+              height: 1.2,
+            ),
           ),
-        ),
-      ),
-    );
-  }
-}
-
-
-
-class _AmbientGlow extends StatelessWidget {
-  final Color color;
-  final double size;
-
-  const _AmbientGlow({required this.color, required this.size});
-
-  @override
-  Widget build(BuildContext context) {
-    return IgnorePointer(
-      child: Container(
-        width: size,
-        height: size,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          gradient: RadialGradient(
-            colors: [
-              color.withValues(alpha: 0.18),
-              color.withValues(alpha: 0.0),
-            ],
+          SizedBox(height: 10.h),
+          Container(
+            padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
+            decoration: BoxDecoration(
+              color: AppColors.goldCard,
+              borderRadius: BorderRadius.circular(AppRadius.sm.r),
+              border: Border.all(color: AppColors.goldBorder, width: 1.r),
+            ),
+            child: Text(
+              questionsText,
+              textAlign: TextAlign.center,
+              style: AppTextStyles.bodySmall(context).copyWith(
+                color: AppColors.goldLight,
+                fontSize: 11.sp,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
           ),
-        ),
+        ],
       ),
     );
   }
@@ -311,9 +249,9 @@ class _EmptyState extends StatelessWidget {
           SizedBox(height: 14.h),
           Text(
             isBn ? 'শীঘ্রই নতুন টপিক যোগ করা হবে।' : 'New topics coming soon.',
-            style: AppTextStyles.bodyMedium(context).copyWith(
-              color: AppColors.textMuted,
-            ),
+            style: AppTextStyles.bodyMedium(
+              context,
+            ).copyWith(color: AppColors.textMuted),
           ),
         ],
       ),

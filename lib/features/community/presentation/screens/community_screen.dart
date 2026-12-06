@@ -641,6 +641,9 @@ class _CommunityScreenState extends ConsumerState<CommunityScreen>
                                               bottom:
                                                   FloatingNavScope.clearanceOf(
                                                     context,
+                                                    fabExtra:
+                                                        ScaffoldWithBottomNav
+                                                            .scrollExtra,
                                                   ),
                                             ),
                                             child: Center(
@@ -1211,7 +1214,10 @@ class _ActivityFeedTab extends ConsumerWidget {
           if (items.isEmpty) {
             return ListView(
               padding: EdgeInsets.only(
-                bottom: FloatingNavScope.clearanceOf(context),
+                bottom: FloatingNavScope.clearanceOf(
+                  context,
+                  fabExtra: ScaffoldWithBottomNav.scrollExtra,
+                ),
               ),
               children: [
                 Center(
@@ -1232,7 +1238,10 @@ class _ActivityFeedTab extends ConsumerWidget {
           return ListView.separated(
             key: const PageStorageKey<String>('community_feed_scroll'),
             padding: EdgeInsets.only(
-              bottom: FloatingNavScope.clearanceOf(context),
+              bottom: FloatingNavScope.clearanceOf(
+                context,
+                fabExtra: ScaffoldWithBottomNav.scrollExtra,
+              ),
             ),
             itemCount: items.length,
             separatorBuilder: (_, _) => SizedBox(height: 8.h),

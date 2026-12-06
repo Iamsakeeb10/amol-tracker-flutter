@@ -123,7 +123,11 @@ class _DuaFloatingAudioButtonState extends State<DuaFloatingAudioButton> {
 
   Widget _buildIcon(PlayerState? playerState) {
     if (_hasError) {
-      return Icon(Icons.refresh_rounded, color: Colors.white, size: 28.r);
+      return Icon(
+        Icons.refresh_rounded,
+        color: AppColors.emeraldDeep,
+        size: 28.r,
+      );
     }
 
     final processingState =
@@ -137,7 +141,7 @@ class _DuaFloatingAudioButtonState extends State<DuaFloatingAudioButton> {
         height: 24.r,
         child: CircularProgressIndicator(
           strokeWidth: 2.5.r,
-          color: Colors.white,
+          color: AppColors.emeraldDeep,
         ),
       );
     }
@@ -145,7 +149,7 @@ class _DuaFloatingAudioButtonState extends State<DuaFloatingAudioButton> {
     final playing = playerState?.playing ?? false;
     return Icon(
       playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
-      color: Colors.white,
+      color: AppColors.emeraldDeep,
       size: 32.r,
     );
   }
@@ -157,9 +161,9 @@ class _DuaFloatingAudioButtonState extends State<DuaFloatingAudioButton> {
       builder: (context, snapshot) {
         return Material(
           elevation: 6,
-          shadowColor: AppColors.emeraldDeep.withValues(alpha: 0.4),
+          shadowColor: AppColors.gold.withValues(alpha: 0.35),
           shape: const CircleBorder(),
-          color: AppColors.emeraldMid,
+          color: AppColors.gold,
           child: InkWell(
             customBorder: const CircleBorder(),
             onTap: _togglePlayPause,

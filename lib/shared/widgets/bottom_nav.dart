@@ -65,6 +65,12 @@ class ScaffoldWithBottomNav extends ConsumerStatefulWidget {
   /// Gap between bar top and Save FAB / content.
   static const double floatingBarContentGap = 8;
 
+  /// Extra bottom scroll room so short lists can still scroll freely enough
+  /// to dismiss the bar. Covers the bar's collapsed height delta plus a
+  /// generous allowance, so hide/show stays stable even on tight layouts.
+  static double get scrollExtra =>
+      (floatingBarHeight + floatingBarContentGap + 120).h;
+
   static const hideDuration = Duration(milliseconds: 260);
   static const hideCurve = Curves.easeOutCubic;
 

@@ -45,6 +45,9 @@ class StreakBottomSheet extends ConsumerStatefulWidget {
   static Future<void> show(BuildContext context, {required String uid}) {
     return showModalBottomSheet<void>(
       context: context,
+      // Push into the root navigator's overlay so the sheet renders above the
+      // persistent Stack-based bottom tab bar instead of underneath it.
+      useRootNavigator: true,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (_) => StreakBottomSheet(uid: uid),

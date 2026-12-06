@@ -442,7 +442,12 @@ class _CommunityHistoryTabState extends ConsumerState<_CommunityHistoryTab>
                         ),
                       ),
                     ],
-                    SizedBox(height: FloatingNavScope.clearanceOf(context)),
+                    SizedBox(
+                      height: FloatingNavScope.clearanceOf(
+                        context,
+                        fabExtra: ScaffoldWithBottomNav.scrollExtra,
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -609,7 +614,10 @@ class _PersonalAmolHistoryTabState extends ConsumerState<_PersonalAmolHistoryTab
                 ),
                 SliverToBoxAdapter(
                   child: SizedBox(
-                    height: FloatingNavScope.clearanceOf(context),
+                    height: FloatingNavScope.clearanceOf(
+                      context,
+                      fabExtra: ScaffoldWithBottomNav.scrollExtra,
+                    ),
                   ),
                 ),
               ],
@@ -736,7 +744,12 @@ class _PersonalAmolHistoryTabState extends ConsumerState<_PersonalAmolHistoryTab
                           ),
                         ),
                       const _Legend(),
-                      SizedBox(height: FloatingNavScope.clearanceOf(context)),
+                      SizedBox(
+                        height: FloatingNavScope.clearanceOf(
+                          context,
+                          fabExtra: ScaffoldWithBottomNav.scrollExtra,
+                        ),
+                      ),
                     ],
                   ),
                 ),
@@ -987,7 +1000,10 @@ class _HistorySkeleton extends StatelessWidget {
           20.w,
           12.h,
           20.w,
-          FloatingNavScope.clearanceOf(context),
+          FloatingNavScope.clearanceOf(
+            context,
+            fabExtra: ScaffoldWithBottomNav.scrollExtra,
+          ),
         ),
         children: [
           Row(

@@ -502,12 +502,12 @@ class _LeaderboardScreenState extends ConsumerState<LeaderboardScreen> {
           (index) => Padding(
             padding: EdgeInsets.only(bottom: 8.h),
             child: Shimmer.fromColors(
-              baseColor: AppColors.cardBorder,
-              highlightColor: AppColors.cardBorder.withValues(alpha: 1),
+              baseColor: AppColors.cardDark,
+              highlightColor: AppColors.emeraldMid.withValues(alpha: 0.35),
               child: Container(
                 height: 58.h,
                 decoration: BoxDecoration(
-                  color: AppColors.cardBorder,
+                  color: Colors.white,
                   borderRadius: BorderRadius.circular(14.r),
                 ),
               ),

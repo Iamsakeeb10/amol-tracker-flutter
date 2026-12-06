@@ -63,6 +63,21 @@ class CalendarDayCell extends StatelessWidget {
         textColor = AppColors.textMuted.withValues(alpha: 0.4);
     }
 
+    // Guarantee legibility on any palette: blend bg over the surface and
+    // fall back to a high-contrast colour if the preferred one is too faint.
+    final surface = Theme.of(context).scaffoldBackgroundColor;
+    final effectiveBg = Color.alphaBlend(bg, surface);
+    final opaqueText = Color.alphaBlend(textColor, effectiveBg);
+    if (day.state != DayCompletion.future &&
+        day.state != DayCompletion.preAccount &&
+        day.state != DayCompletion.noData &&
+        _contrast(opaqueText, effectiveBg) < 4.5) {
+      textColor = effectiveBg.computeLuminance() > 0.4
+          ? const Color(0xFF1B1B1B)
+          : Colors.white;
+    }
+    final dotTint = textColor;
+
     return GestureDetector(
       onTap: onTap,
       child: AspectRatio(
@@ -95,7 +110,7 @@ class CalendarDayCell extends StatelessWidget {
                         width: 4.r,
                         height: 4.r,
                         decoration: BoxDecoration(
-                          color: _dotColor(day.state),
+                          color: day.state == DayCompletion.full ? dotTint : _dotColor(day.state),
                           shape: BoxShape.circle,
                         ),
                       ),
@@ -161,6 +176,12 @@ class CalendarDayCell extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  double _contrast(Color a, Color b) {
+    final la = a.computeLuminance() + 0.05;
+    final lb = b.computeLuminance() + 0.05;
+    return la > lb ? la / lb : lb / la;
   }
 
   /// Show a small dot indicator for logged days so users

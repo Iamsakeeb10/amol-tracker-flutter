@@ -489,7 +489,13 @@ class AppLocalizationsBn extends AppLocalizations {
   String get todayTop => 'আজকের সেরা';
 
   @override
+  String get weekTop => 'সপ্তাহের সেরা';
+
+  @override
   String get monthTop => 'মাসের সেরা';
+
+  @override
+  String get streakTop => 'স্ট্রিকের সেরা';
 
   @override
   String get noOneYet => 'এখনো কেউ নেই';

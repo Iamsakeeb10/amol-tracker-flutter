@@ -488,7 +488,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get todayTop => 'Today\'s top';
 
   @override
+  String get weekTop => 'Week\'s top';
+
+  @override
   String get monthTop => 'Month\'s top';
+
+  @override
+  String get streakTop => 'Streak top';
 
   @override
   String get noOneYet => 'No one yet';

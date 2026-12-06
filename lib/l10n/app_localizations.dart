@@ -1010,11 +1010,23 @@ abstract class AppLocalizations {
   /// **'Today\'s top'**
   String get todayTop;
 
+  /// No description provided for @weekTop.
+  ///
+  /// In en, this message translates to:
+  /// **'Week\'s top'**
+  String get weekTop;
+
   /// No description provided for @monthTop.
   ///
   /// In en, this message translates to:
   /// **'Month\'s top'**
   String get monthTop;
+
+  /// No description provided for @streakTop.
+  ///
+  /// In en, this message translates to:
+  /// **'Streak top'**
+  String get streakTop;
 
   /// No description provided for @noOneYet.
   ///

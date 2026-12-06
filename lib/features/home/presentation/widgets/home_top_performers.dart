@@ -17,7 +17,8 @@ import '../../../../providers/leaderboard_provider.dart';
 import '../../../../shared/widgets/avatar_chip.dart';
 import '../../../../shared/widgets/card_container.dart';
 
-/// Full-width auto-advancing carousel for today's and month's top performers.
+/// Full-width auto-advancing carousel for today, week, month, and streak
+/// top performers.
 class HomeTopPerformers extends ConsumerStatefulWidget {
   const HomeTopPerformers({super.key});
 
@@ -26,8 +27,8 @@ class HomeTopPerformers extends ConsumerStatefulWidget {
 }
 
 class _HomeTopPerformersState extends ConsumerState<HomeTopPerformers> {
-  static const int _pageCount = 2;
-  /// Large even seed so we always animate forward (never reverse 1→0).
+  static const int _pageCount = 4;
+  /// Large multiple of page count so we always animate forward (never reverse).
   static const int _initialPage = 1000;
   static const Duration _autoAdvanceInterval = Duration(seconds: 7);
   static const Duration _pageAnimDuration = Duration(milliseconds: 560);
@@ -56,9 +57,14 @@ class _HomeTopPerformersState extends ConsumerState<HomeTopPerformers> {
 
   void _syncAutoAdvance({
     required AsyncValue<List<LeaderboardEntry>> daily,
+    required AsyncValue<List<LeaderboardEntry>> weekly,
     required AsyncValue<List<LeaderboardEntry>> monthly,
+    required AsyncValue<List<LeaderboardEntry>> streak,
   }) {
-    final ready = _isSettled(daily) && _isSettled(monthly);
+    final ready = _isSettled(daily) &&
+        _isSettled(weekly) &&
+        _isSettled(monthly) &&
+        _isSettled(streak);
     if (ready && !_autoAdvanceArmed) {
       _autoAdvanceArmed = true;
       _startAutoAdvance();
@@ -78,7 +84,7 @@ class _HomeTopPerformersState extends ConsumerState<HomeTopPerformers> {
           !_pageController.hasClients) {
         return;
       }
-      // Always step forward so wrap from month → today loops visually.
+      // Always step forward so wrap from streak → today loops visually.
       final current =
           (_pageController.page ?? _pageController.initialPage).round();
       final next = current + 1;
@@ -115,23 +121,65 @@ class _HomeTopPerformersState extends ConsumerState<HomeTopPerformers> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final dailyAsync = ref.watch(dailyLeaderboardProvider);
+    final weeklyAsync = ref.watch(weeklyLeaderboardProvider);
     final monthlyAsync = ref.watch(monthlyLeaderboardProvider);
+    final streakAsync = ref.watch(streakLeaderboardProvider);
     final authUid = ref.watch(authStateProvider).asData?.value?.uid;
     final languageCode = Localizations.localeOf(context).languageCode;
     final currentMonthName = IslamicDateService.getCurrentHijriMonthName(
       languageCode: languageCode,
     );
 
-    // Arm auto-advance only after both slides have settled (not mid-load).
+    final slides = <_PerformerSlide>[
+      _PerformerSlide(
+        title: l10n.todayTop,
+        badgeLabel: l10n.todayLabel,
+        asyncData: dailyAsync,
+        scoreSuffix: l10n.pointsAbbr,
+        leaderboardTabIndex: 2,
+      ),
+      _PerformerSlide(
+        title: l10n.weekTop,
+        badgeLabel: l10n.weekly,
+        asyncData: weeklyAsync,
+        scoreSuffix: l10n.pointsAbbr,
+        leaderboardTabIndex: 0,
+      ),
+      _PerformerSlide(
+        title: l10n.monthTop,
+        badgeLabel: currentMonthName,
+        asyncData: monthlyAsync,
+        scoreSuffix: l10n.pointsAbbr,
+        leaderboardTabIndex: 1,
+      ),
+      _PerformerSlide(
+        title: l10n.streakTop,
+        badgeLabel: l10n.streak,
+        asyncData: streakAsync,
+        scoreSuffix: l10n.historyDays,
+        leaderboardTabIndex: 3,
+      ),
+    ];
+
+    // Arm auto-advance only after all slides have settled (not mid-load).
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      _syncAutoAdvance(daily: dailyAsync, monthly: monthlyAsync);
+      _syncAutoAdvance(
+        daily: dailyAsync,
+        weekly: weeklyAsync,
+        monthly: monthlyAsync,
+        streak: streakAsync,
+      );
     });
 
-    // bodySmall + gap + bodyLarge + score gap (+3px) + bodySmall; avatar 36.
-    final textBlockHeight = 12.sp + 3.h + 15.sp + 3.h + 2 + 12.sp;
+    // Title + gap + max(name, Me chip) + score gap + score; avatar 36.
+    // Me chip: 8.sp + 1.h*2. Extra buffer covers font metrics / ScreenUtil rounding
+    // that previously overflowed by <1px under a tight height.
+    final nameLineHeight = math.max(15.sp, 8.sp + 2.h);
+    final textBlockHeight =
+        12.sp + 3.h + nameLineHeight + 3.h + 2 + 12.sp;
     final carouselHeight =
-        14.h * 2 + math.max(36.r, textBlockHeight) + 4.h;
+        14.h * 2 + math.max(36.r, textBlockHeight) + 4.h + 2.h;
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -144,24 +192,17 @@ class _HomeTopPerformersState extends ConsumerState<HomeTopPerformers> {
               controller: _pageController,
               onPageChanged: _onPageChanged,
               itemBuilder: (context, index) {
-                final page = index % _pageCount;
-                if (page == 0) {
-                  return _PerformerCard(
-                    title: l10n.todayTop,
-                    badgeLabel: l10n.todayLabel,
-                    asyncData: dailyAsync,
-                    currentUserId: authUid,
-                    onTap: () =>
-                        context.push(AppRoutes.leaderboard, extra: 2),
-                  );
-                }
+                final slide = slides[index % _pageCount];
                 return _PerformerCard(
-                  title: l10n.monthTop,
-                  badgeLabel: currentMonthName,
-                  asyncData: monthlyAsync,
+                  title: slide.title,
+                  badgeLabel: slide.badgeLabel,
+                  asyncData: slide.asyncData,
+                  scoreSuffix: slide.scoreSuffix,
                   currentUserId: authUid,
-                  onTap: () =>
-                      context.push(AppRoutes.leaderboard, extra: 1),
+                  onTap: () => context.push(
+                    AppRoutes.leaderboard,
+                    extra: slide.leaderboardTabIndex,
+                  ),
                 );
               },
             ),
@@ -194,11 +235,28 @@ class _HomeTopPerformersState extends ConsumerState<HomeTopPerformers> {
   }
 }
 
+class _PerformerSlide {
+  const _PerformerSlide({
+    required this.title,
+    required this.badgeLabel,
+    required this.asyncData,
+    required this.scoreSuffix,
+    required this.leaderboardTabIndex,
+  });
+
+  final String title;
+  final String badgeLabel;
+  final AsyncValue<List<LeaderboardEntry>> asyncData;
+  final String scoreSuffix;
+  final int leaderboardTabIndex;
+}
+
 class _PerformerCard extends StatelessWidget {
   const _PerformerCard({
     required this.title,
     required this.badgeLabel,
     required this.asyncData,
+    required this.scoreSuffix,
     required this.onTap,
     this.currentUserId,
   });
@@ -206,6 +264,7 @@ class _PerformerCard extends StatelessWidget {
   final String title;
   final String badgeLabel;
   final AsyncValue<List<LeaderboardEntry>> asyncData;
+  final String scoreSuffix;
   final VoidCallback onTap;
   final String? currentUserId;
 
@@ -397,7 +456,7 @@ class _PerformerCard extends StatelessWidget {
                   Padding(
                     padding: _scoreSpacing,
                     child: Text(
-                      '${top.score} pts',
+                      '${top.score} $scoreSuffix',
                       style: _scoreStyle(context),
                     ),
                   ),

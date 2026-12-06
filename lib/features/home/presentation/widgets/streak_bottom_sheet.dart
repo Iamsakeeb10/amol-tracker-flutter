@@ -635,35 +635,20 @@ class _DayCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final hijriDayNum = day.hijriDisplay.split(' ').firstOrNull ?? '';
 
-    return GestureDetector(
-      onTap: onTap,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 150),
-        width: 62.w,
-        decoration: BoxDecoration(
-          color: _bgColor(),
-          borderRadius: BorderRadius.circular(16.r),
-          border: Border.all(
-            color: isSelected
-                ? AppColors.gold.withValues(alpha: 0.6)
-                : _borderColor(),
-            width: isSelected ? 1.5 : 1,
-          ),
-          boxShadow: isSelected
-              ? [
-                  BoxShadow(
-                    color: AppColors.gold.withValues(alpha: 0.2),
-                    blurRadius: 10,
-                    spreadRadius: 1,
-                  ),
-                ]
-              : null,
-        ),
+    return SizedBox(
+      width: 62.w,
+      child: CardContainer(
+        onTap: onTap,
+        color: _bgColor(),
+        borderColor: isSelected
+            ? AppColors.gold.withValues(alpha: 0.6)
+            : _borderColor(),
+        radius: 16,
+        padding: EdgeInsets.symmetric(vertical: 3.h),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           mainAxisSize: MainAxisSize.min,
           children: [
-            SizedBox(height: 3.h),
             Text(
               _weekdayShort(),
               style: AppTextStyles.label(context).copyWith(
@@ -705,7 +690,6 @@ class _DayCard extends StatelessWidget {
                   fontWeight: FontWeight.w600,
                 ),
               ),
-            SizedBox(height: 3.h),
           ],
         ),
       ),

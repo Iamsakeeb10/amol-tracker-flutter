@@ -1,6 +1,7 @@
 {
   "@@locale": "bn",
   "appTitle": "আমল ট্র্যাকার",
+  "launchSubtitle": "প্রতিদিনের আমল, এক জায়গায়",
   "settings": "সেটিংস",
   "notificationsSection": "নোটিফিকেশন",
   "privacySection": "প্রাইভেসি",

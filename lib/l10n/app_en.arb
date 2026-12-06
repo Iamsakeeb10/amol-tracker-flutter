@@ -1,6 +1,7 @@
 {
   "@@locale": "en",
   "appTitle": "Amol Tracker",
+  "launchSubtitle": "Daily Amal, All in One Place",
   "settings": "Settings",
   "notificationsSection": "NOTIFICATIONS",
   "privacySection": "PRIVACY",

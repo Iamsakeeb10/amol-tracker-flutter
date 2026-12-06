@@ -12,6 +12,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get appTitle => 'আমল ট্র্যাকার';
 
   @override
+  String get launchSubtitle => 'প্রতিদিনের আমল, এক জায়গায়';
+
+  @override
   String get settings => 'সেটিংস';
 
   @override

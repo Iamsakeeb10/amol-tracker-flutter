@@ -12,6 +12,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'Amol Tracker';
 
   @override
+  String get launchSubtitle => 'Daily Amal, All in One Place';
+
+  @override
   String get settings => 'Settings';
 
   @override

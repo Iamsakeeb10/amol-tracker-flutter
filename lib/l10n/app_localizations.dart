@@ -104,6 +104,12 @@ abstract class AppLocalizations {
   /// **'Amol Tracker'**
   String get appTitle;
 
+  /// No description provided for @launchSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Amal, All in One Place'**
+  String get launchSubtitle;
+
   /// No description provided for @settings.
   ///
   /// In en, this message translates to:

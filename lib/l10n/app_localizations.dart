@@ -176,6 +176,42 @@ abstract class AppLocalizations {
   /// **'Greenish'**
   String get themeGreenish;
 
+  /// No description provided for @themeSage.
+  ///
+  /// In en, this message translates to:
+  /// **'Sage'**
+  String get themeSage;
+
+  /// No description provided for @themeMist.
+  ///
+  /// In en, this message translates to:
+  /// **'Mist'**
+  String get themeMist;
+
+  /// No description provided for @themeLavender.
+  ///
+  /// In en, this message translates to:
+  /// **'Lavender'**
+  String get themeLavender;
+
+  /// No description provided for @themeMidnight.
+  ///
+  /// In en, this message translates to:
+  /// **'Midnight'**
+  String get themeMidnight;
+
+  /// No description provided for @themePaper.
+  ///
+  /// In en, this message translates to:
+  /// **'Paper'**
+  String get themePaper;
+
+  /// No description provided for @themeCharcoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Charcoal'**
+  String get themeCharcoal;
+
   /// No description provided for @morningNotification.
   ///
   /// In en, this message translates to:

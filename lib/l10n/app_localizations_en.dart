@@ -48,6 +48,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get themeGreenish => 'Greenish';
 
   @override
+  String get themeSage => 'Sage';
+
+  @override
+  String get themeMist => 'Mist';
+
+  @override
+  String get themeLavender => 'Lavender';
+
+  @override
+  String get themeMidnight => 'Midnight';
+
+  @override
+  String get themePaper => 'Paper';
+
+  @override
+  String get themeCharcoal => 'Charcoal';
+
+  @override
   String get morningNotification => 'Morning notification';
 
   @override

@@ -184,6 +184,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         return Consumer(
           builder: (ctx, ref, _) {
             final themeId = ref.watch(colorThemeProvider);
+            final maxListHeight = MediaQuery.sizeOf(ctx).height * 0.55;
             return SafeArea(
               top: false,
               child: Padding(
@@ -200,35 +201,21 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         borderRadius: BorderRadius.circular(12.r),
                         border: Border.all(color: AppColors.cardBorder),
                       ),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          _ThemeOptionTile(
-                            title: l10n.themePrimary,
-                            selected: themeId == AppColorThemeId.primary,
-                            swatchColors: const [
-                              Color(0xFFFFF9F0),
-                              Color(0xFFFFF3DE),
-                              Color(0xFF093033),
-                              Color(0xFFF8E5C0),
-                            ],
-                            onTap: () =>
-                                Navigator.pop(ctx, AppColorThemeId.primary),
-                          ),
-                          const Divider(height: 1),
-                          _ThemeOptionTile(
-                            title: l10n.themeGreenish,
-                            selected: themeId == AppColorThemeId.greenish,
-                            swatchColors: const [
-                              Color(0xFF0D3D2E),
-                              Color(0xFF1A5C42),
-                              Color(0xFFC9A84C),
-                              Color(0xFFF5DFA0),
-                            ],
-                            onTap: () =>
-                                Navigator.pop(ctx, AppColorThemeId.greenish),
-                          ),
-                        ],
+                      constraints: BoxConstraints(maxHeight: maxListHeight),
+                      child: ListView.separated(
+                        shrinkWrap: true,
+                        padding: EdgeInsets.zero,
+                        itemCount: _themeOptions.length,
+                        separatorBuilder: (_, _) => const Divider(height: 1),
+                        itemBuilder: (_, i) {
+                          final option = _themeOptions[i];
+                          return _ThemeOptionTile(
+                            title: _themeLabel(l10n, option.id),
+                            selected: themeId == option.id,
+                            swatchColors: option.swatchColors,
+                            onTap: () => Navigator.pop(ctx, option.id),
+                          );
+                        },
                       ),
                     ),
                   ],
@@ -731,9 +718,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 NavRow(
                   icon: Icons.palette_outlined,
                   title: l10n.theme,
-                  trailing: colorTheme == AppColorThemeId.greenish
-                      ? l10n.themeGreenish
-                      : l10n.themePrimary,
+                  trailing: _themeLabel(l10n, colorTheme),
                   onTap: _showThemeSheet,
                 ),
                 const Divider(),
@@ -882,6 +867,112 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     );
   }
 }
+
+String _themeLabel(AppLocalizations l10n, AppColorThemeId id) {
+  switch (id) {
+    case AppColorThemeId.primary:
+      return l10n.themePrimary;
+    case AppColorThemeId.greenish:
+      return l10n.themeGreenish;
+    case AppColorThemeId.sage:
+      return l10n.themeSage;
+    case AppColorThemeId.mist:
+      return l10n.themeMist;
+    case AppColorThemeId.lavender:
+      return l10n.themeLavender;
+    case AppColorThemeId.midnight:
+      return l10n.themeMidnight;
+    case AppColorThemeId.paper:
+      return l10n.themePaper;
+    case AppColorThemeId.charcoal:
+      return l10n.themeCharcoal;
+  }
+}
+
+class _ThemePickerOption {
+  const _ThemePickerOption({
+    required this.id,
+    required this.swatchColors,
+  });
+
+  final AppColorThemeId id;
+  final List<Color> swatchColors;
+}
+
+const _themeOptions = <_ThemePickerOption>[
+  _ThemePickerOption(
+    id: AppColorThemeId.primary,
+    swatchColors: [
+      Color(0xFFFFF9F0),
+      Color(0xFFFFF3DE),
+      Color(0xFF093033),
+      Color(0xFFF8E5C0),
+    ],
+  ),
+  _ThemePickerOption(
+    id: AppColorThemeId.greenish,
+    swatchColors: [
+      Color(0xFF0D3D2E),
+      Color(0xFF1A5C42),
+      Color(0xFFC9A84C),
+      Color(0xFFF5DFA0),
+    ],
+  ),
+  _ThemePickerOption(
+    id: AppColorThemeId.sage,
+    swatchColors: [
+      Color(0xFFF3F6F1),
+      Color(0xFFE8EFE4),
+      Color(0xFF1F3D2B),
+      Color(0xFFD9E5D3),
+    ],
+  ),
+  _ThemePickerOption(
+    id: AppColorThemeId.mist,
+    swatchColors: [
+      Color(0xFFF4F7F9),
+      Color(0xFFE8EEF3),
+      Color(0xFF1E3A4C),
+      Color(0xFFD6E2EB),
+    ],
+  ),
+  _ThemePickerOption(
+    id: AppColorThemeId.lavender,
+    swatchColors: [
+      Color(0xFFF7F5FA),
+      Color(0xFFEEEAF5),
+      Color(0xFF3B2F5C),
+      Color(0xFFE0D9EE),
+    ],
+  ),
+  _ThemePickerOption(
+    id: AppColorThemeId.midnight,
+    swatchColors: [
+      Color(0xFF111A1F),
+      Color(0xFF1A2730),
+      Color(0xFFD9B77A),
+      Color(0xFFEFD9AE),
+    ],
+  ),
+  _ThemePickerOption(
+    id: AppColorThemeId.paper,
+    swatchColors: [
+      Color(0xFFF5EDDF),
+      Color(0xFFEBE1CF),
+      Color(0xFF3F2A1D),
+      Color(0xFFE0D2B8),
+    ],
+  ),
+  _ThemePickerOption(
+    id: AppColorThemeId.charcoal,
+    swatchColors: [
+      Color(0xFF141618),
+      Color(0xFF1E2228),
+      Color(0xFFB7C0CC),
+      Color(0xFFD5DCE4),
+    ],
+  ),
+];
 
 class _ThemeOptionTile extends StatelessWidget {
   const _ThemeOptionTile({

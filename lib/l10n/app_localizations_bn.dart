@@ -48,6 +48,24 @@ class AppLocalizationsBn extends AppLocalizations {
   String get themeGreenish => 'সবুজাভ';
 
   @override
+  String get themeSage => 'সেজ';
+
+  @override
+  String get themeMist => 'মিস্ট';
+
+  @override
+  String get themeLavender => 'ল্যাভেন্ডার';
+
+  @override
+  String get themeMidnight => 'মিডনাইট';
+
+  @override
+  String get themePaper => 'পেপার';
+
+  @override
+  String get themeCharcoal => 'চারকোল';
+
+  @override
   String get morningNotification => 'সকালের নোটিফিকেশন';
 
   @override

@@ -6360,6 +6360,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Each circle shows how many days you prayed that salah out of the days you could have logged in this period.\n\n• Days without a log count as missed.\n• Days before you joined are not counted.\n• Today is counted only after you submit it.\n\nExample: 1 day logged out of 30 → about 3%.'**
   String get prayerInfoBody;
+
+  /// No description provided for @donateScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Donate'**
+  String get donateScreenTitle;
+
+  /// No description provided for @donateImpactLine1.
+  ///
+  /// In en, this message translates to:
+  /// **'Your gift helps Amol Tracker stay free for everyone.'**
+  String get donateImpactLine1;
+
+  /// No description provided for @donateImpactLine2.
+  ///
+  /// In en, this message translates to:
+  /// **'May Allah accept your sadaqah'**
+  String get donateImpactLine2;
+
+  /// No description provided for @donateHomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep Amol Tracker free'**
+  String get donateHomeTitle;
+
+  /// No description provided for @donateHomeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A small gift keeps this amal companion free for the ummah.'**
+  String get donateHomeBody;
+
+  /// No description provided for @donateHomeCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Donate'**
+  String get donateHomeCta;
+
+  /// No description provided for @donateSettingsHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Sadaqah'**
+  String get donateSettingsHeader;
+
+  /// No description provided for @donateSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Support Amol Tracker'**
+  String get donateSettingsTitle;
+
+  /// No description provided for @donateSettingsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Help this free amal companion reach more Muslims.'**
+  String get donateSettingsBody;
+
+  /// No description provided for @donateSettingsCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Donate'**
+  String get donateSettingsCta;
+
+  /// No description provided for @donateMoreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Donate'**
+  String get donateMoreTitle;
+
+  /// No description provided for @donateMoreSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Give sadaqah for Amol Tracker'**
+  String get donateMoreSubtitle;
+
+  /// No description provided for @donateBkashTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'bKash'**
+  String get donateBkashTitle;
+
+  /// No description provided for @donateNagadTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nagad'**
+  String get donateNagadTitle;
+
+  /// No description provided for @donateBkashInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'Open bKash and use Send Money to send your donation to the number below. May Allah accept it from you.'**
+  String get donateBkashInstructions;
+
+  /// No description provided for @donateNagadInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Nagad and use Send Money to send your donation to the number below. May Allah accept it from you.'**
+  String get donateNagadInstructions;
+
+  /// No description provided for @donateAccountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Account number:'**
+  String get donateAccountLabel;
+
+  /// No description provided for @donateCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get donateCopy;
+
+  /// No description provided for @donateCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Number copied'**
+  String get donateCopied;
+
+  /// No description provided for @donateMayAllahAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'May Allah accept your charity and multiply your reward.'**
+  String get donateMayAllahAccept;
 }
 
 class _AppLocalizationsDelegate

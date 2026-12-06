@@ -42,6 +42,7 @@ class AppRoutes {
   static const asmaUlHusna = '/asma-ul-husna';
   static const hijriCalendar = '/hijri-calendar';
   static const qibla = '/qibla';
+  static const donate = '/donate';
 
   static const personalAmolList = '/personal-amol';
 

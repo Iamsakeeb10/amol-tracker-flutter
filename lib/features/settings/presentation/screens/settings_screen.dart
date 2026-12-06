@@ -802,6 +802,19 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 ),
                 const Divider(),
                 NavRow(
+                  icon: Icons.favorite_outline_rounded,
+                  title: l10n.donateMoreTitle,
+                  subtitle: l10n.donateMoreSubtitle,
+                  onTap: () {
+                    AnalyticsService.instance.logFeatureTapped(
+                      'donate',
+                      screen: 'settings',
+                    );
+                    context.push(AppRoutes.donate);
+                  },
+                ),
+                const Divider(),
+                NavRow(
                   icon: Icons.star_outline_rounded,
                   title: l10n.rateApp,
                   subtitle: l10n.rateAppSubtitle,

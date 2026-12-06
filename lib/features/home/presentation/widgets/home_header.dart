@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/router/routes.dart';
+import '../../../../core/services/analytics_service.dart';
 import '../../../../core/services/islamic_date_service.dart';
 import '../../../../core/theme/colors.dart';
 import '../../../../core/theme/text_styles.dart';
@@ -89,6 +90,34 @@ class HomeHeader extends ConsumerWidget {
                           ),
                         ),
                     ],
+                  ),
+                ),
+              ),
+              SizedBox(width: 8.w),
+              InkWell(
+                onTap: () {
+                  AnalyticsService.instance.logFeatureTapped(
+                    'donate',
+                    screen: 'home',
+                  );
+                  context.push(AppRoutes.donate);
+                },
+                borderRadius: BorderRadius.circular(12.r),
+                child: Tooltip(
+                  message: l10n.donateScreenTitle,
+                  child: Container(
+                    width: 34.r,
+                    height: 34.r,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: AppColors.iconWell,
+                      borderRadius: BorderRadius.circular(12.r),
+                    ),
+                    child: Icon(
+                      Icons.favorite_rounded,
+                      color: AppColors.gold,
+                      size: 18.r,
+                    ),
                   ),
                 ),
               ),

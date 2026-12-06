@@ -1683,5 +1683,26 @@
   "prayerBasedOnDays": "Based on {days} days. Days without a log count as missed.",
   "@prayerBasedOnDays": {"placeholders": {"days": {"type": "String"}}},
   "prayerInfoTitle": "How is this calculated?",
-  "prayerInfoBody": "Each circle shows how many days you prayed that salah out of the days you could have logged in this period.\n\n• Days without a log count as missed.\n• Days before you joined are not counted.\n• Today is counted only after you submit it.\n\nExample: 1 day logged out of 30 → about 3%."
+  "prayerInfoBody": "Each circle shows how many days you prayed that salah out of the days you could have logged in this period.\n\n• Days without a log count as missed.\n• Days before you joined are not counted.\n• Today is counted only after you submit it.\n\nExample: 1 day logged out of 30 → about 3%.",
+
+  "donateScreenTitle": "Donate",
+  "donateImpactLine1": "Your gift helps Amol Tracker stay free for everyone.",
+  "donateImpactLine2": "May Allah accept your sadaqah",
+  "donateHomeTitle": "Keep Amol Tracker free",
+  "donateHomeBody": "A small gift keeps this amal companion free for the ummah.",
+  "donateHomeCta": "Donate",
+  "donateSettingsHeader": "Sadaqah",
+  "donateSettingsTitle": "Support Amol Tracker",
+  "donateSettingsBody": "Help this free amal companion reach more Muslims.",
+  "donateSettingsCta": "Donate",
+  "donateMoreTitle": "Donate",
+  "donateMoreSubtitle": "Give sadaqah for Amol Tracker",
+  "donateBkashTitle": "bKash",
+  "donateNagadTitle": "Nagad",
+  "donateBkashInstructions": "Open bKash and use Send Money to send your donation to the number below. May Allah accept it from you.",
+  "donateNagadInstructions": "Open Nagad and use Send Money to send your donation to the number below. May Allah accept it from you.",
+  "donateAccountLabel": "Account number:",
+  "donateCopy": "Copy",
+  "donateCopied": "Number copied",
+  "donateMayAllahAccept": "May Allah accept your charity and multiply your reward."
 }

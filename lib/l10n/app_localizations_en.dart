@@ -3421,4 +3421,70 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get prayerInfoBody =>
       'Each circle shows how many days you prayed that salah out of the days you could have logged in this period.\n\n• Days without a log count as missed.\n• Days before you joined are not counted.\n• Today is counted only after you submit it.\n\nExample: 1 day logged out of 30 → about 3%.';
+
+  @override
+  String get donateScreenTitle => 'Donate';
+
+  @override
+  String get donateImpactLine1 =>
+      'Your gift helps Amol Tracker stay free for everyone.';
+
+  @override
+  String get donateImpactLine2 => 'May Allah accept your sadaqah';
+
+  @override
+  String get donateHomeTitle => 'Keep Amol Tracker free';
+
+  @override
+  String get donateHomeBody =>
+      'A small gift keeps this amal companion free for the ummah.';
+
+  @override
+  String get donateHomeCta => 'Donate';
+
+  @override
+  String get donateSettingsHeader => 'Sadaqah';
+
+  @override
+  String get donateSettingsTitle => 'Support Amol Tracker';
+
+  @override
+  String get donateSettingsBody =>
+      'Help this free amal companion reach more Muslims.';
+
+  @override
+  String get donateSettingsCta => 'Donate';
+
+  @override
+  String get donateMoreTitle => 'Donate';
+
+  @override
+  String get donateMoreSubtitle => 'Give sadaqah for Amol Tracker';
+
+  @override
+  String get donateBkashTitle => 'bKash';
+
+  @override
+  String get donateNagadTitle => 'Nagad';
+
+  @override
+  String get donateBkashInstructions =>
+      'Open bKash and use Send Money to send your donation to the number below. May Allah accept it from you.';
+
+  @override
+  String get donateNagadInstructions =>
+      'Open Nagad and use Send Money to send your donation to the number below. May Allah accept it from you.';
+
+  @override
+  String get donateAccountLabel => 'Account number:';
+
+  @override
+  String get donateCopy => 'Copy';
+
+  @override
+  String get donateCopied => 'Number copied';
+
+  @override
+  String get donateMayAllahAccept =>
+      'May Allah accept your charity and multiply your reward.';
 }

@@ -3427,4 +3427,70 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get prayerInfoBody =>
       'প্রতিটি বৃত্ত দেখায়, এই সময়ে আপনি যতদিন লগ করতে পারতেন তার মধ্যে কতদিন ওই নামাজ আদায় করেছেন।\n\n• লগ না করা দিন মিসড হিসেবে গণ্য হয়।\n• যোগদানের আগের দিনগুলো গণ্য হয় না।\n• আজকের দিন সাবমিট করার পরেই গণ্য হয়।\n\nউদাহরণ: ৩০ দিনের মধ্যে ১ দিন লগ → প্রায় ৩%।';
+
+  @override
+  String get donateScreenTitle => 'দান করুন';
+
+  @override
+  String get donateImpactLine1 =>
+      'আপনার দান আমল ট্র্যাকারকে সবার জন্য বিনামূল্যে রাখতে সাহায্য করে।';
+
+  @override
+  String get donateImpactLine2 => 'আল্লাহ আপনার সদকা কবুল করুন';
+
+  @override
+  String get donateHomeTitle => 'আমল ট্র্যাকারকে বিনামূল্যে রাখুন';
+
+  @override
+  String get donateHomeBody =>
+      'একটুকু দানই এই আমল সঙ্গীকে উম্মাহর জন্য বিনামূল্যে রাখে।';
+
+  @override
+  String get donateHomeCta => 'দান করুন';
+
+  @override
+  String get donateSettingsHeader => 'সদকা';
+
+  @override
+  String get donateSettingsTitle => 'আমল ট্র্যাকারকে সাহায্য করুন';
+
+  @override
+  String get donateSettingsBody =>
+      'এই বিনামূল্যে আমল সঙ্গীকে আরও মুসলিমের কাছে পৌঁছাতে সাহায্য করুন।';
+
+  @override
+  String get donateSettingsCta => 'দান করুন';
+
+  @override
+  String get donateMoreTitle => 'দান করুন';
+
+  @override
+  String get donateMoreSubtitle => 'আমল ট্র্যাকারের জন্য সদকা দিন';
+
+  @override
+  String get donateBkashTitle => 'বিকাশ';
+
+  @override
+  String get donateNagadTitle => 'নগদ';
+
+  @override
+  String get donateBkashInstructions =>
+      'বিকাশ অ্যাপ খুলে \"সেন্ড মানি\" অপশন থেকে নিচের নম্বরে আপনার দান পাঠাতে পারবেন। আল্লাহ আপনার দান কবুল করুন।';
+
+  @override
+  String get donateNagadInstructions =>
+      'নগদ অ্যাপ খুলে \"সেন্ড মানি\" অপশন থেকে নিচের নম্বরে আপনার দান পাঠাতে পারবেন। আল্লাহ আপনার দান কবুল করুন।';
+
+  @override
+  String get donateAccountLabel => 'অ্যাকাউন্ট নম্বর:';
+
+  @override
+  String get donateCopy => 'কপি করুন';
+
+  @override
+  String get donateCopied => 'নম্বর কপি হয়েছে';
+
+  @override
+  String get donateMayAllahAccept =>
+      'আল্লাহ আপনার দান কবুল করুন এবং সওয়াব বহুগুণে বাড়িয়ে দিন।';
 }

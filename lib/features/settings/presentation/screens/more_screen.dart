@@ -270,6 +270,96 @@ class _MoreScreenState extends ConsumerState<MoreScreen> {
               ],
             ),
           ),
+          SizedBox(height: 18.h),
+          CardContainer(
+            padding: EdgeInsets.fromLTRB(14.w, 12.h, 14.w, 12.h),
+            child: Column(
+              children: [
+                Text(
+                  l10n.donateSettingsHeader,
+                  textAlign: TextAlign.center,
+                  style: AppTextStyles.label(context).copyWith(
+                    color: AppColors.gold,
+                    fontWeight: FontWeight.w600,
+                    fontSize: 11.sp,
+                  ),
+                ),
+                SizedBox(height: 8.h),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Container(
+                      width: 36.r,
+                      height: 36.r,
+                      decoration: BoxDecoration(
+                        color: AppColors.iconWell,
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(
+                        Icons.favorite_rounded,
+                        color: AppColors.gold,
+                        size: 18.r,
+                      ),
+                    ),
+                    SizedBox(width: 10.w),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            l10n.donateSettingsTitle,
+                            style: AppTextStyles.bodyLarge(context).copyWith(
+                              fontWeight: FontWeight.w700,
+                              fontSize: 13.sp,
+                            ),
+                          ),
+                          SizedBox(height: 2.h),
+                          Text(
+                            l10n.donateSettingsBody,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTextStyles.bodySmall(context).copyWith(
+                              color: AppColors.textSecondary,
+                              height: 1.3,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                SizedBox(height: 10.h),
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton(
+                    onPressed: () {
+                      AnalyticsService.instance.logFeatureTapped(
+                        'donate',
+                        screen: 'more',
+                      );
+                      context.push(AppRoutes.donate);
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.emeraldMid,
+                      foregroundColor: AppColors.gold,
+                      padding: EdgeInsets.symmetric(vertical: 10.h),
+                      minimumSize: Size(0, 40.h),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10.r),
+                      ),
+                    ),
+                    child: Text(
+                      l10n.donateSettingsCta,
+                      style: AppTextStyles.label(context).copyWith(
+                        color: AppColors.gold,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
           if (isFullAdmin || canManageCourses) ...[
             SizedBox(height: 18.h),
             SectionHeader(title: l10n.adminSectionTitle),

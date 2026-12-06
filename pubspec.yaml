@@ -106,6 +106,7 @@ flutter:
     - assets/hadiths/
     - assets/images/
     - assets/images/dua_categories/
+    - assets/icon/
     - assets/lottie/
     - assets/categories.json
     - assets/sub_categories.json

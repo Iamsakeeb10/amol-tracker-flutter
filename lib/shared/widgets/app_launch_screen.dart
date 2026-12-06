@@ -1,48 +1,38 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../core/theme/colors.dart';
-import '../../core/theme/text_styles.dart';
-import '../../l10n/app_localizations.dart';
+import '../../core/theme/app_palette.dart';
 
 /// Branded full-screen placeholder shown while the app paints its first route.
 class AppLaunchScreen extends StatelessWidget {
   const AppLaunchScreen({super.key});
 
-  static const _iconAsset = 'assets/images/icon_fg.png';
+  static const _iconAsset = 'assets/icon/app_icon_foreground.png';
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final title = l10n?.appTitle ?? 'Amol Tracker';
+    final palette = context.appPalette;
 
     return Material(
-      color: AppColors.emeraldDeep,
+      color: palette.emeraldDeep,
       child: Stack(
         fit: StackFit.expand,
         children: [
-          const _LaunchBackground(),
+          _LaunchBackground(palette: palette),
           SafeArea(
             child: Column(
               children: [
                 const Spacer(flex: 3),
-                _LaunchLogo(),
-                SizedBox(height: 22.h),
-                Text(
-                  title,
-                  textAlign: TextAlign.center,
-                  style: AppTextStyles.displayMedium(context),
-                ),
-                SizedBox(height: 8.h),
+                const _LaunchLogo(),
                 Container(
                   width: 56.w,
                   height: 1.5.r,
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
                       colors: [
-                        AppColors.gold.withValues(alpha: 0),
-                        AppColors.gold.withValues(alpha: 0.7),
-                        AppColors.gold.withValues(alpha: 0),
+                        palette.gold.withValues(alpha: 0),
+                        palette.gold.withValues(alpha: 0.55),
+                        palette.gold.withValues(alpha: 0),
                       ],
                     ),
                   ),
@@ -58,80 +48,46 @@ class AppLaunchScreen extends StatelessWidget {
 }
 
 class _LaunchLogo extends StatelessWidget {
+  const _LaunchLogo();
+
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: 120.r,
-      height: 120.r,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        gradient: RadialGradient(
-          colors: [
-            AppColors.goldCard,
-            AppColors.emeraldMid.withValues(alpha: 0.4),
-          ],
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.gold.withValues(alpha: 0.18),
-            blurRadius: 28.r,
-            spreadRadius: 2.r,
-          ),
-        ],
-      ),
-      alignment: Alignment.center,
-      child: Padding(
-        padding: EdgeInsets.all(18.r),
-        child: Image.asset(
-          AppLaunchScreen._iconAsset,
-          fit: BoxFit.contain,
-        ),
-      ),
+    return Image.asset(
+      AppLaunchScreen._iconAsset,
+      width: 150.r,
+      height: 150.r,
+      fit: BoxFit.contain,
     );
   }
 }
 
 class _LaunchBackground extends StatelessWidget {
-  const _LaunchBackground();
+  const _LaunchBackground({required this.palette});
+
+  final AppPalette palette;
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        DecoratedBox(
-          decoration: BoxDecoration(
-            gradient: RadialGradient(
-              center: Alignment(0, -0.55),
-              radius: 1.35,
-              colors: [
-                AppColors.emeraldLight,
-                AppColors.emeraldMid,
-                AppColors.emeraldDeep,
-              ],
-              stops: [0.0, 0.48, 1.0],
-            ),
-          ),
+    final isLight = palette.isLight;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: RadialGradient(
+          center: const Alignment(0, -0.55),
+          radius: 1.35,
+          colors: isLight
+              ? [
+                  palette.emeraldLight,
+                  palette.emeraldDeep,
+                  palette.emeraldDeep,
+                ]
+              : [
+                  palette.emeraldLight,
+                  palette.emeraldMid,
+                  palette.emeraldDeep,
+                ],
+          stops: const [0.0, 0.48, 1.0],
         ),
-        Positioned(
-          top: 0.42.sh,
-          left: 0,
-          right: 0,
-          child: Center(
-            child: Container(
-              width: 280.w,
-              height: 280.w,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                border: Border.all(
-                  color: AppColors.gold.withValues(alpha: 0.12),
-                  width: 1.r,
-                ),
-              ),
-            ),
-          ),
-        ),
-      ],
+      ),
     );
   }
 }

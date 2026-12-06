@@ -22,13 +22,14 @@ class _HomeWelcomeCardState extends State<HomeWelcomeCard> {
 
   @override
   Widget build(BuildContext context) {
-    return CardContainer.gold(
+    return CardContainer(
+      color: AppColors.cardDark,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Icon(Icons.auto_awesome, color: AppColors.goldLight, size: 16.r),
+              Icon(Icons.auto_awesome, color: AppColors.gold, size: 16.r),
               SizedBox(width: 6.w),
               Text(
                 widget.l10n.welcomeUpper,
@@ -41,9 +42,10 @@ class _HomeWelcomeCardState extends State<HomeWelcomeCard> {
           SizedBox(height: 8.h),
           Text(
             widget.l10n.firstAmalStartsToday,
-            style: AppTextStyles.bodyLarge(
-              context,
-            ).copyWith(fontWeight: FontWeight.w600),
+            style: AppTextStyles.bodyLarge(context).copyWith(
+              color: AppColors.textPrimary,
+              fontWeight: FontWeight.w600,
+            ),
           ),
           SizedBox(height: 6.h),
           FutureBuilder<List<String>>(
@@ -52,7 +54,12 @@ class _HomeWelcomeCardState extends State<HomeWelcomeCard> {
               final hadiths = snapshot.data ?? const <String>[];
               final hadith = hadiths.isEmpty ? null : hadiths.first;
               if (hadith == null) return const SizedBox.shrink();
-              return Text(hadith, style: AppTextStyles.bodyMedium(context));
+              return Text(
+                hadith,
+                style: AppTextStyles.bodyMedium(context).copyWith(
+                  color: AppColors.textSecondary,
+                ),
+              );
             },
           ),
         ],

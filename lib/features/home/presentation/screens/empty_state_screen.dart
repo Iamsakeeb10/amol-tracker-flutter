@@ -23,7 +23,8 @@ class EmptyStateScreen extends StatelessWidget {
       body: ListView(
         padding: EdgeInsets.fromLTRB(0, 0, 0, 24.h),
         children: [
-          CardContainer.gold(
+          CardContainer(
+            color: AppColors.cardDark,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -31,7 +32,7 @@ class EmptyStateScreen extends StatelessWidget {
                   children: [
                     Icon(
                       Icons.auto_awesome,
-                      color: AppColors.goldLight,
+                      color: AppColors.gold,
                       size: 16.r,
                     ),
                     SizedBox(width: 6.w),
@@ -52,7 +53,9 @@ class EmptyStateScreen extends StatelessWidget {
                     if (hadith == null) return const SizedBox.shrink();
                     return Text(
                       hadith,
-                      style: AppTextStyles.bodyLarge(context),
+                      style: AppTextStyles.bodyLarge(context).copyWith(
+                        color: AppColors.textPrimary,
+                      ),
                     );
                   },
                 ),
@@ -106,22 +109,28 @@ class _EmptyBlock extends StatelessWidget {
           width: 96.r,
           height: 96.r,
           decoration: BoxDecoration(
-            color: AppColors.cardDark,
+            color: AppColors.iconWell,
             shape: BoxShape.circle,
-            border: Border.all(color: AppColors.cardBorder),
           ),
           alignment: Alignment.center,
           child: Icon(icon, color: AppColors.gold, size: 36.r),
         ),
         SizedBox(height: 14.h),
-        Text(title, style: AppTextStyles.headlineLarge(context)),
+        Text(
+          title,
+          style: AppTextStyles.headlineLarge(context).copyWith(
+            color: AppColors.textPrimary,
+          ),
+        ),
         SizedBox(height: 6.h),
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 24.w),
           child: Text(
             body,
             textAlign: TextAlign.center,
-            style: AppTextStyles.bodyMedium(context),
+            style: AppTextStyles.bodyMedium(context).copyWith(
+              color: AppColors.textSecondary,
+            ),
           ),
         ),
         SizedBox(height: 14.h),
@@ -130,8 +139,8 @@ class _EmptyBlock extends StatelessWidget {
           child: ElevatedButton(
             onPressed: onTap,
             style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.gold,
-              foregroundColor: AppColors.emeraldDeep,
+              backgroundColor: AppColors.accentSoft,
+              foregroundColor: AppColors.onAccentSoft,
               elevation: 0,
               padding: EdgeInsets.symmetric(horizontal: 24.w),
               shape: RoundedRectangleBorder(
@@ -141,7 +150,7 @@ class _EmptyBlock extends StatelessWidget {
             child: Text(
               ctaLabel,
               style: AppTextStyles.button(context).copyWith(
-                color: AppColors.emeraldDeep,
+                color: AppColors.onAccentSoft,
                 fontWeight: FontWeight.w600,
               ),
             ),

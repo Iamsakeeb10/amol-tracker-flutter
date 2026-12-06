@@ -66,7 +66,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
     final l10n = AppLocalizations.of(context)!;
     showModalBottomSheet<void>(
       context: context,
-      backgroundColor: AppColors.emeraldMid,
+      backgroundColor: AppColors.emeraldDeep,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(18.r)),
       ),
@@ -82,10 +82,13 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                 children: [
                   Text(
                     l10n.languageSection,
-                    style: AppTextStyles.headlineMedium(ctx),
+                    style: AppTextStyles.headlineMedium(ctx).copyWith(
+                      color: AppColors.textPrimary,
+                    ),
                   ),
                   SizedBox(height: 14.h),
                   CardContainer(
+                    color: AppColors.cardDark,
                     padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 4.h),
                     child: Column(
                       children: [
@@ -159,16 +162,15 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                   width: 96.r,
                   height: 96.r,
                   decoration: BoxDecoration(
-                    color: AppColors.goldCard,
+                    color: AppColors.iconWell,
                     shape: BoxShape.circle,
-                    border: Border.all(color: AppColors.gold, width: 1.5.r),
                   ),
                   alignment: Alignment.center,
                   child: Text(
                     'ع',
                     style: AppTextStyles.displayLarge(
                       context,
-                    ).copyWith(color: AppColors.goldLight, fontSize: 38.sp),
+                    ).copyWith(color: AppColors.gold, fontSize: 38.sp),
                   ),
                 ),
               ),
@@ -176,7 +178,9 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
               Text(
                 l10n.appTitle,
                 textAlign: TextAlign.center,
-                style: AppTextStyles.displayMedium(context),
+                style: AppTextStyles.displayMedium(context).copyWith(
+                  color: AppColors.textPrimary,
+                ),
               ),
               SizedBox(height: 6.h),
               Padding(
@@ -184,15 +188,25 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                 child: Text(
                   l10n.signInTagline,
                   textAlign: TextAlign.center,
-                  style: AppTextStyles.bodyMedium(context),
+                  style: AppTextStyles.bodyMedium(context).copyWith(
+                    color: AppColors.textSecondary,
+                  ),
                 ),
               ),
               SizedBox(height: 26.h),
               Center(
                 child: Container(
                   width: 64.w,
-                  height: 1.r,
-                  color: AppColors.gold.withValues(alpha: 0.5),
+                  height: 1.5.r,
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [
+                        AppColors.gold.withValues(alpha: 0),
+                        AppColors.gold.withValues(alpha: 0.55),
+                        AppColors.gold.withValues(alpha: 0),
+                      ],
+                    ),
+                  ),
                 ),
               ),
               const Spacer(),
@@ -207,18 +221,19 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                         onPressed: _isSigningIn ? null : _handleGoogleSignIn,
                         icon: Icon(
                           Icons.g_mobiledata,
-                          color: AppColors.emeraldDeep,
+                          color: AppColors.onAccentSoft,
                           size: 26.r,
                         ),
                         label: Text(
                           l10n.continueWithGoogle,
                           style: AppTextStyles.button(context).copyWith(
-                            color: AppColors.emeraldDeep,
+                            color: AppColors.onAccentSoft,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.cream,
+                          backgroundColor: AppColors.accentSoft,
+                          foregroundColor: AppColors.onAccentSoft,
                           elevation: 0,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(14.r),
@@ -233,22 +248,28 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                       child: OutlinedButton(
                         onPressed: _isSigningIn ? null : _handleGuestSignIn,
                         style: OutlinedButton.styleFrom(
-                          side: BorderSide(color: AppColors.cardBorder),
+                          backgroundColor: AppColors.cardDark,
+                          foregroundColor: AppColors.textPrimary,
+                          side: BorderSide.none,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(14.r),
                           ),
                         ),
                         child: Text(
                           l10n.continueAsGuest,
-                          style: AppTextStyles.button(
-                            context,
-                          ).copyWith(color: AppColors.textSecondary),
+                          style: AppTextStyles.button(context).copyWith(
+                            color: AppColors.textPrimary,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
                       ),
                     ),
                     if (_isSigningIn) ...[
                       SizedBox(height: 12.h),
-                      const CircularProgressIndicator(strokeWidth: 2),
+                      CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: AppColors.gold,
+                      ),
                     ],
                   ],
                 ),
@@ -259,41 +280,38 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                 child: Text(
                   l10n.continueTerms,
                   textAlign: TextAlign.center,
-                  style: AppTextStyles.bodySmall(
-                    context,
-                  ).copyWith(fontSize: 11.sp),
+                  style: AppTextStyles.bodySmall(context).copyWith(
+                    color: AppColors.textMuted,
+                    fontSize: 11.sp,
+                  ),
                 ),
               ),
               SizedBox(height: 24.h),
             ],
           ),
-         Positioned(
-  top: 12.h,
-  right: 6.w,
-  child: Material(
-    color: Colors.transparent,
-    child: InkWell(
-      onTap: _showLanguageSheet,
-      customBorder: const CircleBorder(),
-      child: Container(
-        padding: EdgeInsets.all(10.r),
-        decoration: BoxDecoration(
-          color: AppColors.cardDark,
-          shape: BoxShape.circle,
-          border: Border.all(
-            color: AppColors.cardBorder,
-            width: 1.r,
+          Positioned(
+            top: 12.h,
+            right: 6.w,
+            child: Material(
+              color: Colors.transparent,
+              child: InkWell(
+                onTap: _showLanguageSheet,
+                customBorder: const CircleBorder(),
+                child: Container(
+                  padding: EdgeInsets.all(10.r),
+                  decoration: BoxDecoration(
+                    color: AppColors.iconWell,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(
+                    Icons.language_outlined,
+                    color: AppColors.gold,
+                    size: 24.r,
+                  ),
+                ),
+              ),
+            ),
           ),
-        ),
-        child: Icon(
-          Icons.language_outlined,
-          color: AppColors.gold,
-          size: 24.r,
-        ),
-      ),
-    ),
-  ),
-),
         ],
       ),
     );

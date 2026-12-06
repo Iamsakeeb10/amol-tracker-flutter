@@ -231,9 +231,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               onPressed: _isSubmitting ? null : _skip,
               child: Text(
                 l10n.skip,
-                style: AppTextStyles.button(
-                  context,
-                ).copyWith(color: AppColors.textSecondary),
+                style: AppTextStyles.button(context).copyWith(
+                  color: AppColors.textMuted,
+                ),
               ),
             ),
           ),
@@ -262,7 +262,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                         decoration: BoxDecoration(
                           color: active
                               ? AppColors.gold
-                              : AppColors.textMuted.withValues(alpha: 0.6),
+                              : AppColors.iconWell,
                           borderRadius: BorderRadius.circular(99.r),
                         ),
                       );
@@ -281,8 +281,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               child: ElevatedButton(
                 onPressed: _isSubmitting ? null : _next,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.gold,
-                  foregroundColor: AppColors.emeraldDeep,
+                  backgroundColor: AppColors.accentSoft,
+                  foregroundColor: AppColors.onAccentSoft,
                   elevation: 0,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(14.r),
@@ -302,7 +302,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                             child: CircularProgressIndicator(
                               strokeWidth: 2,
                               valueColor: AlwaysStoppedAnimation<Color>(
-                                AppColors.emeraldDeep,
+                                AppColors.onAccentSoft,
                               ),
                             ),
                           ),
@@ -310,7 +310,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                           Text(
                             l10n.pleaseWait,
                             style: AppTextStyles.button(context).copyWith(
-                              color: AppColors.emeraldDeep,
+                              color: AppColors.onAccentSoft,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
@@ -320,7 +320,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                     return Text(
                       _buttonLabel(slides.length, l10n),
                       style: AppTextStyles.button(context).copyWith(
-                        color: AppColors.emeraldDeep,
+                        color: AppColors.onAccentSoft,
                         fontWeight: FontWeight.w600,
                       ),
                     );
@@ -386,16 +386,12 @@ class _SlideContent extends StatelessWidget {
                       width: 140.r,
                       height: 140.r,
                       decoration: BoxDecoration(
-                        color: AppColors.goldCard,
+                        color: AppColors.iconWell,
                         shape: BoxShape.circle,
-                        border: Border.all(
-                          color: AppColors.goldBorder,
-                          width: 1.r,
-                        ),
                       ),
                       child: Icon(
                         slide.icon,
-                        color: AppColors.goldLight,
+                        color: AppColors.gold,
                         size: 60.r,
                       ),
                     ),
@@ -403,13 +399,17 @@ class _SlideContent extends StatelessWidget {
                     Text(
                       slide.title,
                       textAlign: TextAlign.center,
-                      style: AppTextStyles.displayMedium(context),
+                      style: AppTextStyles.displayMedium(context).copyWith(
+                        color: AppColors.textPrimary,
+                      ),
                     ),
                     SizedBox(height: 10.h),
                     Text(
                       slide.body,
                       textAlign: TextAlign.center,
-                      style: AppTextStyles.bodyMedium(context),
+                      style: AppTextStyles.bodyMedium(context).copyWith(
+                        color: AppColors.textSecondary,
+                      ),
                     ),
                     SizedBox(height: 22.h),
                     if (slide.kind == _SlideKind.streaks)
@@ -442,15 +442,15 @@ class _StreakBadgesRow extends StatelessWidget {
       return Expanded(
         child: CardContainer(
           padding: EdgeInsets.symmetric(vertical: 12.h),
-          color: AppColors.goldCard,
-          borderColor: AppColors.goldBorder,
+          color: AppColors.cardDark,
           child: Column(
             children: [
               Text(
                 days,
-                style: AppTextStyles.goldNumeric(
-                  context,
-                ).copyWith(fontSize: 22.sp),
+                style: AppTextStyles.goldNumeric(context).copyWith(
+                  fontSize: 22.sp,
+                  color: AppColors.gold,
+                ),
               ),
               SizedBox(height: 2.h),
               Text(
@@ -458,9 +458,10 @@ class _StreakBadgesRow extends StatelessWidget {
                 textAlign: TextAlign.center,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: AppTextStyles.bodySmall(
-                  context,
-                ).copyWith(fontSize: 10.sp),
+                style: AppTextStyles.bodySmall(context).copyWith(
+                  color: AppColors.textMuted,
+                  fontSize: 10.sp,
+                ),
               ),
             ],
           ),
@@ -502,35 +503,57 @@ class _SetupSlide extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return CardContainer.gold(
+    final l10n = AppLocalizations.of(context)!;
+    return CardContainer(
+      color: AppColors.cardDark,
       padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 18.w),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            AppLocalizations.of(context)!.displayName,
+            l10n.displayName,
             style: AppTextStyles.label(context).copyWith(color: AppColors.gold),
           ),
           SizedBox(height: 8.h),
           TextFormField(
             initialValue: displayName,
             onChanged: onNameChanged,
-            style: AppTextStyles.bodyMedium(
-              context,
-            ).copyWith(color: AppColors.textPrimary),
+            style: AppTextStyles.bodyMedium(context).copyWith(
+              color: AppColors.textPrimary,
+            ),
             decoration: InputDecoration(
-              hintText: AppLocalizations.of(context)!.yourName,
-              hintStyle: AppTextStyles.bodyMedium(
-                context,
-              ).copyWith(color: AppColors.textHint),
+              hintText: l10n.yourName,
+              hintStyle: AppTextStyles.bodyMedium(context).copyWith(
+                color: AppColors.textHint,
+              ),
+              filled: true,
+              fillColor: AppColors.iconWell,
+              contentPadding: EdgeInsets.symmetric(
+                horizontal: 14.w,
+                vertical: 12.h,
+              ),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12.r),
+                borderSide: BorderSide.none,
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12.r),
+                borderSide: BorderSide.none,
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12.r),
+                borderSide: BorderSide(color: AppColors.gold, width: 1.r),
+              ),
             ),
           ),
           SizedBox(height: 12.h),
           SwitchListTile.adaptive(
             contentPadding: EdgeInsets.zero,
             title: Text(
-              AppLocalizations.of(context)!.showAnonymousCommunity,
-              style: AppTextStyles.bodySmall(context),
+              l10n.showAnonymousCommunity,
+              style: AppTextStyles.bodySmall(context).copyWith(
+                color: AppColors.textSecondary,
+              ),
             ),
             value: isAnonymousDisplay,
             onChanged: onAnonymousChanged,
@@ -541,15 +564,22 @@ class _SetupSlide extends StatelessWidget {
             child: OutlinedButton(
               onPressed: onRequestNotification,
               style: OutlinedButton.styleFrom(
-                side: BorderSide(color: AppColors.goldBorder),
+                backgroundColor: AppColors.iconWell,
+                foregroundColor: AppColors.gold,
+                side: BorderSide.none,
+                padding: EdgeInsets.symmetric(vertical: 12.h),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12.r),
+                ),
               ),
               child: Text(
                 notificationRequested
-                    ? AppLocalizations.of(context)!.notificationsEnabled
-                    : AppLocalizations.of(context)!.allowNotifications,
-                style: AppTextStyles.button(
-                  context,
-                ).copyWith(color: AppColors.goldLight),
+                    ? l10n.notificationsEnabled
+                    : l10n.allowNotifications,
+                style: AppTextStyles.button(context).copyWith(
+                  color: AppColors.gold,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
             ),
           ),

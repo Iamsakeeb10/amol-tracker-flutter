@@ -303,8 +303,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                                   ? AppColors.gold
                                   : AppColors.textMuted,
                             ),
-                            onTap: () =>
-                                Navigator.pop(ctx, const Locale('en')),
+                            onTap: () => Navigator.pop(ctx, const Locale('en')),
                           ),
                           const Divider(height: 1),
                           ListTile(
@@ -328,8 +327,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                                   ? AppColors.gold
                                   : AppColors.textMuted,
                             ),
-                            onTap: () =>
-                                Navigator.pop(ctx, const Locale('bn')),
+                            onTap: () => Navigator.pop(ctx, const Locale('bn')),
                           ),
                         ],
                       ),

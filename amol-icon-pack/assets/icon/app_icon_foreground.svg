@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024"><defs><linearGradient id="ice" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#AFDFDF" stop-opacity=".25"/><stop offset="1" stop-color="#AFDFDF" stop-opacity=".75"/></linearGradient>
+<radialGradient id="bg" cx="50%" cy="30%" r="80%"><stop offset="0" stop-color="#FEFBF2"/><stop offset="1" stop-color="#FBF1DD"/></radialGradient></defs><g transform="translate(512 512) scale(.82) translate(-512 -417.5)"><path d="M338 580V400C338 300 424 230 512 150C600 230 686 300 686 400V580Z" fill="url(#ice)" stroke="#093033" stroke-width="30" stroke-linejoin="round"/>
+<path d="M196 536Q512 720 828 536V606Q512 790 196 606Z" fill="#093033"/>
+<path d="M212 520Q372 486 506 570V652Q372 582 212 614Z" fill="#FFFEFB" stroke="#093033" stroke-width="14" stroke-linejoin="round"/>
+<path d="M812 520Q652 486 518 570V652Q652 582 812 614Z" fill="#FFFEFB" stroke="#093033" stroke-width="14" stroke-linejoin="round"/>
+<path d="M256 546Q370 520 466 576M256 574Q370 548 466 604" fill="none" stroke="#F8E5C0" stroke-width="12" stroke-linecap="round"/>
+<path d="M768 546Q654 520 558 576M768 574Q654 548 558 604" fill="none" stroke="#F8E5C0" stroke-width="12" stroke-linecap="round"/>
+<circle cx="706" cy="430" r="72" fill="#093033" stroke="#FDF7EB" stroke-width="14"/>
+<path d="M674 432l25 26 44-54" fill="none" stroke="#FFF3DE" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></g></svg>

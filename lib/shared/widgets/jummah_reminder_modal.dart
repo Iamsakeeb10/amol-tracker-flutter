@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../core/theme/colors.dart';
+import '../../core/theme/text_styles.dart';
 
 class JummahReminderModal extends StatelessWidget {
   const JummahReminderModal({super.key});
@@ -61,7 +62,7 @@ class JummahReminderModal extends StatelessWidget {
                     'জুমুআহর বরকতময় সময়',
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      fontFamily: 'NotoSansBengali',
+                      fontFamily: AppTextStyles.banglaFontFamily,
                       fontSize: 16.sp,
                       fontWeight: FontWeight.bold,
                       color: AppColors.textPrimary,
@@ -100,7 +101,7 @@ class JummahReminderModal extends StatelessWidget {
                       child: Text(
                         'বন্ধ করুন',
                         style: TextStyle(
-                          fontFamily: 'NotoSansBengali',
+                          fontFamily: AppTextStyles.banglaFontFamily,
                           fontSize: 14.sp,
                           fontWeight: FontWeight.bold,
                           color: AppColors.textMuted,
@@ -129,7 +130,7 @@ class JummahReminderModal extends StatelessWidget {
             child: Text(
               text,
               style: TextStyle(
-                fontFamily: 'NotoSansBengali',
+                fontFamily: AppTextStyles.banglaFontFamily,
                 fontSize: 13.sp,
                 color: AppColors.textSecondary,
                 height: 1.6,

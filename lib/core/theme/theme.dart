@@ -23,7 +23,7 @@ class AppTheme {
         : ThemeData.dark(useMaterial3: true);
     final isBn = locale?.languageCode == 'bn';
     final baseTextTheme = isBn
-        ? base.textTheme.apply(fontFamily: 'NotoSansBengali')
+        ? base.textTheme.apply(fontFamily: AppTextStyles.banglaFontFamily)
         : base.textTheme.apply(fontFamily: 'PlusJakartaSans');
 
     final colorScheme = isLight

@@ -130,7 +130,7 @@ class _AnnouncementModalState extends ConsumerState<AnnouncementModal> {
                     widget.announcement.title,
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      fontFamily: 'NotoSansBengali',
+                      fontFamily: AppTextStyles.banglaFontFamily,
                       fontSize: 16.sp,
                       fontWeight: FontWeight.bold,
                       color: AppColors.textPrimary,
@@ -141,7 +141,7 @@ class _AnnouncementModalState extends ConsumerState<AnnouncementModal> {
                     widget.announcement.message,
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      fontFamily: 'NotoSansBengali',
+                      fontFamily: AppTextStyles.banglaFontFamily,
                       fontSize: 13.sp,
                       color: AppColors.textSecondary,
                       height: 1.6,

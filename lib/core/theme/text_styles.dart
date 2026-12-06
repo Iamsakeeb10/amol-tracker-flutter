@@ -6,12 +6,22 @@ import 'colors.dart';
 class AppTextStyles {
   AppTextStyles._();
 
+  /// Primary Bangla UI face (titles, body, labels).
+  static const String banglaFontFamily = 'HindSiliguri';
+
+  static const String latinFontFamily = 'PlusJakartaSans';
+
   static String _localeCode(BuildContext context, {Locale? locale}) {
     return locale?.languageCode ?? Localizations.localeOf(context).languageCode;
   }
 
   static bool _isBn(BuildContext context, {Locale? locale}) {
     return _localeCode(context, locale: locale) == 'bn';
+  }
+
+  /// Locale-aware UI font family.
+  static String fontFamily(BuildContext context, {Locale? locale}) {
+    return _isBn(context, locale: locale) ? banglaFontFamily : latinFontFamily;
   }
 
   static TextStyle _displayFont(
@@ -29,9 +39,7 @@ class AppTextStyles {
       color: color ?? AppColors.textPrimary,
       height: height,
       letterSpacing: letterSpacing,
-      fontFamily: _isBn(context, locale: locale)
-          ? 'NotoSansBengali'
-          : 'PlusJakartaSans',
+      fontFamily: fontFamily(context, locale: locale),
       decoration: TextDecoration.none,
     );
   }
@@ -148,11 +156,17 @@ class AppTextStyles {
   }
 
   // Aliases for Material 3 naming
-  static TextStyle titleLarge(BuildContext context, {Locale? locale}) => headlineMedium(context, locale: locale);
-  static TextStyle titleMedium(BuildContext context, {Locale? locale}) => bodyLarge(context, locale: locale);
-  static TextStyle titleSmall(BuildContext context, {Locale? locale}) => bodyMedium(context, locale: locale).copyWith(fontWeight: FontWeight.bold);
-  
-  static TextStyle labelLarge(BuildContext context, {Locale? locale}) => label(context, locale: locale);
-  static TextStyle labelMedium(BuildContext context, {Locale? locale}) => label(context, locale: locale).copyWith(fontSize: 12);
-  static TextStyle labelSmall(BuildContext context, {Locale? locale}) => bodySmall(context, locale: locale);
+  static TextStyle titleLarge(BuildContext context, {Locale? locale}) =>
+      headlineMedium(context, locale: locale);
+  static TextStyle titleMedium(BuildContext context, {Locale? locale}) =>
+      bodyLarge(context, locale: locale);
+  static TextStyle titleSmall(BuildContext context, {Locale? locale}) =>
+      bodyMedium(context, locale: locale).copyWith(fontWeight: FontWeight.bold);
+
+  static TextStyle labelLarge(BuildContext context, {Locale? locale}) =>
+      label(context, locale: locale);
+  static TextStyle labelMedium(BuildContext context, {Locale? locale}) =>
+      label(context, locale: locale).copyWith(fontSize: 12);
+  static TextStyle labelSmall(BuildContext context, {Locale? locale}) =>
+      bodySmall(context, locale: locale);
 }

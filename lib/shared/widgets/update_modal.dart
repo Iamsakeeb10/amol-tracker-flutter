@@ -81,7 +81,7 @@ class UpdateModal extends StatelessWidget {
                           : l10n.updateModalTitle,
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                        fontFamily: 'NotoSansBengali',
+                        fontFamily: AppTextStyles.banglaFontFamily,
                         fontSize: 16.sp,
                         fontWeight: FontWeight.bold,
                         color: AppColors.textPrimary,
@@ -94,7 +94,7 @@ class UpdateModal extends StatelessWidget {
                           : l10n.updateModalMessage,
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                        fontFamily: 'NotoSansBengali',
+                        fontFamily: AppTextStyles.banglaFontFamily,
                         fontSize: 13.sp,
                         color: AppColors.textSecondary,
                         height: 1.6,

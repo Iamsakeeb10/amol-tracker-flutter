@@ -596,22 +596,27 @@ class _PinnedBottomCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Match the in-list "you" row: goldCard surface + theme text colors so
+    // the bar stays readable on both light and dark palettes.
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        color: AppColors.emeraldDeep,
+        color: AppColors.goldCard,
+        border: Border(
+          top: BorderSide(color: AppColors.gold.withValues(alpha: 0.18)),
+        ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.15),
-            blurRadius: 8,
-            offset: const Offset(0, -2),
+            color: Colors.black.withValues(alpha: 0.12),
+            blurRadius: 10.r,
+            offset: Offset(0, -3.h),
           ),
         ],
       ),
       child: SafeArea(
         top: false,
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 14.h),
+          padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
           child: Row(
             children: [
               Container(
@@ -625,6 +630,7 @@ class _PinnedBottomCard extends StatelessWidget {
                 child: Text(
                   '$rank',
                   style: AppTextStyles.goldNumeric(context).copyWith(
+                    // Same contrast pairing as selected tab labels on gold.
                     color: AppColors.emeraldDeep,
                     fontSize: 16.sp,
                   ),
@@ -650,7 +656,8 @@ class _PinnedBottomCard extends StatelessWidget {
                           ? '${AppLocalizations.of(context)!.battleXpEarned(entry.score)} · ${entry.attemptCount ?? 0} ${AppLocalizations.of(context)!.localeName == 'bn' ? 'খেলা' : 'plays'}'
                           : '${entry.score} $statLabel',
                       style: AppTextStyles.bodyMedium(context).copyWith(
-                        color: Colors.white,
+                        color: AppColors.textPrimary,
+                        fontWeight: FontWeight.w600,
                         fontSize: 14.sp,
                       ),
                     ),
@@ -662,8 +669,11 @@ class _PinnedBottomCard extends StatelessWidget {
                     ? kAnonymousInitial
                     : displayName.substring(0, 1).toUpperCase(),
                 color: entry.isAnonymousDisplay
-                    ? AppColors.cardBorder
+                    ? AppColors.iconWell
                     : AppColors.gold,
+                foregroundColor: entry.isAnonymousDisplay
+                    ? AppColors.goldLight
+                    : null,
                 size: 36,
               ),
             ],
@@ -805,8 +815,11 @@ class _Podium extends StatelessWidget {
                                         .substring(0, 1))
                                 .toUpperCase(),
                         color: order[i].isAnonymousDisplay
-                            ? AppColors.cardBorder
+                            ? AppColors.iconWell
                             : AppColors.gold,
+                        foregroundColor: order[i].isAnonymousDisplay
+                            ? AppColors.goldLight
+                            : null,
                         size: ranks[i] == 1 ? 50 : 42,
                         ring: ranks[i] == 1,
                         fontSize: ranks[i] == 1 ? 20 : 16,
@@ -897,8 +910,11 @@ class _RankRow extends StatelessWidget {
                   ? kAnonymousInitial
                   : displayName.substring(0, 1).toUpperCase(),
               color: user.isAnonymousDisplay
-                  ? AppColors.cardBorder
+                  ? AppColors.iconWell
                   : AppColors.gold,
+              foregroundColor: user.isAnonymousDisplay
+                  ? AppColors.goldLight
+                  : null,
               size: 32,
             ),
             SizedBox(width: 10.w),

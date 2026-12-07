@@ -37,7 +37,7 @@ class ReportShareCard extends StatelessWidget {
   final List<AmalField> fields;
   final List<PersonalAmolReportStat> personalAmolStats;
 
-  static const iconAsset = 'assets/images/icon_fg.png';
+  static const iconAsset = 'assets/icon/app_icon_foreground.png';
 
   @override
   Widget build(BuildContext context) {

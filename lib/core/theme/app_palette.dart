@@ -62,8 +62,7 @@ extension AppColorThemeIdX on AppColorThemeId {
   bool get isLight => switch (this) {
     AppColorThemeId.greenish ||
     AppColorThemeId.midnight ||
-    AppColorThemeId.charcoal =>
-      false,
+    AppColorThemeId.charcoal => false,
     _ => true,
   };
 }
